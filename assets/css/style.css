@@ -489,6 +489,9 @@ html[lang="ko"] .qcard__label { font-family: var(--ko); font-weight: 600; font-s
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
 }
+/* Chromium's line clamp breaks Korean words mid-character, so Korean copy wraps
+   as a plain block instead (the strings are short enough for two lines) */
+html[lang="ko"] .qcard__sub { display: block; -webkit-line-clamp: none; }
 .qcard__arrow {
   margin-left: auto;
   color: rgba(201, 168, 106, .55);
