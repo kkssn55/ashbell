@@ -326,7 +326,10 @@ html[lang="ko"] .nav__links a { letter-spacing: .1em; font-size: 11.5px; }
   filter: blur(10px);
   pointer-events: none;
 }
+/* The hero art carries its own pair of dice, so the floating canvas die stays
+   off. Remove this line to bring the tumbling d12 back. */
 .hero__die {
+  display: none;
   position: absolute;
   right: max(4vw, 5%);
   top: 14%;
@@ -1295,8 +1298,8 @@ html[lang="ko"] .studio__meta dt { letter-spacing: .08em; font-size: 10.5px; }
   .hero__art img { object-position: 50% 10%; }
   .hero__art::after {
     background:
-      linear-gradient(180deg, rgba(7, 6, 10, .7) 0%, rgba(7, 6, 10, .28) 28%, rgba(7, 6, 10, .74) 70%, var(--bg) 100%),
-      linear-gradient(90deg, rgba(7, 6, 10, .55), rgba(7, 6, 10, .12) 85%);
+      linear-gradient(180deg, rgba(7, 6, 10, .74) 0%, rgba(7, 6, 10, .34) 28%, rgba(7, 6, 10, .72) 66%, var(--bg) 100%),
+      linear-gradient(90deg, rgba(7, 6, 10, .62), rgba(7, 6, 10, .10) 88%);
   }
   .hero__die { display: none; }
   .hero__glow { display: none; }
