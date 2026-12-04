@@ -700,7 +700,7 @@ html[lang="ko"] .roster__role { letter-spacing: .02em; font-size: 9.5px; }
 /* ================================================================ ENEMIES */
 .enemies {
   display: grid;
-  grid-template-columns: minmax(0, 232px) minmax(0, 1fr) minmax(0, 292px);
+  grid-template-columns: minmax(0, 258px) minmax(0, 1fr) minmax(0, 286px);
   gap: clamp(16px, 2.6vw, 40px);
   align-items: start;
 }
@@ -1273,7 +1273,7 @@ html[lang="ko"] .zones__name { font-size: 11px; letter-spacing: .01em; color: va
 @media (max-width: 1180px) {
   .tabs { gap: 12px; }
   .tab { letter-spacing: .16em; font-size: 9px; }
-  .enemies { grid-template-columns: minmax(0, 200px) minmax(0, 1fr) minmax(0, 250px); }
+  .enemies { grid-template-columns: minmax(0, 218px) minmax(0, 1fr) minmax(0, 250px); }
 }
 
 @media (max-width: 1024px) {
