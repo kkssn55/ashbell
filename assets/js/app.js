@@ -1,0 +1,268 @@
+/* ==========================================================================
+   Ashbell: The Endless Roll — promo site
+   Hash routing between five views, language toggle, hero / boss / floor
+   pickers, the trailer, and the in-game sprite pickers.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var VIEWS = ['overview', 'heroes', 'enemies', 'world', 'play'];
+  var lang = 'en';
+
+  var TITLES = {
+    en: {
+      overview: 'Ashbell: The Endless Roll — Free Web Demo & iOS Beta | 애쉬벨 주사위 로그라이크',
+      heroes: 'Heroes — Ashbell: The Endless Roll',
+      enemies: 'Enemies & Bosses — Ashbell: The Endless Roll',
+      world: 'World & VFX — Ashbell: The Endless Roll',
+      play: 'Play & Press — Ashbell: The Endless Roll'
+    },
+    ko: {
+      overview: '애쉬벨: The Endless Roll — 무료 웹 데모 · iOS 베타 | 주사위 로그라이크',
+      heroes: '영웅 — 애쉬벨: The Endless Roll',
+      enemies: '적과 보스 — 애쉬벨: The Endless Roll',
+      world: '세계와 전투 효과 — 애쉬벨: The Endless Roll',
+      play: '플레이와 소식 — 애쉬벨: The Endless Roll'
+    }
+  };
+
+  var DESCS = {
+    en: 'Ashbell: The Endless Roll (애쉬벨) is a dark-fantasy dice roguelike from Studio Ashbell. Play the free web demo in your browser, join the iOS TestFlight beta, and watch the trailer. 30 floors, 14 bosses, 9 heroes, 61 relics — 주사위 로그라이크 웹 데모.',
+    ko: '스튜디오 애쉬벨의 다크판타지 주사위 로그라이크 《애쉬벨: The Endless Roll》. 브라우저에서 바로 하는 무료 웹 데모와 iOS TestFlight 베타. 30층·보스 14종·영웅 9명·유물 61종의 주사위 로그라이크.'
+  };
+
+  /* ------------------------------------------------------------ language */
+  var KEY = 'ashbell-lang';
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-ko]'));
+  var langButtons = Array.prototype.slice.call(document.querySelectorAll('[data-lang]'));
+  var descTag = document.querySelector('meta[name="description"]');
+
+  function setLang(next, persist) {
+    lang = next === 'ko' ? 'ko' : 'en';
+    document.documentElement.lang = lang;
+
+    nodes.forEach(function (el) {
+      if (!el.hasAttribute('data-en')) el.setAttribute('data-en', el.innerHTML);
+      var value = lang === 'ko' ? el.getAttribute('data-ko') : el.getAttribute('data-en');
+      if (value !== null && el.innerHTML !== value) el.innerHTML = value;
+    });
+
+    langButtons.forEach(function (b) {
+      var on = b.getAttribute('data-lang') === lang;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    if (descTag) descTag.setAttribute('content', DESCS[lang]);
+    document.title = TITLES[lang][viewFromHash()];
+    applyFloorLabel();
+
+    if (persist) {
+      try { localStorage.setItem(KEY, lang); } catch (e) {}
+    }
+  }
+
+  langButtons.forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang'), true); });
+  });
+
+  /* ------------------------------------------------------------ router */
+  function viewFromHash() {
+    var h = (window.location.hash || '').replace(/^#\/?/, '').split('?')[0];
+    return VIEWS.indexOf(h) > -1 ? h : 'overview';
+  }
+
+  var current = null;
+
+  function showView() {
+    var target = viewFromHash();
+    var changed = target !== current;
+
+    VIEWS.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var on = id === target;
+      el.hidden = !on;
+      el.classList.toggle('is-on', on);
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (a) {
+      var on = a.getAttribute('data-tab') === target;
+      a.classList.toggle('is-on', on);
+      if (on) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+
+    document.body.setAttribute('data-view', target);
+    document.title = TITLES[lang][target];
+
+    if (changed) {
+      current = target;
+      window.scrollTo(0, 0);
+      var el = document.getElementById(target);
+      if (el) {
+        try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+      }
+    }
+  }
+
+  if (!window.location.hash) {
+    try { history.replaceState(null, '', '#overview'); } catch (e) { window.location.hash = 'overview'; }
+  }
+  window.addEventListener('hashchange', showView);
+
+  /* ------------------------------------------------------------ sticky bar */
+  var lastStuck = null;
+  function onScroll() {
+    var stuck = window.pageYOffset > 12;
+    if (stuck !== lastStuck) {
+      lastStuck = stuck;
+      document.body.classList.toggle('is-stuck', stuck);
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ------------------------------------------------------------ hero picker */
+  var heroTabs = Array.prototype.slice.call(document.querySelectorAll('[data-hero-tab]'));
+  var heroStage = document.getElementById('heroStage');
+  var heroBios = Array.prototype.slice.call(document.querySelectorAll('.hero-bio'));
+
+  function selectHero(tab) {
+    var key = tab.getAttribute('data-hero-tab');
+    heroTabs.forEach(function (t) {
+      var on = t === tab;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (heroStage && tab.getAttribute('data-art')) {
+      heroStage.src = tab.getAttribute('data-art');
+      heroStage.alt = tab.getAttribute('data-name') + ' — Ashbell hero art';
+    }
+    heroBios.forEach(function (b) {
+      b.classList.toggle('is-on', b.getAttribute('data-hero') === key);
+    });
+
+    // pull the neighbours in early so the swap never flashes
+    var i = heroTabs.indexOf(tab);
+    [i + 1, i - 1].forEach(function (j) {
+      var t = heroTabs[(j + heroTabs.length) % heroTabs.length];
+      if (!t) return;
+      var art = t.getAttribute('data-art');
+      if (art) { var img = new Image(); img.src = art; }
+    });
+  }
+
+  heroTabs.forEach(function (tab, idx) {
+    tab.addEventListener('click', function () { selectHero(tab); });
+    tab.addEventListener('keydown', function (e) {
+      var next = null;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = heroTabs[(idx + 1) % heroTabs.length];
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = heroTabs[(idx - 1 + heroTabs.length) % heroTabs.length];
+      else if (e.key === 'Home') next = heroTabs[0];
+      else if (e.key === 'End') next = heroTabs[heroTabs.length - 1];
+      if (next) { e.preventDefault(); selectHero(next); next.focus(); }
+    });
+  });
+
+  /* ------------------------------------------------------------ boss picker */
+  var bossTabs = Array.prototype.slice.call(document.querySelectorAll('[data-boss]'));
+  var bossArt = document.getElementById('bossArt');
+  var bossName = document.getElementById('bossName');
+  var bossNo = document.getElementById('bossNo');
+  var bossSprite = document.getElementById('bossSprite');
+  var bossSpriteMobile = document.getElementById('bossSpriteMobile');
+
+  function setSprite(el, src, ratio) {
+    if (!el || !src) return;
+    el.style.setProperty('--spr', 'url(' + src + ')');
+    el.style.setProperty('--ratio', ratio);
+  }
+
+  function selectBoss(tab) {
+    bossTabs.forEach(function (t) {
+      var on = t === tab;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (bossArt) {
+      bossArt.src = tab.getAttribute('data-art');
+      bossArt.alt = 'Key art of ' + tab.getAttribute('data-name');
+    }
+    if (bossName) bossName.textContent = tab.getAttribute('data-name');
+    if (bossNo) bossNo.textContent = ('0' + (bossTabs.indexOf(tab) + 1)).slice(-2) + ' / 08';
+    setSprite(bossSprite, tab.getAttribute('data-spr'), tab.getAttribute('data-ratio'));
+    setSprite(bossSpriteMobile, tab.getAttribute('data-spr'), tab.getAttribute('data-ratio'));
+
+    var art = tab.getAttribute('data-art');
+    if (art) { var img = new Image(); img.src = art; }
+  }
+
+  bossTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () { selectBoss(tab); });
+    tab.addEventListener('pointerenter', function () {
+      var art = tab.getAttribute('data-art');
+      var spr = tab.getAttribute('data-spr');
+      if (art) { var a = new Image(); a.src = art; }
+      if (spr) { var s = new Image(); s.src = spr; }
+    });
+  });
+
+  /* ------------------------------------------------------------ floors */
+  var floorTabs = Array.prototype.slice.call(document.querySelectorAll('[data-floor]'));
+  var floorArt = document.getElementById('floorArt');
+  var floorNo = document.getElementById('floorNo');
+  var floorName = document.getElementById('floorName');
+  var activeFloorKey = 'floor1';
+
+  function applyFloorLabel() {
+    if (!floorName) return;
+    var src = document.querySelector('[data-floor-label="' + activeFloorKey + '"]');
+    if (src) floorName.textContent = src.textContent.trim();
+  }
+
+  function selectFloor(tab) {
+    floorTabs.forEach(function (t) {
+      var on = t === tab;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (floorArt) {
+      floorArt.src = tab.getAttribute('data-art');
+      floorArt.alt = 'Ashbell floor art — ' + (tab.getAttribute('data-no') || '');
+    }
+    if (floorNo) floorNo.textContent = tab.getAttribute('data-no') || '';
+    activeFloorKey = tab.getAttribute('data-label-key') || activeFloorKey;
+    applyFloorLabel();
+  }
+
+  floorTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () { selectFloor(tab); });
+  });
+
+  /* ------------------------------------------------------------ trailer */
+  var trailer = document.getElementById('trailerPhone');
+  if (trailer) {
+    var playBtn = trailer.querySelector('.trailer__play');
+    if (playBtn) {
+      playBtn.addEventListener('click', function () {
+        var id = trailer.getAttribute('data-yt');
+        var screen = trailer.querySelector('.trailer__screen');
+        var frame = document.createElement('iframe');
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+        frame.title = 'Ashbell: The Endless Roll — Official Gameplay Trailer';
+        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        frame.allowFullscreen = true;
+        screen.innerHTML = '';
+        screen.appendChild(frame);
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------ boot */
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  showView();
+  setLang(saved === 'ko' ? 'ko' : 'en', false);
+  onScroll();
+})();

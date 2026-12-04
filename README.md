@@ -1,45 +1,49 @@
 # Ashbell: The Endless Roll — official site
 
-The promo page for **Ashbell: The Endless Roll** (애쉬벨: 디 엔드리스 롤), a dark-fantasy
+The promo site for **Ashbell: The Endless Roll** (애쉬벨: 디 엔드리스 롤), a dark-fantasy
 dice roguelike by Studio Ashbell. Static single page — no build step, no dependencies.
 
 Live: https://kkssn55.github.io/ashbell/
 
 ## What is here
 
-    index.html            the whole page (EN default, KO toggle)
+    index.html            the whole page: five views, EN default, KO toggle
     assets/css/style.css  layout and theme
-    assets/js/dice.js     the dodecahedron (d12) renderer, scroll engine, embers
-    assets/js/site.js     language toggle, nav, hero roster, trailer, reveal
+    assets/js/app.js      hash routing, language toggle, hero / boss / floor pickers, trailer
     assets/img/           web-sized art (sources live in work/ashbell, not here)
-    assets/img/heroes/    the nine hero portraits: <name>.webp (878w) and
-                          <name>-360.webp (roster thumbnails)
+    assets/img/heroes/    the nine hero portraits: <name>.webp (878w) and -360.webp thumbnails
+    assets/img/boss/      boss key art in 4:5 plus a 260px thumbnail each
+    assets/img/floor/     the floor illustrations
+    assets/img/mob/       in-game enemy sprites: one five-frame sheet each
+    assets/img/vfx/       in-game combat VFX sprite strips (six frames each)
     robots.txt, sitemap.xml
-    tools/build_assets.py regenerates assets/img from the source art
+    tools/build_art.py    regenerates assets/img/{boss,floor,mob,vfx} from the build art
 
-## The dice
+## Views
 
-`assets/js/dice.js` builds a real dodecahedron (20 vertices, 12 pentagonal faces),
-projects it with a perspective camera, sorts the faces back to front, shades each one
-against a fixed light, and prints its number. It is drawn twice:
+One screen per view on a desktop; the top navigation and the phone tab bar switch
+between them by URL hash, so back/forward and shared links work.
 
-- **hero** — one die that tumbles as the page scrolls,
-- **the roll section** — a sticky two-dice scene: scroll progress turns the dice and
-  the face nearest the camera is read out as `Fate n`; three captions fade in and out
-  with progress.
+| hash | view |
+| --- | --- |
+| `#overview` | key art, title, CTAs, and four cards into the other views |
+| `#heroes` | nine hero portraits with class and story |
+| `#enemies` | eight bosses (key art + in-game battle sprite) and the bestiary strip |
+| `#world` | four floor illustrations and four combat VFX sprites |
+| `#play` | the trailer, store links, press and studio details |
 
-`prefers-reduced-motion` freezes the dice at a fixed angle.
+`assets/js/app.js` reads the hash, shows that section, marks the matching tab, sets
+`document.title` per view and language, and moves focus to the view.
 
-## The hero roster
+## Art
 
-`#heroes` is a selector, not a wall of cards: nine portraits are stacked in the
-stage, and the roster on the right switches which one is shown together with its
-class, name and story line. Names, classes and story text come from the build
-itself (`HEROES` / `HERO_STORY` in the demo): sword Serin, berserk Sigrid,
-hex Noel, rogue Renka, saint Lucia, healer Elin, glitch Errata, exile Isel,
-gambler Camilla.
-On phones the stage becomes a portrait with its copy underneath and the roster a
-horizontal strip.
+All art is the studio's own, taken from the current build and resized for the web:
+the towerdoor key art and hero portraits as in-game portrait art, boss intro key art,
+the floor illustrations, the enemy sprite frames (laid side by side into sheets and
+stepped with CSS `background-position`), and the combat VFX strips.
+
+The old canvas dodecahedron renderer (`assets/js/dice.js`) is gone: there is no 3D
+dice modelling anywhere on the page.
 
 ## Language
 
@@ -57,13 +61,6 @@ After deploying a new domain or URL, submit the site in
 [네이버 서치어드바이저](https://searchadvisor.naver.com/). Both ask for a verification
 token: paste it into the commented `<meta>` tags in the `<head>` (or upload the HTML
 verification file they give you).
-
-## Art
-
-All art is the studio's own: the key art (the Korean logo area of the source file is
-replaced with a star field so the artwork can sit behind HTML text in either language)
-and four character concept-art pieces. In-game art is pixel art; the portraits are
-labelled concept art on the page.
 
 ## Local preview
 
