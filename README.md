@@ -11,6 +11,10 @@ Live: https://kkssn55.github.io/ashbell/
     assets/css/style.css  layout and theme
     assets/js/app.js      hash routing, language toggle, hero / boss / floor pickers, trailer
     assets/img/           web-sized art (sources live in work/ashbell, not here)
+    assets/img/ashbell-header.svg, favicon.svg, favicon-64.png, apple-touch-icon.png
+                          the official web logo kit: the header lockup and the icons
+    assets/img/ashbell-title.svg
+                          the title lockup from the same kit, kept for social and press use
     assets/img/heroes/    the nine hero portraits: <name>.webp (878w) and -360.webp thumbnails
     assets/img/boss/      boss key art in 4:5 plus a 260px thumbnail each
     assets/img/floor/     the floor illustrations
