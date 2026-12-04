@@ -174,7 +174,7 @@
 
   function setSprite(el, src, ratio) {
     if (!el || !src) return;
-    el.style.setProperty('--spr', 'url(' + src + ')');
+    el.style.backgroundImage = 'url("' + src + '")';
     el.style.setProperty('--ratio', ratio);
   }
 
