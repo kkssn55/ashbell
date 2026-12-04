@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>QA frame</title>
+<style>
+  html, body { margin: 0; background: #141118; }
+  body { display: flex; justify-content: center; align-items: flex-start; padding: 0; }
+  iframe { width: 390px; height: 844px; border: 0; display: block; background: #07060a; }
+</style>
+</head>
+<body>
+<script>
+  var q = new URLSearchParams(location.search);
+  var target = q.get('target') || '';
+  var w = q.get('w') || '390';
+  var h = q.get('h') || '844';
+  var base = 'https://kkssn55.github.io/ashbell/';
+  if (target && target !== 'top') base += '#' + target;
+  var f = document.createElement('iframe');
+  f.src = base;
+  f.width = w;
+  f.height = h;
+  f.style.width = w + 'px';
+  f.style.height = h + 'px';
+  f.title = 'Ashbell mobile preview';
+  document.body.appendChild(f);
+</script>
+</body>
+</html>
