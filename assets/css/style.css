@@ -1147,7 +1147,7 @@ html[lang="ko"] .press__more { letter-spacing: .04em; font-size: 10px; }
   .topbar__side,
   .tabs + .topbar__side { margin-left: auto; gap: 10px; }
   .topbar__cta { display: none; }
-  .lang__btn { padding: 6px 4px; font-size: 10px; }
+  .lang__btn { padding: 9px 6px; font-size: 10px; }
 
   .tabbar {
     position: fixed;
@@ -1228,7 +1228,13 @@ html[lang="ko"] .press__more { letter-spacing: .04em; font-size: 10px; }
   .lede { font-size: 14px; line-height: 1.72; margin-bottom: 20px; }
   .cta-row { gap: 8px; }
   .cta-row .btn { flex: 1 1 46%; padding: 13px 10px; font-size: 10px; }
-  .facts { margin: 20px 0 14px; }
+  .facts {
+    margin: 20px 0 14px;
+    padding: 0 10px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, rgba(7, 6, 10, .62), rgba(7, 6, 10, .34));
+    border-color: rgba(255, 255, 255, .1);
+  }
   .facts li { padding: 10px 0; margin-right: 12px; padding-right: 12px; gap: 6px; }
   .facts strong { font-size: 18px; }
   .facts span { font-size: 8.5px; }
@@ -1236,7 +1242,13 @@ html[lang="ko"] .press__more { letter-spacing: .04em; font-size: 10px; }
   .qcard { padding: 9px 10px; gap: 10px; }
   .qcard__thumb { width: 38px; height: 48px; }
   .qcard__label { font-size: 13px; }
-  .qcard__sub { font-size: 9.5px; }
+  .qcard__sub {
+    font-size: 9.5px;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
   .qcard__arrow { display: none; }
   .ov__copy { display: flex; flex-direction: column; flex: 1 1 auto; }
   .ov__fine {
