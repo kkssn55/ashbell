@@ -49,7 +49,7 @@ body {
   min-height: 100dvh;
 }
 
-html[lang="ko"] body { font-family: var(--ko); }
+html[lang="ko"] body { font-family: var(--ko); word-break: keep-all; overflow-wrap: break-word; }
 
 /* film grain */
 body::after {
@@ -423,6 +423,7 @@ html[lang="ko"] .vhead .h2 { max-width: 24ch; }
 }
 .facts span { font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-3); }
 html[lang="ko"] .facts span { letter-spacing: .04em; font-size: 11px; }
+html[lang="ko"] .facts li { gap: 3px; }
 
 /* quick cards */
 .qcards {
