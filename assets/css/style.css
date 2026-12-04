@@ -822,7 +822,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .hero { min-height: 92vh; min-height: 92svh; padding: 112px 0 84px; }
   .hero__inner { order: 0; }
   .hero__media { position: absolute; inset: 0; width: auto; height: auto; margin: 0; order: 0; }
-  .hero__media img { object-position: 48% 88%; }
+  .hero__media img { object-position: 64% 100%; }
   .hero__media::after { content: none; }
   .hero__veil {
     display: block;
