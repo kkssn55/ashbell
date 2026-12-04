@@ -553,6 +553,34 @@ html[lang="ko"] .qcard__sub { display: block; -webkit-line-clamp: none; }
 }
 html[lang="ko"] .stage__badge { letter-spacing: .06em; font-size: 9.5px; }
 
+/* the ninth hero is hidden until the game reveals it: an empty, fog-lit frame
+   with a single question mark instead of art */
+.stage__q {
+  display: none;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  font-family: var(--serif);
+  font-size: clamp(88px, 11vw, 146px);
+  line-height: 1;
+  color: rgba(201, 168, 106, .40);
+  text-shadow: 0 0 46px rgba(201, 168, 106, .18);
+  pointer-events: none;
+}
+.stage__q::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(170px, 24vw, 250px);
+  height: clamp(170px, 24vw, 250px);
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(201, 168, 106, .20);
+  border-radius: 50%;
+}
+.stage__art.is-mystery .stage__q { display: grid; }
+.stage__art.is-mystery .stage__badge { display: none; }
+
 .stage__cap {
   position: absolute;
   left: 0;
@@ -687,6 +715,19 @@ html[lang="ko"] .roster__name { font-family: var(--ko); font-weight: 600; }
 }
 html[lang="ko"] .roster__role { letter-spacing: .02em; font-size: 9.5px; }
 .roster__arrow { display: none; }
+.roster__q {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1;
+  color: rgba(201, 168, 106, .55);
+  text-shadow: 0 0 20px rgba(201, 168, 106, .28);
+  pointer-events: none;
+}
 
 /* ================================================================ ENEMIES */
 .enemies {
@@ -1475,6 +1516,7 @@ html[lang="ko"] .zones__name { font-size: 11px; letter-spacing: .01em; color: va
   }
   .roster__name { font-size: 10.5px; }
   .roster__role { font-size: 7.5px; letter-spacing: .04em; }
+  .roster__q { font-size: 19px; }
   .roster__item.is-on { opacity: 1; background: rgba(201, 168, 106, .12); }
   .roster__item:hover { transform: none; }
 

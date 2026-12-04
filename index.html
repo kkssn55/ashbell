@@ -47,7 +47,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=63">
+<link rel="stylesheet" href="assets/css/style.css?v=64">
 <script>document.documentElement.classList.add('js');</script>
 
 <script type="application/ld+json">
@@ -309,8 +309,8 @@
   <header class="vhead">
     <p class="eyebrow eyebrow--rule" data-ko="01 — 파티">01 &mdash; The party</p>
     <h2 class="h2" data-ko="아홉 중 넷.<br>누구를 데려갈지는 당신이 정한다.">Four of the nine.<br>Pick your four.</h2>
-    <p class="sub" data-ko="서약을 쌓는 호위 검사, 기세를 모으는 검사, 규칙을 깨는 파편. 아홉 영웅에게는 저마다 다른 싸움의 방식이 있다.">
-      An oath-stacking guardian, a swordsman gathering momentum, a fragment that breaks the rules &mdash; nine heroes, nine ways to fight.
+    <p class="sub" data-ko="서약을 쌓는 호위 검사, 기세를 모으는 검사, 그리고 아직 베일 속에 있는 하나. 아홉 영웅에게는 저마다 다른 싸움의 방식이 있다.">
+      An oath-stacking guardian, a swordsman gathering momentum, and one still behind the veil &mdash; nine heroes, nine ways to fight.
     </p>
   </header>
 
@@ -319,6 +319,7 @@
       <div class="stage__art">
         <img id="heroStage" src="assets/img/heroes/isel.webp" width="878" height="1560" alt="Isel — Ashbell hero art">
         <span class="stage__badge" data-ko="인게임 영웅 원화">In-game hero art</span>
+        <span class="stage__q" aria-hidden="true">?</span>
       </div>
       <figcaption class="stage__cap">
         <div class="hero-bio" data-hero="serin">
@@ -351,10 +352,10 @@
           <h3 class="hero-bio__name" data-ko="엘린">Elin</h3>
           <p class="hero-bio__story" data-ko="쓰러진 동료를 다시 일으킨다">Brings the fallen back to their feet</p>
         </div>
-        <div class="hero-bio" data-hero="errata">
-          <p class="hero-bio__role" data-ko="파편">Fragment</p>
-          <h3 class="hero-bio__name" data-ko="에라타">Errata</h3>
-          <p class="hero-bio__story" data-ko="버려진 데이터, 규칙을 깨는 자">Abandoned data that breaks the rules</p>
+        <div class="hero-bio" data-hero="mystery">
+          <p class="hero-bio__role" data-ko="숨겨진 영웅">Hidden Hero</p>
+          <h3 class="hero-bio__name" data-ko="???">???</h3>
+          <p class="hero-bio__story" data-ko="탑의 심층에서 특정 조건을 달성해야 만날 수 있는 숨겨진 아홉 번째 영웅.">A hidden ninth hero whose identity is revealed only when secret conditions are met deep within the Tower.</p>
         </div>
         <div class="hero-bio is-on" data-hero="isel">
           <p class="hero-bio__role" data-ko="호위 검사">Guardian Blade</p>
@@ -410,10 +411,10 @@
         <span class="roster__thumb"><img src="assets/img/heroes/camilla-360.webp" width="360" height="640" alt=""></span>
         <span class="roster__id"><span class="roster__name" data-ko="카밀라">Camilla</span><span class="roster__role" data-ko="도박꾼">Gambler</span></span>
       </button>
-      <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="errata" data-art="assets/img/heroes/errata.webp" data-name="Errata" data-name-ko="에라타">
+      <button class="roster__item roster__item--mystery" type="button" role="tab" aria-selected="false" data-hero-tab="mystery" data-art="assets/img/heroes/hidden.webp" data-name="???" data-name-ko="???" data-mystery="1">
         <span class="roster__no">09</span>
-        <span class="roster__thumb"><img src="assets/img/heroes/errata-360.webp" width="360" height="640" alt=""></span>
-        <span class="roster__id"><span class="roster__name" data-ko="에라타">Errata</span><span class="roster__role" data-ko="파편">Fragment</span></span>
+        <span class="roster__thumb"><img src="assets/img/heroes/hidden-360.webp" width="360" height="640" alt=""><span class="roster__q" aria-hidden="true">?</span></span>
+        <span class="roster__id"><span class="roster__name" data-ko="???">???</span><span class="roster__role" data-ko="숨겨진 영웅">Hidden Hero</span></span>
       </button>
     </div>
   </div>
@@ -713,6 +714,6 @@
 
 </main>
 
-<script src="assets/js/app.js?v=9" defer></script>
+<script src="assets/js/app.js?v=10" defer></script>
 </body>
 </html>

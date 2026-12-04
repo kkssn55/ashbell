@@ -245,6 +245,8 @@
       heroStage.src = tab.getAttribute('data-art');
       heroStage.alt = heroAlt(tab);
     }
+    var stageArt = heroStage ? heroStage.parentNode : null;
+    if (stageArt) stageArt.classList.toggle('is-mystery', tab.hasAttribute('data-mystery'));
     heroBios.forEach(function (b) {
       b.classList.toggle('is-on', b.getAttribute('data-hero') === key);
     });
