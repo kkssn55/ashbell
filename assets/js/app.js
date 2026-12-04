@@ -11,24 +11,24 @@
 
   var TITLES = {
     en: {
-      overview: 'Ashbell: The Endless Roll — Free Web Demo & iOS Beta | 애쉬벨 주사위 로그라이크',
+      overview: 'Ashbell: The Endless Roll — Free Demo, First Five Floors & iOS Beta | 애쉬벨 주사위 로그라이크',
       heroes: 'Heroes — Ashbell: The Endless Roll',
       enemies: 'Enemies & Bosses — Ashbell: The Endless Roll',
-      world: 'World & VFX — Ashbell: The Endless Roll',
+      world: 'Six Zones, Thirty Floors — Ashbell: The Endless Roll',
       play: 'Play & Press — Ashbell: The Endless Roll'
     },
     ko: {
-      overview: '애쉬벨: The Endless Roll — 무료 웹 데모 · iOS 베타 | 다크 판타지 주사위 로그라이크',
+      overview: '애쉬벨: The Endless Roll — 브라우저에서 5층까지 무료 · iOS 베타 | 어두운 판타지 주사위 로그라이크',
       heroes: '영웅 — 애쉬벨: The Endless Roll',
       enemies: '적과 보스 — 애쉬벨: The Endless Roll',
-      world: '세계와 전투 효과 — 애쉬벨: The Endless Roll',
+      world: '여섯 구역, 서른 층 — 애쉬벨: The Endless Roll',
       play: '플레이와 소식 — 애쉬벨: The Endless Roll'
     }
   };
 
   var DESCS = {
-    en: 'Ashbell: The Endless Roll (애쉬벨) is a dark-fantasy dice roguelike from Studio Ashbell. Play the free web demo in your browser, join the iOS TestFlight beta, and watch the trailer. 30 floors, 14 bosses, 9 heroes, 61 relics — 주사위 로그라이크 웹 데모.',
-    ko: '스튜디오 애쉬벨의 다크 판타지 주사위 로그라이크 《애쉬벨: The Endless Roll》. 브라우저에서 바로 즐기는 무료 웹 데모와 iOS TestFlight 베타. 30층의 탑, 보스 14종, 영웅 9명, 유물 61종.'
+    en: 'Ashbell: The Endless Roll (애쉬벨) is a dark-fantasy dice roguelike from Studio Ashbell. Play the first five floors free in your browser, join the iOS TestFlight beta, and watch the trailer. Six zones, 30 floors, 14 bosses, 9 heroes, 61 relics — 주사위 로그라이크 웹 데모.',
+    ko: '스튜디오 애쉬벨의 어두운 판타지 주사위 로그라이크 《애쉬벨: The Endless Roll》. 브라우저에서 5층까지 무료, iPhone은 TestFlight 베타. 여섯 구역 30층, 보스 14종, 영웅 9명, 유물 61종.'
   };
 
   /* ------------------------------------------------------------ language */

@@ -27,10 +27,15 @@ between them by URL hash, so back/forward and shared links work.
 | hash | view |
 | --- | --- |
 | `#overview` | key art, title, CTAs, and four cards into the other views |
-| `#heroes` | nine hero portraits with class and story |
-| `#enemies` | eight bosses (key art + in-game battle sprite) and the bestiary strip |
-| `#world` | four floor illustrations and four combat VFX sprites |
-| `#play` | the trailer, store links, press and studio details |
+| `#heroes` | nine hero portraits with the official class and one-line role |
+| `#enemies` | eight bosses (key art + in-game battle sprite), the fourteen-boss roster, and the bestiary strip |
+| `#world` | the three rules of the roll, four floor illustrations, four combat VFX sprites, and the six zones |
+| `#play` | the trailer, the free demo and TestFlight CTAs, store links, press and studio details |
+
+Hero names, classes, the nine one-line roles, the boss names, the zone names and the
+world copy are the official KO/EN text. The site makes no claim that the art is
+hand-made; the copy says only what is true — six zones, thirty floors, and an effect
+of its own for every skill.
 
 `assets/js/app.js` reads the hash, shows that section, marks the matching tab, sets
 `document.title` per view and language, and moves focus to the view.
