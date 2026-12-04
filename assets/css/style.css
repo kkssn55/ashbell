@@ -818,20 +818,36 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .nav__links { display: none; }
   .nav__side { margin-left: auto; }
 
-  /* mobile hero: full-bleed art, heavily veiled so the copy always reads */
-  .hero { min-height: 92vh; min-height: 92svh; padding: 112px 0 84px; }
-  .hero__inner { order: 0; }
-  .hero__media { position: absolute; inset: 0; width: auto; height: auto; margin: 0; order: 0; }
-  .hero__media img { object-position: 64% 100%; }
-  .hero__media::after { content: none; }
-  .hero__veil {
-    display: block;
-    background: linear-gradient(180deg, rgba(9, 7, 12, .97) 0%, rgba(9, 7, 12, .92) 26%, rgba(9, 7, 12, .68) 44%, rgba(9, 7, 12, .34) 60%, rgba(9, 7, 12, .42) 72%, rgba(9, 7, 12, .82) 88%, var(--bg) 100%);
+  /* mobile hero: copy, then the key art as a full-width banner */
+  .hero { min-height: 0; padding: 104px 0 0; }
+  .hero__inner { order: 1; padding-bottom: 4px; }
+  .hero__media {
+    position: relative;
+    inset: auto;
+    order: 2;
+    width: 100%;
+    height: auto;
+    margin-top: 30px;
   }
+  .hero__media img {
+    position: relative;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    animation: none;
+    transform: none;
+  }
+  .hero__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, var(--bg) 0%, rgba(11, 9, 14, .2) 18%, rgba(11, 9, 14, 0) 42%, rgba(9, 7, 12, .35) 100%);
+  }
+  .hero__veil { display: none; }
   .hero .fine { display: none; }
   .hero__die { display: none; }
   .hero .lede { max-width: 26em; }
-  .scroll-hint { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); margin: 0; }
+  .scroll-hint { position: relative; left: auto; bottom: auto; transform: none; order: 3; margin: 18px auto 30px; }
 
   .roll { height: 320vh; }
   .roll__grid { grid-template-columns: 1fr; gap: 10px; }
