@@ -1317,6 +1317,7 @@ html[lang="ko"] .studio__meta dt { letter-spacing: .08em; font-size: 10.5px; }
 
   .section { padding: 74px 0; }
   .roll { height: auto; }
+  .step { opacity: 1; }
   .roll__pin { position: static; height: auto; padding: 74px 0; overflow: visible; }
   .roll__grid { grid-template-columns: 1fr; gap: 34px; }
   .roll__copy { max-width: none; }

@@ -30,7 +30,7 @@
   var sc = +(q.get('scroll') || 0);
   if (sc) {
     f.addEventListener('load', function () {
-      setTimeout(function () { try { f.contentWindow.scrollTo(0, sc); } catch (e) {} }, 350);
+      setTimeout(function () { try { f.contentWindow.scrollBy(0, sc); } catch (e) {} }, 350);
     });
   }
 </script>
