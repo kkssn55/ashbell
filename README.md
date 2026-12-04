@@ -34,8 +34,10 @@ against a fixed light, and prints its number. It is drawn twice:
 
 `#heroes` is a selector, not a wall of cards: nine portraits are stacked in the
 stage, and the roster on the right switches which one is shown together with its
-class, name and story line. Names, classes and story text are the build's own
-(sword/serini ...), with Korean from the demo's `HEROES` / `HERO_STORY` tables.
+class, name and story line. Names, classes and story text come from the build
+itself (`HEROES` / `HERO_STORY` in the demo): sword Serin, berserk Sigrid,
+hex Noel, rogue Renka, saint Lucia, healer Elin, glitch Errata, exile Isel,
+gambler Camilla.
 On phones the stage becomes a portrait with its copy underneath and the roster a
 horizontal strip.
 
