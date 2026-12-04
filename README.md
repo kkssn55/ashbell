@@ -48,8 +48,12 @@ dice modelling anywhere on the page.
 ## Language
 
 Every translatable node carries `data-ko`; the English text is the markup itself and is
-stashed in `data-en` on first switch. Default is English. The choice persists in
-`localStorage` (`ashbell-lang`).
+stashed in `data-en` on first switch. The page opens in the language the reader's browser
+asks for: `?lang=ko` / `?lang=en` wins, then a choice the reader made by hand on an earlier
+visit (`localStorage`, `ashbell-lang`), then the system language — a browser whose first
+language is Korean (`ko`, `ko-KR`) opens on Korean, every other language on English.
+Names that live in the pickers' `data-name` / `data-name-ko` and `data-no` / `data-no-ko`
+attributes (bosses, heroes, floors) are rebuilt whenever the language changes.
 
 ## Search
 
