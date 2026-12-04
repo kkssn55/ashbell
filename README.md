@@ -16,6 +16,7 @@ Live: https://studioashbell.com/ashbell/
     assets/img/ashbell-title.svg
                           the title lockup from the same kit, kept for social and press use
     assets/img/heroes/    the nine hero portraits: <name>.webp (878w) and -360.webp thumbnails
+                          (the ninth is hidden.webp — a fog-lit placeholder, no character)
     assets/img/boss/      boss key art in 4:5 plus a 260px thumbnail each
     assets/img/floor/     the floor illustrations
     assets/img/mob/       in-game enemy sprites: one five-frame sheet each
@@ -31,7 +32,7 @@ between them by URL hash, so back/forward and shared links work.
 | hash | view |
 | --- | --- |
 | `#overview` | key art, title, CTAs, and four cards into the other views |
-| `#heroes` | nine hero portraits with the official class and one-line role |
+| `#heroes` | nine hero portraits with the official class and one-line role (the ninth shown as ???) |
 | `#enemies` | eight bosses (key art + in-game battle sprite), the fourteen-boss roster, and the bestiary strip |
 | `#world` | the three rules of the roll, four floor illustrations, four combat VFX sprites, and the six zones |
 | `#play` | the trailer, the free demo and TestFlight CTAs, store links, press and studio details |
