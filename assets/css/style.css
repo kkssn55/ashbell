@@ -500,7 +500,8 @@ html[lang="ko"] .qcard__label { font-family: var(--ko); font-weight: 600; font-s
 .stage {
   position: relative;
   margin: 0;
-  height: clamp(300px, 53svh, 560px);
+  align-self: stretch;
+  min-height: clamp(300px, 48svh, 520px);
   width: 100%;
   max-width: min(100%, 460px);
   justify-self: start;
