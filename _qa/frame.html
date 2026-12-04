@@ -17,7 +17,7 @@
   var target = q.get('target') || '';
   var w = q.get('w') || '390';
   var h = q.get('h') || '844';
-  var base = 'https://kkssn55.github.io/ashbell/';
+  var base = 'https://kkssn55.github.io/ashbell/?qa=' + Date.now();
   if (target && target !== 'top') base += '#' + target;
   var f = document.createElement('iframe');
   f.src = base;
