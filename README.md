@@ -66,8 +66,14 @@ attributes (bosses, heroes, floors) are rebuilt whenever the language changes.
 
 ## Search
 
-`<title>`, description, Open Graph, Twitter card, and Schema.org `VideoGame` JSON-LD are
-in `index.html`; `robots.txt` and `sitemap.xml` sit at the root.
+`<title>`, description, Open Graph, Twitter card, and Schema.org JSON-LD (`VideoGame`,
+`Organization`, `WebSite`) are in `index.html`; `robots.txt` and `sitemap.xml` sit at the root.
+
+The title and description are Korean-led with the English name kept in front, so the page
+answers both `애쉬벨` / `애쉬벨 게임` and `Ashbell: The Endless Roll` / `Ashbell dice roguelike`.
+`?lang=ko` and `?lang=en` are declared as hreflang alternates with `x-default` on the bare
+URL; a small inline script in the head makes each `?lang=` address self-canonical (canonical,
+`og:url`, `og:locale`), so the Korean version can be indexed as its own page.
 
 After deploying a new domain or URL, submit the site in
 [Google Search Console](https://search.google.com/search-console) and
