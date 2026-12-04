@@ -18,7 +18,7 @@
       play: 'Play & Press — Ashbell: The Endless Roll'
     },
     ko: {
-      overview: '애쉬벨: The Endless Roll — 무료 웹 데모 · iOS 베타 | 주사위 로그라이크',
+      overview: '애쉬벨: The Endless Roll — 무료 웹 데모 · iOS 베타 | 다크 판타지 주사위 로그라이크',
       heroes: '영웅 — 애쉬벨: The Endless Roll',
       enemies: '적과 보스 — 애쉬벨: The Endless Roll',
       world: '세계와 전투 효과 — 애쉬벨: The Endless Roll',
@@ -28,11 +28,50 @@
 
   var DESCS = {
     en: 'Ashbell: The Endless Roll (애쉬벨) is a dark-fantasy dice roguelike from Studio Ashbell. Play the free web demo in your browser, join the iOS TestFlight beta, and watch the trailer. 30 floors, 14 bosses, 9 heroes, 61 relics — 주사위 로그라이크 웹 데모.',
-    ko: '스튜디오 애쉬벨의 다크판타지 주사위 로그라이크 《애쉬벨: The Endless Roll》. 브라우저에서 바로 하는 무료 웹 데모와 iOS TestFlight 베타. 30층·보스 14종·영웅 9명·유물 61종의 주사위 로그라이크.'
+    ko: '스튜디오 애쉬벨의 다크 판타지 주사위 로그라이크 《애쉬벨: The Endless Roll》. 브라우저에서 바로 즐기는 무료 웹 데모와 iOS TestFlight 베타. 30층의 탑, 보스 14종, 영웅 9명, 유물 61종.'
   };
 
   /* ------------------------------------------------------------ language */
   var KEY = 'ashbell-lang';
+
+  /* Which language the page opens in: an explicit ?lang= first, then the
+     reader's own toggle from an earlier visit, then the system language —
+     a Korean browser lands on Korean, every other language on English. */
+  function urlLang() {
+    var m = /[?&]lang=(ko|en)(?:[&#]|$)/i.exec(window.location.search || '');
+    return m ? m[1].toLowerCase() : null;
+  }
+
+  function storedLang() {
+    try {
+      var v = localStorage.getItem(KEY);
+      if (v === 'ko' || v === 'en') return v;
+    } catch (e) {}
+    return null;
+  }
+
+  function systemLang() {
+    var primary = (navigator.languages && navigator.languages.length)
+      ? navigator.languages[0]
+      : (navigator.language || '');
+    return /^ko(-|$)/i.test(String(primary)) ? 'ko' : 'en';
+  }
+
+  function initialStateLang() {
+    return urlLang() || storedLang() || systemLang();
+  }
+
+  /* ?lang= in the address bar is a one-visit override; once the reader picks
+     a language by hand, keep the address in step with that choice */
+  function setUrlLang(next) {
+    if (!urlLang()) return;
+    try {
+      var url = new URL(window.location.href);
+      url.searchParams.set('lang', next);
+      history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch (e) {}
+  }
+
   var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-ko]'));
   var langButtons = Array.prototype.slice.call(document.querySelectorAll('[data-lang]'));
   var descTag = document.querySelector('meta[name="description"]');
@@ -55,7 +94,7 @@
 
     if (descTag) descTag.setAttribute('content', DESCS[lang]);
     document.title = TITLES[lang][viewFromHash()];
-    applyFloorLabel();
+    applyLabels();
 
     if (persist) {
       try { localStorage.setItem(KEY, lang); } catch (e) {}
@@ -63,8 +102,64 @@
   }
 
   langButtons.forEach(function (b) {
-    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang'), true); });
+    b.addEventListener('click', function () {
+      var next = b.getAttribute('data-lang');
+      setLang(next, true);
+      setUrlLang(next);
+    });
   });
+
+  /* ------------------------------------------------- names on the pickers
+     The boss, hero and floor captions are built from their tab's data
+     attributes, so they are rebuilt here whenever the language changes
+     rather than being swapped through data-ko. */
+  var activeHeroTab = null;
+  var activeBossTab = null;
+  var activeFloorTab = null;
+
+  function pickName(tab) {
+    if (!tab) return '';
+    if (lang === 'ko' && tab.getAttribute('data-name-ko')) return tab.getAttribute('data-name-ko');
+    return tab.getAttribute('data-name') || '';
+  }
+
+  function heroAlt(tab) {
+    return pickName(tab) + (lang === 'ko' ? ' — 애쉬벨 영웅 원화' : ' — Ashbell hero art');
+  }
+
+  function bossAlt(tab) {
+    return lang === 'ko' ? pickName(tab) + ' — 애쉬벨 보스 원화' : 'Key art of ' + pickName(tab);
+  }
+
+  function floorNoLabel(tab) {
+    if (!tab) return '';
+    if (lang === 'ko' && tab.getAttribute('data-no-ko')) return tab.getAttribute('data-no-ko');
+    return tab.getAttribute('data-no') || '';
+  }
+
+  function floorAlt(tab) {
+    return (lang === 'ko' ? '애쉬벨 층 원화 — ' : 'Ashbell floor art — ') + floorNoLabel(tab);
+  }
+
+  function applyLabels() {
+    if (activeHeroTab && heroStage) heroStage.alt = heroAlt(activeHeroTab);
+    if (activeBossTab) {
+      if (bossName) bossName.textContent = pickName(activeBossTab);
+      if (bossArt) bossArt.alt = bossAlt(activeBossTab);
+    }
+    if (activeFloorTab) {
+      if (floorNo) floorNo.textContent = floorNoLabel(activeFloorTab);
+      if (floorArt) floorArt.alt = floorAlt(activeFloorTab);
+    }
+    applyFloorLabel();
+  }
+
+  function firstOn(list) {
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].classList.contains('is-on')) return list[i];
+    }
+    return list[0] || null;
+  }
 
   /* ------------------------------------------------------------ router */
   function viewFromHash() {
@@ -145,9 +240,10 @@
       t.classList.toggle('is-on', on);
       t.setAttribute('aria-selected', on ? 'true' : 'false');
     });
+    activeHeroTab = tab;
     if (heroStage && tab.getAttribute('data-art')) {
       heroStage.src = tab.getAttribute('data-art');
-      heroStage.alt = tab.getAttribute('data-name') + ' — Ashbell hero art';
+      heroStage.alt = heroAlt(tab);
     }
     heroBios.forEach(function (b) {
       b.classList.toggle('is-on', b.getAttribute('data-hero') === key);
@@ -195,11 +291,12 @@
       t.classList.toggle('is-on', on);
       t.setAttribute('aria-selected', on ? 'true' : 'false');
     });
+    activeBossTab = tab;
     if (bossArt) {
       bossArt.src = tab.getAttribute('data-art');
-      bossArt.alt = 'Key art of ' + tab.getAttribute('data-name');
+      bossArt.alt = bossAlt(tab);
     }
-    if (bossName) bossName.textContent = tab.getAttribute('data-name');
+    if (bossName) bossName.textContent = pickName(tab);
     if (bossNo) bossNo.textContent = ('0' + (bossTabs.indexOf(tab) + 1)).slice(-2) + ' / 08';
     setSprite(bossSprite, tab.getAttribute('data-spr'), tab.getAttribute('data-ratio'));
     setSprite(bossSpriteMobile, tab.getAttribute('data-spr'), tab.getAttribute('data-ratio'));
@@ -237,11 +334,12 @@
       t.classList.toggle('is-on', on);
       t.setAttribute('aria-selected', on ? 'true' : 'false');
     });
+    activeFloorTab = tab;
     if (floorArt) {
       floorArt.src = tab.getAttribute('data-art');
-      floorArt.alt = 'Ashbell floor art — ' + (tab.getAttribute('data-no') || '');
+      floorArt.alt = floorAlt(tab);
     }
-    if (floorNo) floorNo.textContent = tab.getAttribute('data-no') || '';
+    if (floorNo) floorNo.textContent = floorNoLabel(tab);
     activeFloorKey = tab.getAttribute('data-label-key') || activeFloorKey;
     applyFloorLabel();
   }
@@ -260,7 +358,9 @@
         var screen = trailer.querySelector('.trailer__screen');
         var frame = document.createElement('iframe');
         frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
-        frame.title = 'Ashbell: The Endless Roll — Official Gameplay Trailer';
+        frame.title = lang === 'ko'
+          ? '애쉬벨: The Endless Roll — 공식 게임플레이 트레일러'
+          : 'Ashbell: The Endless Roll — Official Gameplay Trailer';
         frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
         frame.referrerPolicy = 'strict-origin-when-cross-origin';
         frame.allowFullscreen = true;
@@ -294,9 +394,10 @@
   }
 
   /* ------------------------------------------------------------ boot */
-  var saved = null;
-  try { saved = localStorage.getItem(KEY); } catch (e) {}
   showView();
-  setLang(saved === 'ko' ? 'ko' : 'en', false);
+  activeHeroTab = firstOn(heroTabs);
+  activeBossTab = firstOn(bossTabs);
+  activeFloorTab = firstOn(floorTabs);
+  setLang(initialStateLang(), false);
   onScroll();
 })();

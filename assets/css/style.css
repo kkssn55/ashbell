@@ -738,6 +738,8 @@ html[lang="ko"] .roster__role { letter-spacing: .02em; font-size: 9.5px; }
   overflow: hidden;
   text-overflow: ellipsis;
 }
+html[lang="ko"] .bosslist__name { font-family: var(--ko); font-weight: 600; letter-spacing: .01em; font-size: 12.5px; }
+html[lang="ko"] .bosslist__sub { letter-spacing: .06em; font-size: 10px; }
 
 .bossart {
   position: relative;
@@ -776,6 +778,7 @@ html[lang="ko"] .roster__role { letter-spacing: .02em; font-size: 9.5px; }
   color: #f7f1e4;
   line-height: 1.2;
 }
+html[lang="ko"] .bossart__name { font-family: var(--ko); font-weight: 700; letter-spacing: .01em; }
 
 .spritebadge { display: none; }
 
@@ -868,6 +871,7 @@ html[lang="ko"] .bestiary__note { letter-spacing: .03em; font-size: 10px; }
   color: var(--ink-3);
   white-space: nowrap;
 }
+html[lang="ko"] .bestiary__name { font-family: var(--ko); letter-spacing: .01em; font-size: 9.5px; }
 
 /* ================================================================ WORLD */
 .world {
@@ -902,6 +906,7 @@ html[lang="ko"] .bestiary__note { letter-spacing: .03em; font-size: 10px; }
   background: linear-gradient(180deg, transparent, rgba(7, 6, 10, .74) 40%, rgba(7, 6, 10, .96));
 }
 .floors__no { font-family: var(--serif); font-size: 9.5px; letter-spacing: .22em; color: rgba(238, 220, 184, .95); text-shadow: 0 1px 6px rgba(0,0,0,.9); }
+html[lang="ko"] .floors__no { font-family: var(--ko); letter-spacing: .04em; font-size: 10.5px; }
 .floors__name { font-size: 14px; color: #f7f1e6; letter-spacing: .01em; text-shadow: 0 1px 8px rgba(0,0,0,.85); }
 
 .floors__thumbs { display: flex; gap: 7px; margin-top: 9px; max-width: min(100%, 460px); }
