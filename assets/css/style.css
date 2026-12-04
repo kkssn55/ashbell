@@ -822,13 +822,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .hero { min-height: 92vh; min-height: 92svh; padding: 112px 0 84px; }
   .hero__inner { order: 0; }
   .hero__media { position: absolute; inset: 0; width: auto; height: auto; margin: 0; order: 0; }
-  .hero__media img { object-position: 74% 84%; }
+  .hero__media img { object-position: 48% 88%; }
   .hero__media::after { content: none; }
   .hero__veil {
     display: block;
-    background:
-      linear-gradient(180deg, rgba(9, 7, 12, .96) 0%, rgba(9, 7, 12, .88) 22%, rgba(9, 7, 12, .55) 40%, rgba(9, 7, 12, .55) 58%, rgba(9, 7, 12, .93) 82%, var(--bg) 100%);
+    background: linear-gradient(180deg, rgba(9, 7, 12, .97) 0%, rgba(9, 7, 12, .92) 26%, rgba(9, 7, 12, .68) 44%, rgba(9, 7, 12, .34) 60%, rgba(9, 7, 12, .42) 72%, rgba(9, 7, 12, .82) 88%, var(--bg) 100%);
   }
+  .hero .fine { display: none; }
   .hero__die { display: none; }
   .hero .lede { max-width: 26em; }
   .scroll-hint { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); margin: 0; }
