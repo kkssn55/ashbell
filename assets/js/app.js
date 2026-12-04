@@ -98,11 +98,14 @@
 
     if (changed) {
       current = target;
-      window.scrollTo(0, 0);
       var el = document.getElementById(target);
       if (el) {
         try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
       }
+      /* focusing a section can pull the page past the header on iOS Safari,
+         so settle at the top after the focus has been applied */
+      window.scrollTo(0, 0);
+      requestAnimationFrame(function () { window.scrollTo(0, 0); });
     }
   }
 
