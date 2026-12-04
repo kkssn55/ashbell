@@ -277,7 +277,7 @@ html[lang="ko"] .tab { letter-spacing: .06em; font-size: 11px; }
 .view {
   position: relative;
   padding-top: calc(var(--nav-h) + clamp(14px, 2.6vh, 34px));
-  padding-bottom: clamp(20px, 3.4vh, 44px);
+  padding-bottom: clamp(14px, 2.4vh, 34px);
   min-height: calc(100svh - var(--tab-h));
   outline: none;
 }
