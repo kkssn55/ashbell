@@ -10,7 +10,11 @@
   var PHI = (1 + Math.sqrt(5)) / 2;
 
   /* ---------------------------------------------------------- geometry */
-  function buildDodecahedron() {
+  /* A regular dodecahedron in the standard orientation:
+     20 vertices, 12 pentagonal faces. The face table below was derived from
+     the vertex set itself (edges = nearest neighbours, faces = the twelve
+     planar 5-cycles), so every vertex belongs to exactly three faces. */
+  var VERTS = (function () {
     var V = [], sx, sy, sz, a, b;
     for (sx = -1; sx <= 1; sx += 2)
       for (sy = -1; sy <= 1; sy += 2)
@@ -21,56 +25,30 @@
         V.push([a / PHI, b * PHI, 0]);
         V.push([b * PHI, 0, a / PHI]);
       }
-    var verts = V.map(function (v) {
+    return V.map(function (v) {
       var l = Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
       return [v[0] / l, v[1] / l, v[2] / l];
     });
+  })();
 
-    var dirs = [];
-    for (a = -1; a <= 1; a += 2)
-      for (b = -1; b <= 1; b += 2) {
-        dirs.push([0, a, b * PHI]);
-        dirs.push([a, b * PHI, 0]);
-        dirs.push([b * PHI, 0, a]);
-      }
-    var centers = dirs.map(function (c) {
-      var l = Math.sqrt(c[0] * c[0] + c[1] * c[1] + c[2] * c[2]);
-      return [c[0] / l, c[1] / l, c[2] / l];
+  var FACE_TABLE = [
+    [16, 10, 0, 9, 1], [3, 12, 2, 10, 16], [14, 8, 0, 10, 2], [3, 16, 1, 11, 17],
+    [15, 9, 0, 8, 4], [5, 11, 1, 9, 15], [6, 14, 2, 12, 18], [18, 12, 3, 17, 7],
+    [6, 13, 4, 8, 14], [17, 11, 5, 19, 7], [5, 15, 4, 13, 19], [19, 13, 6, 18, 7]
+  ];
+
+  var FACES = FACE_TABLE.map(function (idx, i) {
+    var c = [0, 0, 0];
+    idx.forEach(function (k) {
+      c[0] += VERTS[k][0]; c[1] += VERTS[k][1]; c[2] += VERTS[k][2];
     });
-
-    return centers.map(function (c, index) {
-      var dots = verts.map(function (v) { return v[0] * c[0] + v[1] * c[1] + v[2] * c[2]; });
-      var max = Math.max.apply(null, dots);
-      var idxs = [];
-      dots.forEach(function (d, i) { if (d > max - 1e-6) idxs.push(i); });
-
-      var p0 = verts[idxs[0]];
-      var proj = p0[0] * c[0] + p0[1] * c[1] + p0[2] * c[2];
-      var u = [p0[0] - proj * c[0], p0[1] - proj * c[1], p0[2] - proj * c[2]];
-      var ul = Math.sqrt(u[0] * u[0] + u[1] * u[1] + u[2] * u[2]);
-      u = [u[0] / ul, u[1] / ul, u[2] / ul];
-      var w = [
-        c[1] * u[2] - c[2] * u[1],
-        c[2] * u[0] - c[0] * u[2],
-        c[0] * u[1] - c[1] * u[0]
-      ];
-      var ang = function (v) {
-        return Math.atan2(
-          v[0] * w[0] + v[1] * w[1] + v[2] * w[2],
-          v[0] * u[0] + v[1] * u[1] + v[2] * u[2]
-        );
-      };
-      idxs.sort(function (i, j) { return ang(verts[i]) - ang(verts[j]); });
-
-      return {
-        center: c,
-        verts: idxs.map(function (i) { return verts[i]; }),
-        n: index + 1
-      };
-    });
-  }
-
-  var FACES = buildDodecahedron();
+    var l = Math.sqrt(c[0] * c[0] + c[1] * c[1] + c[2] * c[2]);
+    return {
+      center: [c[0] / l, c[1] / l, c[2] / l],
+      verts: idx.map(function (k) { return VERTS[k]; }),
+      n: i + 1
+    };
+  });
 
   /* ---------------------------------------------------------- matrices */
   function rotMatrix(rx, ry, rz) {
@@ -114,7 +92,7 @@
     var m = rotMatrix(rot[0], rot[1], rot[2]);
     var cx = size / 2 + offsetX * size;
     var cy = size / 2 + offsetY * size;
-    var R = size * 0.34 * scale;
+    var R = size * 0.58 * scale;
     var focal = 2.6;
 
     var faces = FACES.map(function (f) {
@@ -172,15 +150,16 @@
       }
       rad /= f.pts.length;
 
-      var fs = rad * 1.02;
+      var fs = rad * (f.num >= 10 ? 0.74 : 0.95);
       if (fs < 4) continue;
       ctx.save();
+      ctx.clip();
       ctx.font = '600 ' + fs.toFixed(1) + 'px "Cormorant Garamond", Georgia, serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      var ink = Math.min(0.92, 0.45 + t * 0.55);
-      ctx.fillStyle = 'rgba(38,20,6,' + ink.toFixed(2) + ')';
-      ctx.fillText(String(f.num), px, py + fs * 0.04);
+      var ink = Math.min(0.88, 0.4 + t * 0.55);
+      ctx.fillStyle = 'rgba(34,17,5,' + ink.toFixed(2) + ')';
+      ctx.fillText(String(f.num), px, py + fs * 0.05);
       ctx.restore();
     }
   }
@@ -238,7 +217,7 @@
         ctx.clearRect(0, 0, w, h);
         for (var i = 0; i < motes.length; i++) {
           var m = motes[i];
-          m.y -= m.vy * dt * 0.06;
+          m.y -= m.vy * dt * 0.0025;
           m.x += (m.vx + Math.sin(t * 0.6 + m.ph) * 0.0006) * dt * 0.06;
           if (m.y < -0.05) { m.y = 1.05; m.x = Math.random(); }
           if (m.x < -0.05) m.x = 1.05;
@@ -335,9 +314,9 @@
 
         ctx.clearRect(0, 0, S, rollState.h);
         drawGround(ctx, S, rollState.w, rollState.h);
-        drawDie(ctx, S, [0.9 + p * Math.PI * 1.6, 1.5 + p * Math.PI * 2.8, 0.4], 0.78, 0.19, -0.12);
+        drawDie(ctx, S, [0.9 + p * Math.PI * 1.6, 1.5 + p * Math.PI * 2.8, 0.4], 0.62, 0.17, -0.1);
         var front = frontNumber(rotMatrix(rx, ry, rz));
-        drawDie(ctx, S, [rx, ry, rz], 1, -0.02, bob / S);
+        drawDie(ctx, S, [rx, ry, rz], 1, -0.06, bob / S);
 
         if (front !== currentFate) {
           currentFate = front;
