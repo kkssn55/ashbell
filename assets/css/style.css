@@ -818,15 +818,28 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .nav__links { display: none; }
   .nav__side { margin-left: auto; }
 
-  .hero { min-height: 92vh; min-height: 92svh; padding: 118px 0 92px; }
-  .hero__media img { object-position: 74% 78%; }
-  .hero__veil {
-    background:
-      linear-gradient(180deg, rgba(9, 7, 12, .92) 0%, rgba(9, 7, 12, .72) 34%, rgba(9, 7, 12, .35) 58%, rgba(9, 7, 12, .85) 88%, var(--bg) 100%),
-      radial-gradient(90% 60% at 50% 82%, rgba(9, 7, 12, .1) 0%, rgba(9, 7, 12, .75) 100%);
+  /* mobile hero: copy first, then the key art as a masked band */
+  .hero { min-height: auto; padding: 96px 0 0; }
+  .hero__inner { order: 1; }
+  .hero__media {
+    position: relative;
+    inset: auto;
+    order: 2;
+    width: 100%;
+    height: min(54vw, 300px);
+    margin-top: 26px;
   }
+  .hero__media img { object-position: 72% 86%; animation: none; transform: none; }
+  .hero__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, var(--bg) 0%, rgba(11, 9, 14, .35) 26%, rgba(11, 9, 14, 0) 46%, rgba(9, 7, 12, .75) 100%);
+  }
+  .hero__veil { display: none; }
   .hero__die { display: none; }
   .hero .lede { max-width: 26em; }
+  .scroll-hint { position: relative; left: auto; bottom: auto; transform: none; order: 3; margin: 14px auto 26px; }
 
   .roll { height: 320vh; }
   .roll__grid { grid-template-columns: 1fr; gap: 10px; }
