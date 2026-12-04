@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashbell: The Endless Roll — Free Web Demo &amp; iOS Beta | 애쉬벨 주사위 로그라이크</title>
+<meta name="description" content="Ashbell: The Endless Roll (애쉬벨) is a dark-fantasy dice roguelike from Studio Ashbell. Play the free web demo in your browser, join the iOS TestFlight beta, and watch the trailer. 30 floors, 14 bosses, 9 heroes — 주사위 로그라이크 웹 데모.">
+<meta name="keywords" content="Ashbell, The Endless Roll, 애쉬벨, 애쉬벨 디 엔드리스 롤, 주사위 로그라이크, 주사위 로그라이트, dice roguelike, dice roguelite, roguelike RPG, web demo, 웹 데모, TestFlight, iOS beta, indie game, Studio Ashbell, 스튜디오 애쉬벨">
+<meta name="author" content="Studio Ashbell">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://kkssn55.github.io/ashbell/">
+<meta name="theme-color" content="#0b090e">
+<meta name="color-scheme" content="dark">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ashbell: The Endless Roll">
+<meta property="og:title" content="Ashbell: The Endless Roll — dark-fantasy dice roguelike">
+<meta property="og:description" content="A god left its dice behind. Climb the 30-floor tower where time has stopped. Free web demo in your browser, iOS beta on TestFlight.">
+<meta property="og:url" content="https://kkssn55.github.io/ashbell/">
+<meta property="og:image" content="https://kkssn55.github.io/ashbell/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ashbell: The Endless Roll — key art with the party before the tower">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ashbell: The Endless Roll — free web demo &amp; iOS beta">
+<meta name="twitter:description" content="Dark-fantasy dice roguelike. 30 floors, 14 bosses, 9 heroes. Play in your browser, free.">
+<meta name="twitter:image" content="https://kkssn55.github.io/ashbell/assets/img/og.jpg">
+
+<!-- Search Console / 서치어드바이저 verification: paste the token you get and uncomment.
+<meta name="google-site-verification" content="">
+<meta name="naver-site-verification" content="">
+-->
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/og.jpg">
+<link rel="preload" as="image" href="assets/img/keyart-hero.jpg" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Ashbell: The Endless Roll",
+  "alternateName": ["애쉬벨: 디 엔드리스 롤", "애쉬벨", "Ashbell"],
+  "description": "Ashbell: The Endless Roll is a dark-fantasy dice roguelike about climbing a 30-floor tower where time has stopped. A party of four from nine heroes rolls a pair of twelve-sided dice, takes on 14 bosses with their own gimmicks, and lives with the goddess's blessings and the devil's pacts.",
+  "url": "https://kkssn55.github.io/ashbell/",
+  "image": "https://kkssn55.github.io/ashbell/assets/img/og.jpg",
+  "genre": ["Roguelike", "Role-playing game", "Strategy", "Dark fantasy"],
+  "gamePlatform": ["Web browser", "iOS", "Android"],
+  "applicationCategory": "Game",
+  "inLanguage": ["en", "ko", "ja", "zh-Hans"],
+  "playMode": "SinglePlayer",
+  "operatingSystem": "iOS, Android, Web",
+  "author": {
+    "@type": "Person",
+    "name": "Studio Ashbell",
+    "alternateName": "애쉬벨"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Studio Ashbell",
+    "alternateName": "스튜디오 애쉬벨",
+    "email": "contact@studioashbell.com",
+    "founder": { "@type": "Person", "name": "Studio Ashbell" },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Incheon",
+      "addressCountry": "KR"
+    }
+  },
+  "trailer": {
+    "@type": "VideoObject",
+    "name": "Ashbell: The Endless Roll — Official Gameplay Trailer",
+    "description": "Official gameplay trailer for Ashbell: The Endless Roll.",
+    "thumbnailUrl": "https://i.ytimg.com/vi/F3OeuwKuyJU/maxresdefault.jpg",
+    "embedUrl": "https://www.youtube.com/embed/F3OeuwKuyJU",
+    "contentUrl": "https://www.youtube.com/watch?v=F3OeuwKuyJU"
+  },
+  "offers": {
+    "@type": "Offer",
+    "name": "Free web demo",
+    "price": "0",
+    "priceCurrency": "KRW",
+    "availability": "https://schema.org/InStock",
+    "url": "https://ashbellglobaldemo.vercel.app"
+  },
+  "sameAs": [
+    "https://kkssn55.itch.io/ashbell-the-endless-roll",
+    "https://gamejolt.com/games/ashbell-the-endless-roll/1125243",
+    "https://www.indiedb.com/games/ashbell-the-endless-roll"
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="#top" aria-label="Ashbell — top of page">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M16 3 L28 12 L23.6 26 L8.4 26 L4 12 Z"/><path d="M16 3 L16 16 M16 16 L4 12 M16 16 L28 12 M16 16 L8.4 26 M16 16 L23.6 26"/></g></svg>
+      </span>
+      <span class="brand__text">ASHBELL</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Main">
+      <a href="#roll" data-ko="굴림">The Roll</a>
+      <a href="#trailer" data-ko="트레일러">Trailer</a>
+      <a href="#features" data-ko="게임성">Features</a>
+      <a href="#heroes" data-ko="영웅">Heroes</a>
+      <a href="#press" data-ko="소식">Press</a>
+      <a href="#studio" data-ko="스튜디오">Studio</a>
+    </nav>
+
+    <div class="nav__side">
+      <div class="lang" role="group" aria-label="Language">
+        <button class="lang__btn is-on" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <span class="lang__sep" aria-hidden="true">/</span>
+        <button class="lang__btn" type="button" data-lang="ko" aria-pressed="false">KO</button>
+      </div>
+      <a class="btn btn--primary btn--sm" href="https://ashbellglobaldemo.vercel.app" target="_blank" rel="noopener" data-ko="웹 데모 플레이">Play demo</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ---------------------------------------------------------------- HERO -->
+<section class="hero" id="top">
+  <div class="hero__media">
+    <img src="assets/img/keyart-hero.jpg" width="1932" height="828" alt="The party of four before the tower where time has stopped, under a red moon" fetchpriority="high">
+  </div>
+  <div class="hero__veil" aria-hidden="true"></div>
+  <canvas class="hero__die" id="heroDie" aria-hidden="true"></canvas>
+
+  <div class="wrap hero__inner">
+    <p class="eyebrow" data-ko="다크판타지 주사위 로그라이크 · iOS · 웹">Dark-fantasy dice roguelike &middot; iOS &amp; Web</p>
+    <h1 class="hero__title">
+      <span class="hero__name">ASHBELL</span>
+      <span class="hero__sub">The Endless Roll</span>
+    </h1>
+    <p class="lede" data-ko="신이 남긴 주사위가 있다. 시간이 멈춘 서른 층의 탑을 오른다. 영웅 넷, 12면체 주사위 두 개, 그리고 언젠가 반드시 청구될 거래.">
+      A god left its dice behind. Climb the thirty-floor tower where time has stopped &mdash; four heroes, a pair of twelve-sided dice, and a bargain that comes due later.
+    </p>
+    <div class="cta">
+      <a class="btn btn--primary" href="https://ashbellglobaldemo.vercel.app" target="_blank" rel="noopener">
+        <span data-ko="웹 데모 플레이">Play the web demo</span>
+        <svg class="btn__arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="btn btn--ghost" href="https://testflight.apple.com/join/vkWts7CS" target="_blank" rel="noopener" data-ko="iOS 베타 (TestFlight)">iOS beta &middot; TestFlight</a>
+      <a class="btn btn--text" href="#trailer" data-ko="트레일러 보기">Watch the trailer</a>
+    </div>
+    <ul class="facts">
+      <li data-ko="30층">30 floors</li>
+      <li data-ko="보스 14종">14 bosses</li>
+      <li data-ko="영웅 9명">9 heroes</li>
+      <li data-ko="4인 파티">4-hero party</li>
+    </ul>
+    <p class="fine" data-ko="브라우저에서 바로, 다운로드도 가입도 없이 무료. 웹 데모는 한국어·영어·일본어·중국어를 지원합니다.">
+      Free in your browser &mdash; no download, no account. The web demo speaks English, Korean, Japanese and Chinese.
+    </p>
+  </div>
+
+  <a class="scroll-hint" href="#roll" aria-label="Scroll to the roll">
+    <span data-ko="스크롤">Scroll</span>
+    <span class="scroll-hint__line" aria-hidden="true"></span>
+  </a>
+</section>
+
+<!-- ---------------------------------------------------------------- THE ROLL -->
+<section class="roll" id="roll">
+  <div class="roll__pin">
+    <div class="wrap roll__grid">
+      <div class="roll__text">
+        <p class="eyebrow" data-ko="01 — 굴림">01 &mdash; The Roll</p>
+        <h2 class="h2" data-ko="주사위 두 개. 끝나지 않는 탑.">Two dice. One endless tower.</h2>
+
+        <div class="steps">
+          <article class="step is-on">
+            <h3 data-ko="모든 한 걸음은 굴림에서 시작된다.">Every step is a roll.</h3>
+            <p data-ko="12면체 주사위 두 개가 탁자 위에 떨어진다. 높은 눈은 깊게 베고, 낮은 눈은 피로 값을 치른다.">
+              A pair of twelve-sided dice lands on the table. High rolls cut deep &mdash; low rolls cost you blood.
+            </p>
+          </article>
+          <article class="step">
+            <h3 data-ko="그다음은 선택이다.">Then a choice.</h3>
+            <p data-ko="마주친 것을 싸울지, 보물을 챙길지, 함정에 들어설지. 아니면 여신의 축복과 악마의 계약을 함께 받을지 — 둘 다 나중에 청구된다.">
+              Fight what you find, take the treasure, step into the trap &mdash; or take the goddess's blessing and the devil's contract, both of which come due later.
+            </p>
+          </article>
+          <article class="step">
+            <h3 data-ko="탑은 기억한다.">The tower remembers.</h3>
+            <p data-ko="지금까지 9,417번의 등반. 탑은 당신이 기억하지 못하는 등반까지 세고 있다.">
+              Nine thousand four hundred and seventeen climbs so far. It is keeping count of the ones you do not remember.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="roll__stage">
+        <div class="die-wrap">
+          <canvas id="rollDie" aria-hidden="true"></canvas>
+          <noscript><p class="die-fallback">Two twelve-sided dice.</p></noscript>
+        </div>
+        <p class="fate" aria-hidden="true"><span class="fate__label">Fate</span><span class="fate__value" id="fateValue">8</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ---------------------------------------------------------------- TRAILER -->
+<section class="section trailer" id="trailer">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow" data-ko="02 — 트레일러">02 &mdash; Trailer</p>
+      <h2 class="h2" data-ko="공식 트레일러">Official trailer</h2>
+      <p class="sub" data-ko="소리를 켜고 보세요. 주사위, 피, 그리고 당신을 반기지 않는 탑.">
+        Sound on. Dice, blood, and a tower that would rather you stayed outside.
+      </p>
+    </header>
+
+    <figure class="video">
+      <div class="video__frame">
+        <iframe src="https://www.youtube.com/embed/F3OeuwKuyJU?rel=0&amp;modestbranding=1"
+                title="Ashbell: The Endless Roll — Official Gameplay Trailer"
+                loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <figcaption><a href="https://www.youtube.com/watch?v=F3OeuwKuyJU" target="_blank" rel="noopener" data-ko="유튜브에서 보기">Watch on YouTube</a></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ---------------------------------------------------------------- FEATURES -->
+<section class="section features" id="features">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow" data-ko="03 — 게임성">03 &mdash; How it plays</p>
+      <h2 class="h2" data-ko="주사위 한 번에 읽히는 로그라이크.">A roguelike you can read like a dice roll.</h2>
+      <p class="sub" data-ko="한 번의 굴림, 한 번의 선택. 그 위에 쌓이는 30층.">
+        One roll, one choice, thirty floors stacked on top of them.
+      </p>
+    </header>
+
+    <div class="grid grid--features">
+      <article class="feature">
+        <span class="feature__num">01</span>
+        <h3 data-ko="12면체 주사위 두 개">Two twelve-sided dice</h3>
+        <p data-ko="손에 쥔 두 주사위가 전투가 시작되기도 전에 결과를 정한다. 높은 눈은 깊게 베고, 낮은 눈은 대가를 요구한다.">The pair in your hand decides the fight before it starts. High rolls cut deep; low rolls cost you.</p>
+      </article>
+      <article class="feature">
+        <span class="feature__num">02</span>
+        <h3 data-ko="영웅 9명, 그중 넷">Nine heroes, pick four</h3>
+        <p data-ko="수호의 검, 주술사, 도적, 타락한 성녀. 영웅마다 고유 필살기와 전용 컷인이 있다.">Guardian Blade, Hexer, Rogue, Fallen Saint and more &mdash; each with a signature ultimate and its own cut-in.</p>
+      </article>
+      <article class="feature">
+        <span class="feature__num">03</span>
+        <h3 data-ko="보스 14종, 규칙 14가지">Fourteen bosses, fourteen rules</h3>
+        <p data-ko="목 없는 문지기의 등불은 싸우는 동안에도 꺼져 간다. 기믹을 깨거나, 깨지거나.">The Headless Gatekeeper's lantern burns down while you fight him. Break the mechanic, or be broken.</p>
+      </article>
+      <article class="feature">
+        <span class="feature__num">04</span>
+        <h3 data-ko="축복이거나, 악마의 계약이거나">A blessing, or a devil's pact</h3>
+        <p data-ko="여신의 축복과 악마의 계약은 둘 다 나중에 청구된다. 값을 치를 사람이 당신이 아닐 수도 있다.">The goddess's boon and the devil's bargain both come due later &mdash; and the bill is not always paid by you.</p>
+      </article>
+      <article class="feature">
+        <span class="feature__num">05</span>
+        <h3 data-ko="유물, 대장간, 9,417번째 등반">Relics, forge, the 9,417th climb</h3>
+        <p data-ko="유물을 모으고, 대장간에서 +7까지 벼리고, 쓰러질 때마다 조금씩 더 알게 된다.">Collect relics, push gear to +7 at the smithy, and learn a little more of the tower with every fall.</p>
+      </article>
+      <article class="feature">
+        <span class="feature__num">06</span>
+        <h3 data-ko="세 갈래 엔딩">Three ways down</h3>
+        <p data-ko="꼭대기에서 무엇을 할지는 직접 정한다. 탑은 세 가지 방식으로 끝난다.">What you do at the top is yours to decide. The tower ends three ways.</p>
+      </article>
+    </div>
+
+    <div class="shots" aria-label="Screenshots from the game">
+      <figure class="shot"><img src="assets/img/shot-01.jpg" width="480" height="1043" loading="lazy" alt="Ashbell screenshot: two twelve-sided dice and a party of four in a cathedral corridor"></figure>
+      <figure class="shot"><img src="assets/img/shot-02.jpg" width="480" height="1043" loading="lazy" alt="Ashbell screenshot: boss fight against the Hundred-Times-Dead Immortal King"></figure>
+      <figure class="shot"><img src="assets/img/shot-03.jpg" width="480" height="1043" loading="lazy" alt="Ashbell screenshot: hero screen showing Isel, the Guardian Blade"></figure>
+      <figure class="shot"><img src="assets/img/shot-04.jpg" width="480" height="1043" loading="lazy" alt="Ashbell screenshot: ultimate skill cut-in for Empty Throne Vow"></figure>
+    </div>
+    <p class="shots__note" data-ko="현재 iOS 빌드(v177.1)의 앱스토어 스크린샷.">App Store screenshots from the current iOS build (v177.1).</p>
+  </div>
+</section>
+
+<!-- ---------------------------------------------------------------- HEROES -->
+<section class="section heroes" id="heroes">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow" data-ko="04 — 파티">04 &mdash; The party</p>
+      <h2 class="h2" data-ko="아홉 중 넷. 누구를 데려갈지는 당신이 정한다.">Four of the nine. Pick your four.</h2>
+      <p class="sub" data-ko="도발로 길을 여는 검, 이성을 버리는 광전사, 주사위의 눈금을 비트는 주술사, 상처를 다시 찢는 도적.">
+        The sword that cuts fate, the berserker who trades her mind for strength, the hex that bends the roll, and the rogue who opens old wounds.
+      </p>
+    </header>
+
+    <div class="grid grid--heroes">
+      <article class="hero-card" tabindex="0">
+        <div class="hero-card__img">
+          <img src="assets/img/hero-seren.jpg" srcset="assets/img/hero-seren-520.jpg 520w, assets/img/hero-seren.jpg 1000w" sizes="(max-width:760px) 50vw, 25vw" width="1000" height="1000" loading="lazy" alt="Concept art of Seren, a black-haired swordswoman with an eyepatch and a red coat">
+        </div>
+        <div class="hero-card__body">
+          <p class="hero-card__role" data-ko="검사">The Sword</p>
+          <h3 class="hero-card__name">Seren</h3>
+          <p class="hero-card__quote" data-ko="운명을 벤다. 주사위가 정한 운명까지도.">Cuts fate itself &mdash; even the fate the dice decide.</p>
+        </div>
+      </article>
+
+      <article class="hero-card" tabindex="0">
+        <div class="hero-card__img">
+          <img src="assets/img/hero-sigrid.jpg" srcset="assets/img/hero-sigrid-520.jpg 520w, assets/img/hero-sigrid.jpg 1000w" sizes="(max-width:760px) 50vw, 25vw" width="1000" height="1000" loading="lazy" alt="Concept art of Sigrid, a red-haired wolf-eared berserker swinging a two-handed axe">
+        </div>
+        <div class="hero-card__body">
+          <p class="hero-card__role" data-ko="광전사">The Berserker</p>
+          <h3 class="hero-card__name">Sigrid</h3>
+          <p class="hero-card__quote" data-ko="이성을 잃으면 짐승이 된다. 그게 가장 강할 때다.">Lose yourself, and become the strongest thing in the room.</p>
+        </div>
+      </article>
+
+      <article class="hero-card" tabindex="0">
+        <div class="hero-card__img">
+          <img src="assets/img/hero-noel.jpg" srcset="assets/img/hero-noel-520.jpg 520w, assets/img/hero-noel.jpg 1000w" sizes="(max-width:760px) 50vw, 25vw" width="1000" height="1000" loading="lazy" alt="Concept art of Noel, a lavender-haired hexer holding a skull staff and a floating die">
+        </div>
+        <div class="hero-card__body">
+          <p class="hero-card__role" data-ko="주술사">The Hexer</p>
+          <h3 class="hero-card__name">Noel</h3>
+          <p class="hero-card__quote" data-ko="주사위가 이미 정해 버린 것을 비튼다.">Bends what the dice have already decided.</p>
+        </div>
+      </article>
+
+      <article class="hero-card" tabindex="0">
+        <div class="hero-card__img">
+          <img src="assets/img/hero-renka.jpg" srcset="assets/img/hero-renka-520.jpg 520w, assets/img/hero-renka.jpg 1000w" sizes="(max-width:760px) 50vw, 25vw" width="1000" height="1000" loading="lazy" alt="Concept art of Renka, an olive-scarfed rogue holding twin daggers">
+        </div>
+        <div class="hero-card__body">
+          <p class="hero-card__role" data-ko="도적">The Rogue</p>
+          <h3 class="hero-card__name">Renka</h3>
+          <p class="hero-card__quote" data-ko="오래된 상처를 다시 찢는다.">Rips old wounds back open.</p>
+        </div>
+      </article>
+    </div>
+
+    <p class="fine fine--center" data-ko="컨셉 아트입니다. 인게임 캐릭터는 픽셀 아트이며, 현재 빌드에서 영웅 9명을 플레이할 수 있습니다.">
+      Concept art &mdash; the in-game cast is pixel art. Nine heroes are playable in the current build.
+    </p>
+  </div>
+</section>
+
+<!-- ---------------------------------------------------------------- PRESS -->
+<section class="section press" id="press">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow" data-ko="05 — 소식과 플랫폼">05 &mdash; Press &amp; platforms</p>
+      <h2 class="h2" data-ko="탑 밖에서">Out in the world</h2>
+    </header>
+
+    <div class="press__grid">
+      <a class="press-card" href="https://www.gamemeca.com/view.php?gid=1784817" target="_blank" rel="noopener">
+        <p class="press-card__meta"><span>GameMeca</span><span>2026.12.04</span></p>
+        <h3 class="press-card__title">주사위 로그라이크 '애쉬벨' 웹 데모와 iOS 베타 공개</h3>
+        <p class="press-card__en">Dice roguelike &lsquo;Ashbell&rsquo; opens its web demo and iOS beta <span class="press-card__tr">(translated from Korean)</span></p>
+        <p class="press-card__quote" data-ko="“신이 남긴 주사위를 활용해 시간이 멈춘 30층 높이의 탑을 정복해 나가는 전략 로그라이크.”">
+          &ldquo;A strategy roguelike about climbing a 30-floor tower where time has stopped, using the dice a god left behind.&rdquo;
+        </p>
+        <span class="press-card__more"><span data-ko="기사 읽기">Read the article</span>
+          <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+
+      <ul class="platforms">
+        <li><a href="https://ashbellglobaldemo.vercel.app" target="_blank" rel="noopener">
+          <span class="platforms__name">Web demo</span>
+          <span class="platforms__sub" data-ko="브라우저에서 바로">Play in your browser</span>
+        </a></li>
+        <li><a href="https://testflight.apple.com/join/vkWts7CS" target="_blank" rel="noopener">
+          <span class="platforms__name">iOS beta</span>
+          <span class="platforms__sub" data-ko="TestFlight 초대">TestFlight invite</span>
+        </a></li>
+        <li><a href="https://kkssn55.itch.io/ashbell-the-endless-roll" target="_blank" rel="noopener">
+          <span class="platforms__name">itch.io</span>
+          <span class="platforms__sub" data-ko="데모 페이지">Demo page</span>
+        </a></li>
+        <li><a href="https://gamejolt.com/games/ashbell-the-endless-roll/1125243" target="_blank" rel="noopener">
+          <span class="platforms__name">Game Jolt</span>
+          <span class="platforms__sub" data-ko="게임 페이지">Game page</span>
+        </a></li>
+        <li><a href="https://www.indiedb.com/games/ashbell-the-endless-roll" target="_blank" rel="noopener">
+          <span class="platforms__name">IndieDB</span>
+          <span class="platforms__sub" data-ko="게임 페이지">Game page</span>
+        </a></li>
+        <li><a href="https://www.youtube.com/watch?v=F3OeuwKuyJU" target="_blank" rel="noopener">
+          <span class="platforms__name">YouTube</span>
+          <span class="platforms__sub" data-ko="공식 트레일러">Official trailer</span>
+        </a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ---------------------------------------------------------------- CTA BAND -->
+<section class="band">
+  <div class="band__art" aria-hidden="true"></div>
+  <div class="wrap band__inner">
+    <p class="eyebrow" data-ko="지금 플레이">Play now</p>
+    <h2 class="band__title" data-ko="탑은 열려 있다.">The tower is open.</h2>
+    <div class="cta cta--center">
+      <a class="btn btn--primary" href="https://ashbellglobaldemo.vercel.app" target="_blank" rel="noopener" data-ko="웹 데모 플레이">Play the web demo</a>
+      <a class="btn btn--ghost" href="https://testflight.apple.com/join/vkWts7CS" target="_blank" rel="noopener" data-ko="iOS 베타 (TestFlight)">iOS beta &middot; TestFlight</a>
+    </div>
+  </div>
+</section>
+
+<!-- ---------------------------------------------------------------- STUDIO -->
+<section class="section studio" id="studio">
+  <div class="wrap studio__grid">
+    <div>
+      <p class="eyebrow" data-ko="06 — 스튜디오">06 &mdash; Studio</p>
+      <h2 class="h2">Studio Ashbell</h2>
+      <p class="studio__text" data-ko="인천의 1인 스튜디오. 어두운 판타지와 주사위 하나로 탑을 쌓는다. 기획, 개발, 아트 디렉션까지 애쉬벨이 직접 만든다.">
+        A one-person studio in Incheon, Republic of Korea, building a dark-fantasy dice roguelike one roll at a time. Designed, built and directed by Studio Ashbell.
+      </p>
+      <p class="studio__text studio__text--dim" data-ko="보도 자료, 키아트, 스크린샷, 인터뷰 요청은 메일로 보내 주세요.">
+        Press kit, key art, screenshots and interviews: just ask.
+      </p>
+      <div class="cta">
+        <a class="btn btn--primary" href="mailto:contact@studioashbell.com?subject=Ashbell%20%E2%80%94%20press%20enquiry">contact@studioashbell.com</a>
+      </div>
+    </div>
+
+    <dl class="studio__meta">
+      <div><dt data-ko="스튜디오">Studio</dt><dd>Studio Ashbell <span class="dim">/ 스튜디오 애쉬벨</span></dd></div>
+      <div><dt data-ko="개발">Developer</dt><dd>Studio Ashbell <span class="dim">/ 애쉬벨</span></dd></div>
+      <div><dt data-ko="위치">Location</dt><dd>Incheon, Republic of Korea</dd></div>
+      <div><dt data-ko="사업자등록번호">Business reg. no.</dt><dd>883-56-00979</dd></div>
+      <div><dt data-ko="문의">Contact</dt><dd><a href="mailto:contact@studioashbell.com">contact@studioashbell.com</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <span class="brand__text">ASHBELL</span>
+      <p data-ko="다크판타지 주사위 로그라이크. 스튜디오 애쉬벨 제작.">A dark-fantasy dice roguelike by Studio Ashbell.</p>
+    </div>
+    <nav class="footer__links" aria-label="Footer">
+      <a href="https://ashbellglobaldemo.vercel.app" target="_blank" rel="noopener">Web demo</a>
+      <a href="https://testflight.apple.com/join/vkWts7CS" target="_blank" rel="noopener">TestFlight</a>
+      <a href="https://kkssn55.itch.io/ashbell-the-endless-roll" target="_blank" rel="noopener">itch.io</a>
+      <a href="https://gamejolt.com/games/ashbell-the-endless-roll/1125243" target="_blank" rel="noopener">Game Jolt</a>
+      <a href="https://www.indiedb.com/games/ashbell-the-endless-roll" target="_blank" rel="noopener">IndieDB</a>
+      <a href="https://www.youtube.com/watch?v=F3OeuwKuyJU" target="_blank" rel="noopener">YouTube</a>
+      <a href="mailto:contact@studioashbell.com">Email</a>
+    </nav>
+    <p class="footer__legal" data-ko="© 2026 스튜디오 애쉬벨. Ashbell: The Endless Roll과 모든 아트의 권리는 스튜디오 애쉬벨에 있습니다.">
+      &copy; 2026 Studio Ashbell. Ashbell: The Endless Roll and all artwork &copy; Studio Ashbell. All rights reserved.
+    </p>
+  </div>
+</footer>
+
+<script src="assets/js/dice.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
