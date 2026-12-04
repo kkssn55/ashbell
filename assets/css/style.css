@@ -1264,7 +1264,7 @@ html[lang="ko"] .press__more { letter-spacing: .04em; font-size: 10px; }
   /* heroes */
   .heroes { display: block; }
   .stage { position: relative; height: auto; max-width: none; }
-  .stage__art { position: relative; aspect-ratio: 4 / 5; border-radius: 5px; }
+  .stage__art { position: relative; aspect-ratio: 4 / 4.6; border-radius: 5px; }
   .stage__art img { object-position: 50% 14%; }
   .stage__cap {
     position: absolute;
