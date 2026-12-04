@@ -164,9 +164,9 @@
     }
   }
 
-  function drawGround(ctx, size, w, h) {
-    var g = ctx.createRadialGradient(w / 2, h * 0.78, 0, w / 2, h * 0.78, w * 0.55);
-    g.addColorStop(0, 'rgba(0,0,0,.55)');
+  function drawGround(ctx, w, h, alpha) {
+    var g = ctx.createRadialGradient(w / 2, h * 0.8, 0, w / 2, h * 0.8, w * 0.42);
+    g.addColorStop(0, 'rgba(0,0,0,' + (alpha || 0.35) + ')');
     g.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
@@ -297,7 +297,7 @@
       if (heroVisible && heroState) {
         var hx = reduceMotion ? -0.4 : -0.45 + sy * 0.0018 + Math.sin(t * 0.5) * 0.05;
         var hy = reduceMotion ? 0.6 : 0.55 + sy * 0.0046 + t * 0.14;
-        drawGround(heroState.ctx, heroState.w, heroState.w, heroState.h);
+        drawGround(heroState.ctx, heroState.w, heroState.h, 0.3);
         drawDie(heroState.ctx, heroState.w, [hx, hy, 0.12], 1, 0, 0);
       }
       if (embers && heroVisible) embers.draw(t, dt);
@@ -313,7 +313,7 @@
         var bob = Math.sin(p * Math.PI) * S * 0.012;
 
         ctx.clearRect(0, 0, S, rollState.h);
-        drawGround(ctx, S, rollState.w, rollState.h);
+        drawGround(ctx, rollState.w, rollState.h, 0.4);
         drawDie(ctx, S, [0.9 + p * Math.PI * 1.6, 1.5 + p * Math.PI * 2.8, 0.4], 0.62, 0.17, -0.1);
         var front = frontNumber(rotMatrix(rx, ry, rz));
         drawDie(ctx, S, [rx, ry, rz], 1, -0.06, bob / S);
