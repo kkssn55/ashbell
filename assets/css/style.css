@@ -722,10 +722,10 @@ html[lang="ko"] .roster__role { letter-spacing: .02em; font-size: 9.5px; }
   display: grid;
   place-items: center;
   font-family: var(--serif);
-  font-size: 26px;
+  font-size: 32px;
   line-height: 1;
-  color: rgba(201, 168, 106, .55);
-  text-shadow: 0 0 20px rgba(201, 168, 106, .28);
+  color: rgba(201, 168, 106, .62);
+  text-shadow: 0 0 22px rgba(201, 168, 106, .30);
   pointer-events: none;
 }
 
