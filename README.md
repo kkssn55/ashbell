@@ -10,8 +10,10 @@ Live: https://kkssn55.github.io/ashbell/
     index.html            the whole page (EN default, KO toggle)
     assets/css/style.css  layout and theme
     assets/js/dice.js     the dodecahedron (d12) renderer, scroll engine, embers
-    assets/js/site.js     language toggle, sticky nav, reveal-on-scroll
+    assets/js/site.js     language toggle, nav, hero roster, trailer, reveal
     assets/img/           web-sized art (sources live in work/ashbell, not here)
+    assets/img/heroes/    the nine hero portraits: <name>.webp (878w) and
+                          <name>-360.webp (roster thumbnails)
     robots.txt, sitemap.xml
     tools/build_assets.py regenerates assets/img from the source art
 
@@ -27,6 +29,15 @@ against a fixed light, and prints its number. It is drawn twice:
   with progress.
 
 `prefers-reduced-motion` freezes the dice at a fixed angle.
+
+## The hero roster
+
+`#heroes` is a selector, not a wall of cards: nine portraits are stacked in the
+stage, and the roster on the right switches which one is shown together with its
+class, name and story line. Names, classes and story text are the build's own
+(sword/serini ...), with Korean from the demo's `HEROES` / `HERO_STORY` tables.
+On phones the stage becomes a portrait with its copy underneath and the roster a
+horizontal strip.
 
 ## Language
 
