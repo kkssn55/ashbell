@@ -114,6 +114,14 @@
   }
   window.addEventListener('hashchange', showView);
 
+  /* a deep link (#heroes and so on) also makes the browser jump to the section
+     id after our own scroll, so settle at the top once the page has laid out */
+  function settleTop() { window.scrollTo(0, 0); }
+  window.addEventListener('load', function () {
+    settleTop();
+    setTimeout(settleTop, 80);
+  });
+
   /* ------------------------------------------------------------ sticky bar */
   var lastStuck = null;
   function onScroll() {
