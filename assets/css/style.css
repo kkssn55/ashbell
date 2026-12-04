@@ -1139,14 +1139,17 @@ html[lang="ko"] .phone__play span { letter-spacing: .08em; font-size: 11px; }
   border-top: 1px solid var(--hair);
   border-bottom: 1px solid var(--hair);
 }
-.band__art { position: absolute; inset: 0; z-index: -2; }
+.band__art { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
 .band__art img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 26%;
+  position: absolute;
+  right: 4%;
+  top: -18%;
+  height: 138%;
+  width: auto;
   opacity: .5;
-  filter: saturate(.85) contrast(1.06);
+  filter: saturate(.8) brightness(.92) contrast(1.05);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 24%, #000 76%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 24%, #000 76%, transparent 100%);
 }
 .band::before {
   content: "";
