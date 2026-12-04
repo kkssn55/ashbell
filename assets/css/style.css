@@ -667,18 +667,19 @@ html[lang="ko"] .tile__body h3 { font-family: var(--ko); font-weight: 600; lette
 
 .tile--dice { min-height: 100%; }
 .tile--dice .tile__body p { max-width: 30ch; }
-.tile__sigil {
+.tile__die {
   position: absolute;
-  right: -40px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 340px;
-  height: 340px;
-  color: rgba(201, 168, 106, .13);
+  right: -18px;
+  top: 30px;
+  width: 300px;
+  height: 300px;
   pointer-events: none;
-  transition: transform 1.2s var(--ease), color .6s;
+  opacity: .95;
+  filter: drop-shadow(0 30px 50px rgba(0, 0, 0, .5));
 }
-.tile--dice:hover .tile__sigil { transform: translateY(-50%) rotate(8deg) scale(1.04); color: rgba(201, 168, 106, .22); }
+@media (max-width: 760px) {
+  .tile__die { width: 200px; height: 200px; right: -30px; top: 10px; }
+}
 .tile__thumbs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -753,7 +754,6 @@ html[lang="ko"] .tile--endings .tile__body h3 { font-family: var(--ko); font-wei
   .bento { grid-template-columns: 1fr; }
   .tile { grid-column: auto; min-height: 0; padding: 22px; }
   .tile--dice { min-height: 300px; }
-  .tile__sigil { width: 210px; height: 210px; right: -30px; bottom: -40px; }
   .tile__thumbs img { height: 96px; }
 }
 
