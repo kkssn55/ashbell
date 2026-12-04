@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>clear stored language (temporary)</title></head>
+<body>
+<pre id="out">…</pre>
+<script>
+  var before = null;
+  try { before = localStorage.getItem('ashbell-lang'); localStorage.removeItem('ashbell-lang'); } catch (e) {}
+  document.getElementById('out').textContent = 'removed ashbell-lang: ' + String(before) +
+    '\nnow: ' + String((function () { try { return localStorage.getItem('ashbell-lang'); } catch (e) { return 'throws'; } })()) +
+    '\nsystem language: ' + navigator.language;
+</script>
+</body>
+</html>
