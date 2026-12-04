@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kkssn55.github.io/ashbell/sitemap.xml
