@@ -24,8 +24,14 @@
   </div>
 <script>
   const t = Date.now();
-  document.getElementById('a').src = '../index.html?t=' + t;
-  document.getElementById('b').src = '../index.html?t=' + (t + 1);
+  const y = new URLSearchParams(location.search).get('y') || 0;
+  ['a', 'b'].forEach((id, i) => {
+    const f = document.getElementById(id);
+    f.addEventListener('load', () => {
+      try { f.contentWindow.scrollTo(0, Number(y)); } catch (e) {}
+    });
+    f.src = '../index.html?t=' + (t + i);
+  });
 </script>
 </body>
 </html>
