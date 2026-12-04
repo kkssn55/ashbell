@@ -154,7 +154,7 @@
       if (fs < 4) continue;
       ctx.save();
       ctx.clip();
-      ctx.font = '600 ' + fs.toFixed(1) + 'px "Cormorant Garamond", Georgia, serif';
+      ctx.font = '600 ' + fs.toFixed(1) + 'px "Cinzel", Georgia, serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       var ink = Math.min(0.88, 0.4 + t * 0.55);
