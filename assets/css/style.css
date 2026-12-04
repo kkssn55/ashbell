@@ -1356,7 +1356,14 @@ html[lang="ko"] .studio__meta dt { letter-spacing: .08em; font-size: 10.5px; }
   .showcase__story { font-size: 13px; max-width: none; }
 
   .press-card__title { font-size: 18px; }
-  .platforms { grid-template-columns: 1fr; }
+  .platforms { grid-template-columns: 1fr 1fr; }
+  .platforms a { padding: 14px 14px 12px; }
+  .platforms__name { font-size: 12.5px; }
+  .platforms__sub { font-size: 9px; letter-spacing: .06em; }
+  .roster {
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 88%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0, #000 88%, transparent 100%);
+  }
   .footer__inner { grid-template-columns: 1fr; }
   .footer__links { justify-content: flex-start; }
   .studio__meta > div { grid-template-columns: 104px 1fr; gap: 12px; }
