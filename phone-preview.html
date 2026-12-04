@@ -25,7 +25,7 @@
     var h = document.createElement('h1');
     h.textContent = '#' + v;
     var f = document.createElement('iframe');
-    f.src = 'index.html#' + v;
+    f.src = 'index.html?cb=' + Date.now() + '#' + v;
     col.appendChild(h);
     col.appendChild(f);
     wrap.appendChild(col);
