@@ -418,6 +418,7 @@ html[lang="ko"] .facts span { letter-spacing: .04em; font-size: 11px; }
 .qcard {
   position: relative;
   display: flex;
+  overflow: hidden;
   align-items: center;
   gap: 12px;
   padding: 10px 12px;
@@ -442,7 +443,7 @@ html[lang="ko"] .facts span { letter-spacing: .04em; font-size: 11px; }
   background: #0d0a12;
 }
 .qcard__thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; }
-.qcard__text { display: flex; flex-direction: column; min-width: 0; }
+.qcard__text { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; overflow: hidden; }
 .qcard__num {
   font-family: var(--serif);
   font-size: 9px;
@@ -458,6 +459,8 @@ html[lang="ko"] .facts span { letter-spacing: .04em; font-size: 11px; }
 }
 html[lang="ko"] .qcard__label { font-family: var(--ko); font-weight: 600; font-size: 14px; }
 .qcard__sub {
+  display: block;
+  max-width: 100%;
   font-size: 10.5px;
   color: var(--ink-3);
   line-height: 1.4;
@@ -1178,7 +1181,13 @@ html[lang="ko"] .press__more { letter-spacing: .04em; font-size: 10px; }
 
   /* overview */
   .view--overview { min-height: calc(100svh - var(--tab-h)); }
-  .ov { display: block; min-height: 0; padding: 18px 20px 26px; }
+  .ov {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - var(--nav-h) - var(--tab-h) - 34px);
+    padding: 18px 20px 24px;
+  }
+  .qcards { margin-top: auto; }
   .ov__bg { width: 100%; }
   .ov__bg img { object-position: 50% 42%; }
   .ov__shade {
