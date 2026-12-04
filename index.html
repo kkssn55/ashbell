@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ashbell: The Endless Roll — Free Web Demo &amp; iOS Beta | 애쉬벨 주사위 로그라이크</title>
 <meta name="description" content="Ashbell: The Endless Roll (애쉬벨) is a dark-fantasy dice roguelike from Studio Ashbell. Play the free web demo in your browser, join the iOS TestFlight beta, and watch the trailer. 30 floors, 14 bosses, 9 heroes, 61 relics — 주사위 로그라이크 웹 데모.">
 <meta name="keywords" content="Ashbell, The Endless Roll, 애쉬벨, 애쉬벨 디 엔드리스 롤, 주사위 로그라이크, 주사위 로그라이트, dice roguelike, dice roguelite, roguelike RPG, web demo, 웹 데모, TestFlight, iOS beta, indie game, Studio Ashbell, 스튜디오 애쉬벨">
@@ -43,7 +43,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=27">
+<link rel="stylesheet" href="assets/css/style.css?v=30">
 <script>document.documentElement.classList.add('js');</script>
 
 <script type="application/ld+json">
@@ -106,30 +106,30 @@
 
 <a class="skip" href="#main" data-ko="본문으로">Skip to content</a>
 
-<header class="nav" id="nav">
-  <div class="nav__inner">
-    <a class="brand" href="#top" aria-label="Ashbell — top of page">
+<header class="topbar" id="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="#overview" aria-label="Ashbell — overview">
       <span class="brand__mark" aria-hidden="true">
         <svg viewBox="0 0 32 32" width="24" height="24"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M16 3 L28 12 L23.6 26 L8.4 26 L4 12 Z"/><path d="M16 3 L16 16 M16 16 L4 12 M16 16 L28 12 M16 16 L8.4 26 M16 16 L23.6 26"/></g></svg>
       </span>
       <span class="brand__text">Ashbell</span>
     </a>
 
-    <nav class="nav__links" aria-label="Main">
-      <a href="#roll" data-ko="굴림">The Roll</a>
-      <a href="#features" data-ko="게임성">Features</a>
-      <a href="#heroes" data-ko="영웅">Heroes</a>
-      <a href="#trailer" data-ko="트레일러">Trailer</a>
-      <a href="#press" data-ko="소식">Press</a>
-      <a href="#studio" data-ko="스튜디오">Studio</a>
+    <nav class="tabs" aria-label="Sections">
+      <a class="tab is-on" href="#overview" data-tab="overview"><span data-ko="개요">Overview</span></a>
+      <a class="tab" href="#heroes" data-tab="heroes"><span data-ko="영웅">Heroes</span></a>
+      <a class="tab" href="#enemies" data-tab="enemies"><span data-ko="적 · 보스">Enemies</span></a>
+      <a class="tab" href="#world" data-tab="world"><span data-ko="세계 · VFX">World</span></a>
+      <a class="tab" href="#play" data-tab="play"><span data-ko="플레이">Play</span></a>
     </nav>
 
-    <div class="nav__side">
+    <div class="topbar__side">
       <div class="lang" role="group" aria-label="Language">
         <button class="lang__btn is-on" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <span class="lang__sep" aria-hidden="true">/</span>
         <button class="lang__btn" type="button" data-lang="ko" aria-pressed="false">KO</button>
       </div>
-      <a class="btn btn--primary btn--sm" href="https://ashbellglobaldemo.vercel.app" target="_blank" rel="noopener">
+      <a class="btn btn--primary btn--sm topbar__cta" href="https://ashbellglobaldemo.vercel.app" target="_blank" rel="noopener">
         <span data-ko="무료 데모">Play free</span>
       </a>
     </div>
@@ -138,539 +138,463 @@
 
 <main id="main">
 
-<!-- ================================================================ HERO -->
-<section class="hero" id="top">
-  <div class="hero__art" aria-hidden="true">
+<!-- ================================================================ OVERVIEW -->
+<section class="view view--overview is-on" id="overview" data-title="Ashbell: The Endless Roll — free web demo &amp; iOS beta" tabindex="-1" aria-label="Overview">
+  <div class="ov__bg" aria-hidden="true">
     <img src="assets/img/hero-towerdoor.webp" width="878" height="1560" alt="" fetchpriority="high">
   </div>
-  <div class="hero__glow" aria-hidden="true"></div>
-  <canvas class="hero__die" id="heroDie" aria-hidden="true"></canvas>
+  <div class="ov__shade" aria-hidden="true"></div>
 
-  <div class="wrap hero__inner">
-    <p class="eyebrow eyebrow--rule" data-ko="다크판타지 주사위 로그라이크">A dark-fantasy dice roguelike</p>
+  <div class="ov">
+    <div class="ov__copy">
+      <p class="eyebrow eyebrow--rule" data-ko="다크판타지 주사위 로그라이크">A dark-fantasy dice roguelike</p>
 
-    <h1 class="hero__title">
-      <span class="hero__name">Ashbell</span>
-      <span class="hero__sub">The Endless Roll</span>
-    </h1>
+      <h1 class="ov__title">
+        <span class="ov__name">Ashbell</span>
+        <span class="ov__sub">The Endless Roll</span>
+      </h1>
 
-    <p class="lede" data-ko="신이 남긴 주사위가 있다. 시간이 멈춘 서른 층의 탑을 오른다. 영웅 넷, 12면체 주사위 두 개, 그리고 언젠가 반드시 청구될 거래.">
-      A god left its dice behind. Climb the thirty-floor tower where time has stopped &mdash; four heroes, a pair of twelve-sided dice, and a bargain that comes due later.
-    </p>
-
-    <div class="hero__actions">
-      <a class="btn btn--primary" href="https://ashbellglobaldemo.vercel.app" target="_blank" rel="noopener">
-        <span data-ko="무료 웹 데모 플레이">Play free demo</span>
-        <svg class="btn__arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <a class="btn btn--ghost" href="https://testflight.apple.com/join/vkWts7CS" target="_blank" rel="noopener" data-ko="iOS 베타 · TestFlight">iOS beta &middot; TestFlight</a>
-      <a class="btn btn--text" href="#trailer" data-ko="트레일러 보기">Watch the trailer</a>
-    </div>
-
-    <ul class="hero__facts">
-      <li><strong>30</strong><span data-ko="층">floors</span></li>
-      <li><strong>14</strong><span data-ko="보스">bosses</span></li>
-      <li><strong>9</strong><span data-ko="영웅">heroes</span></li>
-      <li><strong>61</strong><span data-ko="유물">relics</span></li>
-    </ul>
-
-    <p class="fine" data-ko="브라우저에서 바로, 다운로드도 가입도 없이 무료. 웹 데모는 한국어·영어·일본어·중국어를 지원합니다.">
-      Free in your browser &mdash; no download, no account. The demo speaks English, Korean, Japanese and Chinese.
-    </p>
-  </div>
-
-  <a class="hero__scroll" href="#roll" aria-label="Scroll to the roll">
-    <span data-ko="스크롤">Scroll</span>
-    <span class="hero__scroll-line" aria-hidden="true"></span>
-  </a>
-</section>
-
-<!-- ================================================================ TICKER -->
-<div class="ticker" aria-hidden="true">
-  <div class="ticker__row">
-    <span>30 floors</span><i></i><span>14 bosses</span><i></i><span>9 heroes</span><i></i><span>61 relics</span><i></i><span>3 endings</span><i></i><span>9,417 climbs</span><i></i>
-    <span>30 floors</span><i></i><span>14 bosses</span><i></i><span>9 heroes</span><i></i><span>61 relics</span><i></i><span>3 endings</span><i></i><span>9,417 climbs</span><i></i>
-  </div>
-</div>
-
-<!-- ================================================================ THE ROLL -->
-<section class="roll" id="roll">
-  <div class="roll__pin">
-    <div class="wrap roll__grid">
-
-      <div class="roll__copy">
-        <p class="eyebrow eyebrow--rule" data-ko="01 — 굴림">01 &mdash; The Roll</p>
-        <h2 class="h2" data-ko="주사위 두 개.<br>끝나지 않는 탑.">Two dice.<br>One endless tower.</h2>
-
-        <div class="steps">
-          <article class="step is-on">
-            <span class="step__num">01</span>
-            <div>
-              <h3 data-ko="모든 한 걸음은 굴림에서 시작된다.">Every step is a roll.</h3>
-              <p data-ko="12면체 주사위 두 개가 탁자 위에 떨어진다. 높은 눈은 깊게 베고, 낮은 눈은 피로 값을 치른다.">
-                A pair of twelve-sided dice lands on the table. High rolls cut deep &mdash; low rolls cost you blood.
-              </p>
-            </div>
-          </article>
-          <article class="step">
-            <span class="step__num">02</span>
-            <div>
-              <h3 data-ko="그다음은 선택이다.">Then a choice.</h3>
-              <p data-ko="마주친 것을 싸울지, 보물을 챙길지, 함정에 들어설지. 아니면 여신의 축복과 악마의 계약을 함께 받을지 — 둘 다 나중에 청구된다.">
-                Fight what you find, take the treasure, step into the trap &mdash; or take the goddess's blessing and the devil's contract, both of which come due later.
-              </p>
-            </div>
-          </article>
-          <article class="step">
-            <span class="step__num">03</span>
-            <div>
-              <h3 data-ko="탑은 기억한다.">The tower remembers.</h3>
-              <p data-ko="지금까지 9,417번의 등반. 탑은 당신이 기억하지 못하는 등반까지 세고 있다.">
-                Nine thousand four hundred and seventeen climbs so far. It is keeping count of the ones you do not remember.
-              </p>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <div class="roll__stage">
-        <div class="die-wrap">
-          <canvas id="rollDie" aria-hidden="true"></canvas>
-          <noscript><p class="die-fallback">Two twelve-sided dice.</p></noscript>
-        </div>
-        <p class="fate" aria-hidden="true">
-          <span class="fate__label" data-ko="운명">Fate</span>
-          <span class="fate__value" id="fateValue">8</span>
-        </p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ================================================================ FEATURES -->
-<section class="section features" id="features">
-  <div class="wrap">
-    <header class="sec-head">
-      <p class="eyebrow eyebrow--rule" data-ko="02 — 게임성">02 &mdash; How it plays</p>
-      <h2 class="h2" data-ko="주사위 한 번에 읽히는 로그라이크.">A roguelike you can read like a dice roll.</h2>
-      <p class="sub" data-ko="한 번의 굴림, 한 번의 선택. 그 위에 쌓이는 30층.">
-        One roll, one choice, thirty floors stacked on top of them.
+      <p class="lede" data-ko="신이 남긴 주사위가 있다. 시간이 멈춘 서른 층의 탑을 오른다. 영웅 넷, 12면체 주사위 두 개, 그리고 언젠가 반드시 청구될 거래.">
+        A god left its dice behind. Climb the thirty-floor tower where time has stopped &mdash; four heroes, a pair of twelve-sided dice, and a bargain that comes due later.
       </p>
-    </header>
 
-    <div class="bento">
+      <div class="cta-row">
+        <a class="btn btn--primary" href="https://ashbellglobaldemo.vercel.app" target="_blank" rel="noopener">
+          <span data-ko="무료 웹 데모 플레이">Play free demo</span>
+          <svg class="btn__arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="https://testflight.apple.com/join/vkWts7CS" target="_blank" rel="noopener" data-ko="iOS 베타 · TestFlight">iOS beta &middot; TestFlight</a>
+      </div>
 
-      <article class="tile tile--dice">
-        <div class="tile__head">
-          <span class="tile__label" data-ko="01 — 주사위">01 &mdash; Dice</span>
-        </div>
-        <canvas class="tile__die" id="tileDie" aria-hidden="true"></canvas>
-        <div class="tile__body">
-          <h3 data-ko="12면체 주사위 두 개">Two twelve-sided dice</h3>
-          <p data-ko="손에 쥔 두 주사위가 전투가 시작되기도 전에 결과를 정한다. 높은 눈은 깊게 베고, 낮은 눈은 대가를 요구한다.">
-            The pair in your hand decides the fight before it starts. High rolls cut deep; low rolls cost you.
-          </p>
-        </div>
-      </article>
+      <ul class="facts">
+        <li><strong>30</strong><span data-ko="층">floors</span></li>
+        <li><strong>14</strong><span data-ko="보스">bosses</span></li>
+        <li><strong>9</strong><span data-ko="영웅">heroes</span></li>
+        <li><strong>61</strong><span data-ko="유물">relics</span></li>
+      </ul>
 
-      <article class="tile tile--heroes">
-        <div class="tile__head">
-          <span class="tile__label" data-ko="02 — 파티">02 &mdash; Party</span>
-          <span class="tile__figure">9</span>
-        </div>
-        <div class="tile__thumbs" aria-hidden="true">
-          <img src="assets/img/heroes/isel-360.webp" width="360" height="640" loading="lazy" alt="">
-          <img src="assets/img/heroes/lucia-360.webp" width="360" height="640" loading="lazy" alt="">
-          <img src="assets/img/heroes/errata-360.webp" width="360" height="640" loading="lazy" alt="">
-        </div>
-        <div class="tile__body">
-          <h3 data-ko="영웅 9명, 그중 넷">Nine heroes, pick four</h3>
-          <p data-ko="수호의 검, 주술사, 도적, 타락한 성녀 — 영웅마다 고유 필살기와 전용 컷인이 있다.">
-            Guardian Blade, Hexer, Rogue, Fallen Saint &mdash; each with a signature ultimate and its own cut-in.
-          </p>
-        </div>
-      </article>
-
-      <article class="tile tile--bosses">
-        <div class="tile__head">
-          <span class="tile__label" data-ko="03 — 보스">03 &mdash; Bosses</span>
-          <span class="tile__figure">14</span>
-        </div>
-        <div class="tile__body">
-          <h3 data-ko="보스 14종, 규칙 14가지">Fourteen bosses, fourteen rules</h3>
-          <p data-ko="목 없는 문지기의 등불은 싸우는 동안에도 꺼져 간다. 기믹을 깨거나, 깨지거나.">
-            The Headless Gatekeeper's lantern burns down while you fight him. Break the mechanic, or be broken.
-          </p>
-        </div>
-      </article>
-
-      <article class="tile tile--relics">
-        <div class="tile__head">
-          <span class="tile__label" data-ko="04 — 유물">04 &mdash; Relics</span>
-          <span class="tile__figure">61</span>
-        </div>
-        <div class="tile__body">
-          <h3 data-ko="유물, 그리고 대장간">Relics, and a forge</h3>
-          <p data-ko="유물을 모으고, 대장간에서 +7까지 벼리고, 쓰러질 때마다 조금씩 더 알게 된다.">
-            Collect relics, push gear to +7 at the smithy, and learn a little more of the tower with every fall.
-          </p>
-        </div>
-      </article>
-
-      <article class="tile tile--bargains">
-        <div class="tile__head">
-          <span class="tile__label" data-ko="05 — 거래">05 &mdash; Bargains</span>
-        </div>
-        <div class="tile__body">
-          <h3 data-ko="축복이거나, 악마의 계약이거나">A blessing, or a devil's pact</h3>
-          <p data-ko="여신의 축복과 악마의 계약은 둘 다 나중에 청구된다. 값을 치를 사람이 당신이 아닐 수도 있다.">
-            The goddess's boon and the devil's bargain both come due later &mdash; and the bill is not always paid by you.
-          </p>
-        </div>
-      </article>
-
-      <article class="tile tile--endings">
-        <div class="tile__head">
-          <span class="tile__label" data-ko="06 — 엔딩">06 &mdash; Endings</span>
-          <span class="tile__figure">3</span>
-        </div>
-        <div class="tile__body">
-          <h3 data-ko="세 갈래 엔딩">Three ways down</h3>
-          <p data-ko="꼭대기에서 무엇을 할지는 직접 정한다. 탑은 세 가지 방식으로 끝난다.">
-            What you do at the top is yours to decide. The tower ends three ways.
-          </p>
-        </div>
-      </article>
-
-      <article class="tile tile--shots">
-        <div class="tile__head">
-          <span class="tile__label" data-ko="현재 빌드에서">From the current build</span>
-          <a class="tile__link" href="https://testflight.apple.com/join/vkWts7CS" target="_blank" rel="noopener" data-ko="iOS 빌드 v177.1">iOS build v177.1</a>
-        </div>
-        <div class="shots" aria-label="Screenshots from the game">
-          <figure class="shot"><img src="assets/img/shot-01.jpg" width="480" height="1043" loading="lazy" alt="Ashbell screenshot: two twelve-sided dice and a party of four in a cathedral corridor"></figure>
-          <figure class="shot"><img src="assets/img/shot-02.jpg" width="480" height="1043" loading="lazy" alt="Ashbell screenshot: boss fight against the Hundred-Times-Dead Immortal King"></figure>
-          <figure class="shot"><img src="assets/img/shot-03.jpg" width="480" height="1043" loading="lazy" alt="Ashbell screenshot: hero screen showing Isel, the Guardian Blade"></figure>
-          <figure class="shot"><img src="assets/img/shot-04.jpg" width="480" height="1043" loading="lazy" alt="Ashbell screenshot: ultimate skill cut-in for Empty Throne Vow"></figure>
-        </div>
-      </article>
-
+      <p class="fine ov__fine" data-ko="브라우저에서 바로, 다운로드도 가입도 없이 무료. 웹 데모는 한국어·영어·일본어·중국어를 지원합니다.">
+        Free in your browser &mdash; no download, no account. The demo speaks English, Korean, Japanese and Chinese.
+      </p>
     </div>
+
+    <nav class="qcards" aria-label="Sections">
+      <a class="qcard" href="#heroes">
+        <span class="qcard__thumb"><img src="assets/img/heroes/isel-360.webp" width="360" height="640" alt="" loading="lazy"></span>
+        <span class="qcard__text">
+          <span class="qcard__num">01</span>
+          <span class="qcard__label" data-ko="영웅">Heroes</span>
+          <span class="qcard__sub" data-ko="아홉 중 넷을 고른다">Nine heroes, pick four</span>
+        </span>
+        <span class="qcard__arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="qcard" href="#enemies">
+        <span class="qcard__thumb"><img src="assets/img/boss/gatekeeper-260.webp" width="260" height="325" alt="" loading="lazy"></span>
+        <span class="qcard__text">
+          <span class="qcard__num">02</span>
+          <span class="qcard__label" data-ko="적 · 보스">Enemies</span>
+          <span class="qcard__sub" data-ko="보스 14종, 규칙 14가지">Fourteen bosses, fourteen rules</span>
+        </span>
+        <span class="qcard__arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="qcard" href="#world">
+        <span class="qcard__thumb"><img src="assets/img/floor/floor03.webp" width="760" height="760" alt="" loading="lazy"></span>
+        <span class="qcard__text">
+          <span class="qcard__num">03</span>
+          <span class="qcard__label" data-ko="세계 · VFX">World &amp; VFX</span>
+          <span class="qcard__sub" data-ko="서른 층, 그리고 전투 효과">Thirty floors, drawn</span>
+        </span>
+        <span class="qcard__arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="qcard" href="#play">
+        <span class="qcard__thumb"><img src="assets/img/heroes/camilla-360.webp" width="360" height="640" alt="" loading="lazy"></span>
+        <span class="qcard__text">
+          <span class="qcard__num">04</span>
+          <span class="qcard__label" data-ko="플레이">Play &amp; press</span>
+          <span class="qcard__sub" data-ko="데모, 베타, 트레일러">Demo, beta, trailer</span>
+        </span>
+        <span class="qcard__arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </nav>
   </div>
 </section>
 
 <!-- ================================================================ HEROES -->
-<section class="section heroes" id="heroes">
-  <div class="wrap">
-    <header class="sec-head sec-head--split">
-      <div>
-        <p class="eyebrow eyebrow--rule" data-ko="03 — 파티">03 &mdash; The party</p>
-        <h2 class="h2" data-ko="아홉 중 넷.<br>누구를 데려갈지는 당신이 정한다.">Four of the nine.<br>Pick your four.</h2>
+<section class="view view--heroes" id="heroes" data-title="Heroes — Ashbell: The Endless Roll" tabindex="-1" aria-label="Heroes" hidden>
+  <header class="vhead">
+    <p class="eyebrow eyebrow--rule" data-ko="01 — 파티">01 &mdash; The party</p>
+    <h2 class="h2" data-ko="아홉 중 넷.<br>누구를 데려갈지는 당신이 정한다.">Four of the nine.<br>Pick your four.</h2>
+    <p class="sub" data-ko="안대를 찬 검, 문을 지키는 황녀, 응답하는 쪽에 기도하는 성녀. 영웅마다 다른 대가와 다른 필살기를 가진다.">
+      The blindfolded sword, the princess who holds the gate, the saint who prays to whatever answers &mdash; nine heroes, each with a price and an ultimate of their own.
+    </p>
+  </header>
+
+  <div class="heroes">
+    <figure class="stage">
+      <div class="stage__art">
+        <img id="heroStage" src="assets/img/heroes/serin.webp" width="878" height="1560" alt="Serin, a black-haired swordswoman with a red eyepatch and a long red coat, holding a sheathed sword at the tower gate in the rain">
+        <span class="stage__badge" data-ko="인게임 영웅 일러스트">In-game hero art</span>
       </div>
-      <p class="sub" data-ko="안대를 찬 검, 문을 지키는 황녀, 응답하는 쪽에 기도하는 성녀. 영웅마다 다른 대가와 다른 필살기를 가진다.">
-        The blindfolded sword, the princess who holds the gate, the saint who prays to whatever answers &mdash; nine heroes, each with a price and an ultimate of their own.
-      </p>
-    </header>
-
-    <div class="showcase" id="showcase">
-      <div class="showcase__stage" id="showcaseStage">
-
-        <figure class="showcase__frame is-on" data-hero="serin">
-          <img src="assets/img/heroes/serin.webp" width="878" height="1560" alt="Serin, a black-haired swordswoman with a red eyepatch and a long red coat, holding a sheathed sword at the tower gate in the rain">
-        </figure>
-        <figure class="showcase__frame" data-hero="sigrid">
-          <img src="assets/img/heroes/sigrid.webp" width="878" height="1560" loading="lazy" alt="Sigrid, a white-haired wolf-eared berserker in furs, kneeling in the snow beside a great axe">
-        </figure>
-        <figure class="showcase__frame" data-hero="noel">
-          <img src="assets/img/heroes/noel.webp" width="878" height="1560" loading="lazy" alt="Noel, a black-haired hexer in a dark lace dress, reading a glowing book in a candlelit library">
-        </figure>
-        <figure class="showcase__frame" data-hero="renka">
-          <img src="assets/img/heroes/renka.webp" width="878" height="1560" loading="lazy" alt="Renka, a dark-haired rogue in a hood and scarf, crouching with a lantern on a wet street at night">
-        </figure>
-        <figure class="showcase__frame" data-hero="lucia">
-          <img src="assets/img/heroes/lucia.webp" width="878" height="1560" loading="lazy" alt="Lucia, a fallen saint with black horns and a tattered dark habit, holding a mace in a ruined chapel">
-        </figure>
-        <figure class="showcase__frame" data-hero="elin">
-          <img src="assets/img/heroes/elin.webp" width="878" height="1560" loading="lazy" alt="Elin, a blonde priest in a white and gold habit, holding a lantern before a grave">
-        </figure>
-        <figure class="showcase__frame" data-hero="errata">
-          <img src="assets/img/heroes/errata.webp" width="878" height="1560" loading="lazy" alt="Errata, a pale figure in dark ribbons, standing in a rain-soaked alley strewn with petals">
-        </figure>
-        <figure class="showcase__frame" data-hero="isel">
-          <img src="assets/img/heroes/isel.webp" width="878" height="1560" loading="lazy" alt="Isel, an armoured guardian blade in a red cloak, standing at a sunlit gate with a white lily">
-        </figure>
-        <figure class="showcase__frame" data-hero="camilla">
-          <img src="assets/img/heroes/camilla.webp" width="878" height="1560" loading="lazy" alt="Camilla, a gambler in a plumed hat and red coat, shuffling cards at a candlelit table">
-        </figure>
-
-        <div class="showcase__caption">
-          <div class="showcase__text is-on" data-hero="serin">
-            <p class="showcase__role" data-ko="검사">Swordsman</p>
-            <h3 class="showcase__name" data-ko="세린">Serin</h3>
-            <p class="showcase__story" data-ko="성읍 경비대 출신. 탑에 들어가 본 적이 없다는데 탑 안의 길을 이상하게 잘 안다. 말수가 적고, 일행이 다치면 누구보다 먼저 앞으로 나선다.">Once of the town guard. Claims never to have entered the tower, yet knows its paths strangely well. A person of few words, and the first to step forward when the party is hurt.</p>
-          </div>
-          <div class="showcase__text" data-hero="sigrid">
-            <p class="showcase__role" data-ko="광전사">Berserker</p>
-            <h3 class="showcase__name" data-ko="시그리드">Sigrid</h3>
-            <p class="showcase__story" data-ko="신이 정해 준 죽는 날을 한참 넘기고도 멀쩡히 살아 있다. 다칠수록 웃음이 많아져서 동료들이 오히려 걱정한다. 탑에 오르는 이유를 물으면 「신한테 따지러」라고만 한다.">Long past the death day the god set, and still very much alive. The more wounded, the more she laughs, which only worries her companions. Asked why she climbs, she says only, &ldquo;To take it up with the god.&rdquo;</p>
-          </div>
-          <div class="showcase__text" data-hero="noel">
-            <p class="showcase__role" data-ko="저주술사">Hexer</p>
-            <h3 class="showcase__name" data-ko="노엘">Noel</h3>
-            <p class="showcase__story" data-ko="왕립 학원에서 금서를 몰래 읽다 쫓겨났다. 깨진 운명의 기록을 연구하다가 저주 쓰는 법까지 익혀 버렸다. 싸움보다 탑에 남은 기록을 모으는 쪽에 더 관심이 많다.">Expelled from the Royal Academy for secretly reading forbidden books. While studying the records of broken fate, ended up learning how to cast curses as well. More interested in gathering the records left in the tower than in fighting.</p>
-          </div>
-          <div class="showcase__text" data-hero="renka">
-            <p class="showcase__role" data-ko="도적">Rogue</p>
-            <h3 class="showcase__name" data-ko="렌카">Renka</h3>
-            <p class="showcase__story" data-ko="탑에서 흘러나온 주사위를 훔쳐 팔아 먹고살았다. 손이 빠르고 셈이 밝다. 이번에는 꼭대기에 있다는 진짜 신의 주사위를 노리고 따라왔다.">Made a living stealing and selling the dice that trickled out of the tower. Quick hands and a sharp head for numbers. This time, came along for the real dice of the god said to lie at the summit.</p>
-          </div>
-          <div class="showcase__text" data-hero="lucia">
-            <p class="showcase__role" data-ko="타락 성녀">Fallen Saint</p>
-            <h3 class="showcase__name" data-ko="루시아">Lucia</h3>
-            <p class="showcase__story" data-ko="신에게 반기를 든 쪽에 섰다가 교단에서 쫓겨났다. 그 뒤로 기도하면 빛 대신 검은 힘이 응답한다. 본인은 그쪽이 더 솔직해서 마음에 든다고 한다.">Cast out of the Order for siding with those who rose against the god. Since then, when she prays, a black power answers instead of light. She says she likes it better, for it is more honest.</p>
-          </div>
-          <div class="showcase__text" data-hero="elin">
-            <p class="showcase__role" data-ko="사제">Priest</p>
-            <h3 class="showcase__name" data-ko="엘린">Elin</h3>
-            <p class="showcase__story" data-ko="잿빛 성읍에서 죽은 사람들을 묻어 주던 사제. 묻어 준 사람이 다음 날 거리를 걷는 걸 보고, 탑에 무슨 일이 있는지 알아보러 나섰다. 일행의 상처는 엘린이 다 챙긴다.">A priest who buried the dead of the Ashen Town. After seeing someone she had buried walking the streets the next day, she set out to learn what was happening in the tower. Elin tends every wound in the party.</p>
-          </div>
-          <div class="showcase__text" data-hero="errata">
-            <p class="showcase__role" data-ko="파편">Fragment</p>
-            <h3 class="showcase__name" data-ko="에라타">Errata</h3>
-            <p class="showcase__story" data-ko="신의 주사위가 부서진 날, 갈라진 틈에서 무언가 기어 나왔다. 사람의 모습을 하고 있지만 가끔 윤곽이 한 칸씩 어긋난다. 이름이 없어서 동료들이 고쳐 쓴 글자라는 뜻의 옛말을 따 에라타라고 부른다.">On the day the god's dice shattered, something crawled out of the crack. It wears a human shape, but now and then its outline slips one notch out of place. Its companions call it Errata, after an old word for letters written over.</p>
-          </div>
-          <div class="showcase__text" data-hero="isel">
-            <p class="showcase__role" data-ko="호위 검사">Guardian Blade</p>
-            <h3 class="showcase__name" data-ko="이셀">Isel</h3>
-            <p class="showcase__story" data-ko="황실은 성문을 열어 피란민을 들인 죄로 그녀의 이름을 족보에서 지웠다. 장송림을 지날 때마다 투구 아래 흰 백합 한 송이를 놓고 간다. 「이번에는 내가 문을 지킬게.」">The imperial house struck her name from the family register for the crime of opening the gate to refugees. Each time she passes through the Funeral Woods, she leaves a single white lily beneath a helmet. &ldquo;This time, I will hold the gate.&rdquo;</p>
-          </div>
-          <div class="showcase__text" data-hero="camilla">
-            <p class="showcase__role" data-ko="도박꾼">Gambler</p>
-            <h3 class="showcase__name" data-ko="카밀라">Camilla</h3>
-            <p class="showcase__story" data-ko="주사위 하나로 먹고사는 도박꾼. 탑의 주사위가 신의 유해라는 소문을 듣고, 그걸로 한 판 크게 벌여 빚을 다 갚을 생각이다. 지는 판에서도 웃고 있어서 속을 알 수가 없다.">A gambler who lives by a single die. Having heard the rumor that the tower's dice are the remains of the god, she means to stake them on one big game and clear every debt. She smiles even at a losing table, so no one can read her.</p>
-          </div>
-
-          <p class="showcase__count" aria-hidden="true"><span id="showcaseIndex">01</span> / 09</p>
+      <figcaption class="stage__cap">
+        <div class="hero-bio is-on" data-hero="serin">
+          <p class="hero-bio__role" data-ko="검사">Swordsman</p>
+          <h3 class="hero-bio__name" data-ko="세린">Serin</h3>
+          <p class="hero-bio__story" data-ko="성읍 경비대 출신. 탑에 들어가 본 적이 없다는데 탑 안의 길을 이상하게 잘 안다. 말수가 적고, 일행이 다치면 누구보다 먼저 앞으로 나선다.">Once of the town guard. Claims never to have entered the tower, yet knows its paths strangely well. A person of few words, and the first to step forward when the party is hurt.</p>
         </div>
-      </div>
+        <div class="hero-bio" data-hero="sigrid">
+          <p class="hero-bio__role" data-ko="광전사">Berserker</p>
+          <h3 class="hero-bio__name" data-ko="시그리드">Sigrid</h3>
+          <p class="hero-bio__story" data-ko="신이 정해 준 죽는 날을 한참 넘기고도 멀쩡히 살아 있다. 다칠수록 웃음이 많아져서 동료들이 오히려 걱정한다. 탑에 오르는 이유를 물으면 「신한테 따지러」라고만 한다.">Long past the death day the god set, and still very much alive. The more wounded, the more she laughs, which only worries her companions. Asked why she climbs, she says only, &ldquo;To take it up with the god.&rdquo;</p>
+        </div>
+        <div class="hero-bio" data-hero="noel">
+          <p class="hero-bio__role" data-ko="저주술사">Hexer</p>
+          <h3 class="hero-bio__name" data-ko="노엘">Noel</h3>
+          <p class="hero-bio__story" data-ko="왕립 학원에서 금서를 몰래 읽다 쫓겨났다. 깨진 운명의 기록을 연구하다가 저주 쓰는 법까지 익혀 버렸다. 싸움보다 탑에 남은 기록을 모으는 쪽에 더 관심이 많다.">Expelled from the Royal Academy for secretly reading forbidden books. While studying the records of broken fate, ended up learning how to cast curses as well. More interested in gathering the records left in the tower than in fighting.</p>
+        </div>
+        <div class="hero-bio" data-hero="renka">
+          <p class="hero-bio__role" data-ko="도적">Rogue</p>
+          <h3 class="hero-bio__name" data-ko="렌카">Renka</h3>
+          <p class="hero-bio__story" data-ko="탑에서 흘러나온 주사위를 훔쳐 팔아 먹고살았다. 손이 빠르고 셈이 밝다. 이번에는 꼭대기에 있다는 진짜 신의 주사위를 노리고 따라왔다.">Made a living stealing and selling the dice that trickled out of the tower. Quick hands and a sharp head for numbers. This time, came along for the real dice of the god said to lie at the summit.</p>
+        </div>
+        <div class="hero-bio" data-hero="lucia">
+          <p class="hero-bio__role" data-ko="타락 성녀">Fallen Saint</p>
+          <h3 class="hero-bio__name" data-ko="루시아">Lucia</h3>
+          <p class="hero-bio__story" data-ko="신에게 반기를 든 쪽에 섰다가 교단에서 쫓겨났다. 그 뒤로 기도하면 빛 대신 검은 힘이 응답한다. 본인은 그쪽이 더 솔직해서 마음에 든다고 한다.">Cast out of the Order for siding with those who rose against the god. Since then, when she prays, a black power answers instead of light. She says she likes it better, for it is more honest.</p>
+        </div>
+        <div class="hero-bio" data-hero="elin">
+          <p class="hero-bio__role" data-ko="사제">Priest</p>
+          <h3 class="hero-bio__name" data-ko="엘린">Elin</h3>
+          <p class="hero-bio__story" data-ko="잿빛 성읍에서 죽은 사람들을 묻어 주던 사제. 묻어 준 사람이 다음 날 거리를 걷는 걸 보고, 탑에 무슨 일이 있는지 알아보러 나섰다. 일행의 상처는 엘린이 다 챙긴다.">A priest who buried the dead of the Ashen Town. After seeing someone she had buried walking the streets the next day, she set out to learn what was happening in the tower. Elin tends every wound in the party.</p>
+        </div>
+        <div class="hero-bio" data-hero="errata">
+          <p class="hero-bio__role" data-ko="파편">Fragment</p>
+          <h3 class="hero-bio__name" data-ko="에라타">Errata</h3>
+          <p class="hero-bio__story" data-ko="신의 주사위가 부서진 날, 갈라진 틈에서 무언가 기어 나왔다. 사람의 모습을 하고 있지만 가끔 윤곽이 한 칸씩 어긋난다. 이름이 없어서 동료들이 고쳐 쓴 글자라는 뜻의 옛말을 따 에라타라고 부른다.">On the day the god's dice shattered, something crawled out of the crack. It wears a human shape, but now and then its outline slips one notch out of place. Its companions call it Errata, after an old word for letters written over.</p>
+        </div>
+        <div class="hero-bio" data-hero="isel">
+          <p class="hero-bio__role" data-ko="호위 검사">Guardian Blade</p>
+          <h3 class="hero-bio__name" data-ko="이셀">Isel</h3>
+          <p class="hero-bio__story" data-ko="황실은 성문을 열어 피란민을 들인 죄로 그녀의 이름을 족보에서 지웠다. 장송림을 지날 때마다 투구 아래 흰 백합 한 송이를 놓고 간다. 「이번에는 내가 문을 지킬게.」">The imperial house struck her name from the family register for the crime of opening the gate to refugees. Each time she passes through the Funeral Woods, she leaves a single white lily beneath a helmet. &ldquo;This time, I will hold the gate.&rdquo;</p>
+        </div>
+        <div class="hero-bio" data-hero="camilla">
+          <p class="hero-bio__role" data-ko="도박꾼">Gambler</p>
+          <h3 class="hero-bio__name" data-ko="카밀라">Camilla</h3>
+          <p class="hero-bio__story" data-ko="주사위 하나로 먹고사는 도박꾼. 탑의 주사위가 신의 유해라는 소문을 듣고, 그걸로 한 판 크게 벌여 빚을 다 갚을 생각이다. 지는 판에서도 웃고 있어서 속을 알 수가 없다.">A gambler who lives by a single die. Having heard the rumor that the tower's dice are the remains of the god, she means to stake them on one big game and clear every debt. She smiles even at a losing table, so no one can read her.</p>
+        </div>
+      </figcaption>
+    </figure>
 
-      <div class="roster" role="tablist" aria-label="Heroes">
-        <button class="roster__item is-on" type="button" role="tab" aria-selected="true" data-hero-tab="serin">
-          <span class="roster__no">01</span>
-          <span class="roster__thumb"><img src="assets/img/heroes/serin-360.webp" width="360" height="640" alt=""></span>
-          <span class="roster__id"><span class="roster__name" data-ko="세린">Serin</span><span class="roster__role" data-ko="검사">Swordsman</span></span>
-          <span class="roster__arrow" aria-hidden="true">&rarr;</span>
-        </button>
-        <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="sigrid">
-          <span class="roster__no">02</span>
-          <span class="roster__thumb"><img src="assets/img/heroes/sigrid-360.webp" width="360" height="640" loading="lazy" alt=""></span>
-          <span class="roster__id"><span class="roster__name" data-ko="시그리드">Sigrid</span><span class="roster__role" data-ko="광전사">Berserker</span></span>
-          <span class="roster__arrow" aria-hidden="true">&rarr;</span>
-        </button>
-        <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="noel">
-          <span class="roster__no">03</span>
-          <span class="roster__thumb"><img src="assets/img/heroes/noel-360.webp" width="360" height="640" loading="lazy" alt=""></span>
-          <span class="roster__id"><span class="roster__name" data-ko="노엘">Noel</span><span class="roster__role" data-ko="저주술사">Hexer</span></span>
-          <span class="roster__arrow" aria-hidden="true">&rarr;</span>
-        </button>
-        <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="renka">
-          <span class="roster__no">04</span>
-          <span class="roster__thumb"><img src="assets/img/heroes/renka-360.webp" width="360" height="640" loading="lazy" alt=""></span>
-          <span class="roster__id"><span class="roster__name" data-ko="렌카">Renka</span><span class="roster__role" data-ko="도적">Rogue</span></span>
-          <span class="roster__arrow" aria-hidden="true">&rarr;</span>
-        </button>
-        <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="lucia">
-          <span class="roster__no">05</span>
-          <span class="roster__thumb"><img src="assets/img/heroes/lucia-360.webp" width="360" height="640" loading="lazy" alt=""></span>
-          <span class="roster__id"><span class="roster__name" data-ko="루시아">Lucia</span><span class="roster__role" data-ko="타락 성녀">Fallen Saint</span></span>
-          <span class="roster__arrow" aria-hidden="true">&rarr;</span>
-        </button>
-        <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="elin">
-          <span class="roster__no">06</span>
-          <span class="roster__thumb"><img src="assets/img/heroes/elin-360.webp" width="360" height="640" loading="lazy" alt=""></span>
-          <span class="roster__id"><span class="roster__name" data-ko="엘린">Elin</span><span class="roster__role" data-ko="사제">Priest</span></span>
-          <span class="roster__arrow" aria-hidden="true">&rarr;</span>
-        </button>
-        <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="errata">
-          <span class="roster__no">07</span>
-          <span class="roster__thumb"><img src="assets/img/heroes/errata-360.webp" width="360" height="640" loading="lazy" alt=""></span>
-          <span class="roster__id"><span class="roster__name" data-ko="에라타">Errata</span><span class="roster__role" data-ko="파편">Fragment</span></span>
-          <span class="roster__arrow" aria-hidden="true">&rarr;</span>
-        </button>
-        <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="isel">
-          <span class="roster__no">08</span>
-          <span class="roster__thumb"><img src="assets/img/heroes/isel-360.webp" width="360" height="640" loading="lazy" alt=""></span>
-          <span class="roster__id"><span class="roster__name" data-ko="이셀">Isel</span><span class="roster__role" data-ko="호위 검사">Guardian Blade</span></span>
-          <span class="roster__arrow" aria-hidden="true">&rarr;</span>
-        </button>
-        <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="camilla">
-          <span class="roster__no">09</span>
-          <span class="roster__thumb"><img src="assets/img/heroes/camilla-360.webp" width="360" height="640" loading="lazy" alt=""></span>
-          <span class="roster__id"><span class="roster__name" data-ko="카밀라">Camilla</span><span class="roster__role" data-ko="도박꾼">Gambler</span></span>
-          <span class="roster__arrow" aria-hidden="true">&rarr;</span>
-        </button>
-      </div>
+    <div class="roster" role="tablist" aria-label="Nine heroes">
+      <button class="roster__item is-on" type="button" role="tab" aria-selected="true" data-hero-tab="serin" data-art="assets/img/heroes/serin.webp" data-name="Serin">
+        <span class="roster__no">01</span>
+        <span class="roster__thumb"><img src="assets/img/heroes/serin-360.webp" width="360" height="640" alt="" loading="lazy"></span>
+        <span class="roster__id"><span class="roster__name" data-ko="세린">Serin</span><span class="roster__role" data-ko="검사">Swordsman</span></span>
+      </button>
+      <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="sigrid" data-art="assets/img/heroes/sigrid.webp" data-name="Sigrid">
+        <span class="roster__no">02</span>
+        <span class="roster__thumb"><img src="assets/img/heroes/sigrid-360.webp" width="360" height="640" alt="" loading="lazy"></span>
+        <span class="roster__id"><span class="roster__name" data-ko="시그리드">Sigrid</span><span class="roster__role" data-ko="광전사">Berserker</span></span>
+      </button>
+      <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="noel" data-art="assets/img/heroes/noel.webp" data-name="Noel">
+        <span class="roster__no">03</span>
+        <span class="roster__thumb"><img src="assets/img/heroes/noel-360.webp" width="360" height="640" alt="" loading="lazy"></span>
+        <span class="roster__id"><span class="roster__name" data-ko="노엘">Noel</span><span class="roster__role" data-ko="저주술사">Hexer</span></span>
+      </button>
+      <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="renka" data-art="assets/img/heroes/renka.webp" data-name="Renka">
+        <span class="roster__no">04</span>
+        <span class="roster__thumb"><img src="assets/img/heroes/renka-360.webp" width="360" height="640" alt="" loading="lazy"></span>
+        <span class="roster__id"><span class="roster__name" data-ko="렌카">Renka</span><span class="roster__role" data-ko="도적">Rogue</span></span>
+      </button>
+      <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="lucia" data-art="assets/img/heroes/lucia.webp" data-name="Lucia">
+        <span class="roster__no">05</span>
+        <span class="roster__thumb"><img src="assets/img/heroes/lucia-360.webp" width="360" height="640" alt="" loading="lazy"></span>
+        <span class="roster__id"><span class="roster__name" data-ko="루시아">Lucia</span><span class="roster__role" data-ko="타락 성녀">Fallen Saint</span></span>
+      </button>
+      <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="elin" data-art="assets/img/heroes/elin.webp" data-name="Elin">
+        <span class="roster__no">06</span>
+        <span class="roster__thumb"><img src="assets/img/heroes/elin-360.webp" width="360" height="640" alt="" loading="lazy"></span>
+        <span class="roster__id"><span class="roster__name" data-ko="엘린">Elin</span><span class="roster__role" data-ko="사제">Priest</span></span>
+      </button>
+      <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="errata" data-art="assets/img/heroes/errata.webp" data-name="Errata">
+        <span class="roster__no">07</span>
+        <span class="roster__thumb"><img src="assets/img/heroes/errata-360.webp" width="360" height="640" alt="" loading="lazy"></span>
+        <span class="roster__id"><span class="roster__name" data-ko="에라타">Errata</span><span class="roster__role" data-ko="파편">Fragment</span></span>
+      </button>
+      <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="isel" data-art="assets/img/heroes/isel.webp" data-name="Isel">
+        <span class="roster__no">08</span>
+        <span class="roster__thumb"><img src="assets/img/heroes/isel-360.webp" width="360" height="640" alt="" loading="lazy"></span>
+        <span class="roster__id"><span class="roster__name" data-ko="이셀">Isel</span><span class="roster__role" data-ko="호위 검사">Guardian Blade</span></span>
+      </button>
+      <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="camilla" data-art="assets/img/heroes/camilla.webp" data-name="Camilla">
+        <span class="roster__no">09</span>
+        <span class="roster__thumb"><img src="assets/img/heroes/camilla-360.webp" width="360" height="640" alt="" loading="lazy"></span>
+        <span class="roster__id"><span class="roster__name" data-ko="카밀라">Camilla</span><span class="roster__role" data-ko="도박꾼">Gambler</span></span>
+      </button>
+    </div>
+  </div>
+
+  <p class="fine vfoot" data-ko="현재 빌드의 영웅 일러스트입니다. 웹 데모에서 아홉 명 모두 플레이할 수 있습니다.">
+    Hero portraits from the current build. All nine are playable in the web demo.
+  </p>
+</section>
+
+<!-- ================================================================ ENEMIES -->
+<section class="view view--enemies" id="enemies" data-title="Enemies &amp; bosses — Ashbell: The Endless Roll" tabindex="-1" aria-label="Enemies and bosses" hidden>
+  <header class="vhead vhead--split">
+    <div>
+      <p class="eyebrow eyebrow--rule" data-ko="02 — 적과 보스">02 &mdash; Enemies &amp; bosses</p>
+      <h2 class="h2" data-ko="보스 14종.<br>규칙도 14가지.">Fourteen bosses.<br>Fourteen rules.</h2>
+    </div>
+    <p class="sub" data-ko="목 없는 문지기의 등불은 싸우는 동안에도 꺼져 간다. 기믹을 깨거나, 깨지거나. 아래는 그중 여덟 — 원화와, 전장에 서는 스프라이트.">
+      The Headless Gatekeeper's lantern burns down while you fight him. Break the mechanic, or be broken. Eight of the fourteen, with the key art and the sprite that stands on the board.
+    </p>
+  </header>
+
+  <div class="enemies">
+    <div class="bosslist" role="tablist" aria-label="Bosses">
+      <button class="bosslist__item is-on" type="button" role="tab" aria-selected="true" data-boss="gatekeeper" data-art="assets/img/boss/gatekeeper.webp" data-spr="assets/img/mob/boss-gatekeeper.webp" data-ratio="338/262" data-name="The Gatekeeper">
+        <span class="bosslist__thumb"><img src="assets/img/boss/gatekeeper-260.webp" width="260" height="325" alt="" loading="lazy"></span>
+        <span class="bosslist__id"><span class="bosslist__name">Gatekeeper</span><span class="bosslist__sub" data-ko="등불과 도끼">Lantern and axe</span></span>
+      </button>
+      <button class="bosslist__item" type="button" role="tab" aria-selected="false" data-boss="bishop" data-art="assets/img/boss/bishop.webp" data-spr="assets/img/mob/boss-bishop.webp" data-ratio="335/226" data-name="The Bishop">
+        <span class="bosslist__thumb"><img src="assets/img/boss/bishop-260.webp" width="260" height="325" alt="" loading="lazy"></span>
+        <span class="bosslist__id"><span class="bosslist__name">Bishop</span><span class="bosslist__sub" data-ko="물에 잠긴 종">The drowned bell</span></span>
+      </button>
+      <button class="bosslist__item" type="button" role="tab" aria-selected="false" data-boss="execu" data-art="assets/img/boss/execu.webp" data-spr="assets/img/mob/boss-execu.webp" data-ratio="345/284" data-name="The Executioner">
+        <span class="bosslist__thumb"><img src="assets/img/boss/execu-260.webp" width="260" height="325" alt="" loading="lazy"></span>
+        <span class="bosslist__id"><span class="bosslist__name">Executioner</span><span class="bosslist__sub" data-ko="서리 도끼">Frosted axe</span></span>
+      </button>
+      <button class="bosslist__item" type="button" role="tab" aria-selected="false" data-boss="eyeless" data-art="assets/img/boss/eyeless.webp" data-spr="assets/img/mob/boss-eyeless.webp" data-ratio="314/218" data-name="The Eyeless">
+        <span class="bosslist__thumb"><img src="assets/img/boss/eyeless-260.webp" width="260" height="325" alt="" loading="lazy"></span>
+        <span class="bosslist__id"><span class="bosslist__name">Eyeless</span><span class="bosslist__sub" data-ko="보지 않는다">It does not look</span></span>
+      </button>
+      <button class="bosslist__item" type="button" role="tab" aria-selected="false" data-boss="golem" data-art="assets/img/boss/golem.webp" data-spr="assets/img/mob/boss-golem.webp" data-ratio="288/236" data-name="The Golem">
+        <span class="bosslist__thumb"><img src="assets/img/boss/golem-260.webp" width="260" height="325" alt="" loading="lazy"></span>
+        <span class="bosslist__id"><span class="bosslist__name">Golem</span><span class="bosslist__sub" data-ko="대장간의 것">Forge-born</span></span>
+      </button>
+      <button class="bosslist__item" type="button" role="tab" aria-selected="false" data-boss="hierarch" data-art="assets/img/boss/hierarch.webp" data-spr="assets/img/mob/boss-hierarch.webp" data-ratio="332/232" data-name="The Hierarch">
+        <span class="bosslist__thumb"><img src="assets/img/boss/hierarch-260.webp" width="260" height="325" alt="" loading="lazy"></span>
+        <span class="bosslist__id"><span class="bosslist__name">Hierarch</span><span class="bosslist__sub" data-ko="황금의 눈">Golden eye</span></span>
+      </button>
+      <button class="bosslist__item" type="button" role="tab" aria-selected="false" data-boss="maw" data-art="assets/img/boss/maw.webp" data-spr="assets/img/mob/boss-maw.webp" data-ratio="309/247" data-name="The Maw">
+        <span class="bosslist__thumb"><img src="assets/img/boss/maw-260.webp" width="260" height="325" alt="" loading="lazy"></span>
+        <span class="bosslist__id"><span class="bosslist__name">Maw</span><span class="bosslist__sub" data-ko="온실의 꽃">The greenhouse flower</span></span>
+      </button>
+      <button class="bosslist__item" type="button" role="tab" aria-selected="false" data-boss="scribe" data-art="assets/img/boss/scribe.webp" data-spr="assets/img/mob/boss-scribe.webp" data-ratio="282/235" data-name="The Scribe">
+        <span class="bosslist__thumb"><img src="assets/img/boss/scribe-260.webp" width="260" height="325" alt="" loading="lazy"></span>
+        <span class="bosslist__id"><span class="bosslist__name">Scribe</span><span class="bosslist__sub" data-ko="기록하는 자">Keeper of the ledger</span></span>
+      </button>
     </div>
 
-    <p class="fine fine--center" data-ko="현재 빌드의 영웅 일러스트입니다. 웹 데모에서 아홉 명 모두 플레이할 수 있습니다.">
-      Hero portraits from the current build. All nine are playable in the web demo.
-    </p>
+    <figure class="bossart">
+      <img id="bossArt" src="assets/img/boss/gatekeeper.webp" width="880" height="1100" alt="Key art of the Headless Gatekeeper, a chained figure with a spiked axe and a burning lantern">
+      <figcaption class="bossart__cap">
+        <span class="bossart__no" id="bossNo">01 / 08</span>
+        <span class="bossart__name" id="bossName">The Gatekeeper</span>
+      </figcaption>
+      <span class="spritebadge" aria-hidden="true">
+        <span class="spritebadge__spr mob" id="bossSpriteMobile" style="--spr:url(assets/img/mob/boss-gatekeeper.webp);--ratio:338/262"></span>
+      </span>
+    </figure>
+
+    <aside class="bossmeta">
+      <div class="spritecard">
+        <span class="spritecard__stage">
+          <span class="mob mob--lg" id="bossSprite" style="--spr:url(assets/img/mob/boss-gatekeeper.webp);--ratio:338/262"></span>
+        </span>
+        <span class="spritecard__label" data-ko="인게임 전투 스프라이트">In-game battle sprite</span>
+      </div>
+      <p class="bossmeta__text" data-ko="원화는 그 보스가 무엇인지 말해 주고, 스프라이트는 전장에서 어떤 실루엣으로 서는지를 말해 준다. 아래는 같은 탑에 사는 잡몹들.">
+        The key art says what the boss is. The sprite says what it looks like when it is standing across the board from you. Below: the rest of the tower's residents.
+      </p>
+    </aside>
+  </div>
+
+  <div class="bestiary">
+    <div class="bestiary__head">
+      <p class="eyebrow" data-ko="탑의 나머지">The rest of the tower</p>
+      <span class="bestiary__note" data-ko="인게임 스프라이트 · 5프레임">In-game sprites &middot; five frames each</span>
+    </div>
+    <ul class="bestiary__grid">
+      <li class="bestiary__item"><span class="mob" style="--spr:url(assets/img/mob/imp.webp);--ratio:159/120"></span><span class="bestiary__name">Imp</span></li>
+      <li class="bestiary__item"><span class="mob" style="--spr:url(assets/img/mob/hound.webp);--ratio:137/117"></span><span class="bestiary__name">Hound</span></li>
+      <li class="bestiary__item"><span class="mob" style="--spr:url(assets/img/mob/wraith.webp);--ratio:213/161"></span><span class="bestiary__name">Wraith</span></li>
+      <li class="bestiary__item"><span class="mob" style="--spr:url(assets/img/mob/cultist.webp);--ratio:187/159"></span><span class="bestiary__name">Cultist</span></li>
+      <li class="bestiary__item"><span class="mob" style="--spr:url(assets/img/mob/mimic.webp);--ratio:151/127"></span><span class="bestiary__name">Mimic</span></li>
+      <li class="bestiary__item"><span class="mob" style="--spr:url(assets/img/mob/spider.webp);--ratio:154/113"></span><span class="bestiary__name">Spider</span></li>
+      <li class="bestiary__item"><span class="mob" style="--spr:url(assets/img/mob/bellghost.webp);--ratio:200/155"></span><span class="bestiary__name">Bellghost</span></li>
+      <li class="bestiary__item"><span class="mob" style="--spr:url(assets/img/mob/knight_1.webp);--ratio:283/214"></span><span class="bestiary__name">Knight</span></li>
+    </ul>
   </div>
 </section>
 
-<!-- ================================================================ TRAILER -->
-<section class="section trailer" id="trailer">
-  <div class="wrap trailer__grid">
-    <div class="trailer__copy">
-      <p class="eyebrow eyebrow--rule" data-ko="04 — 트레일러">04 &mdash; Trailer</p>
-      <h2 class="h2" data-ko="공식 트레일러">Official trailer</h2>
-      <p class="sub" data-ko="소리를 켜고 보세요. 주사위, 피, 그리고 당신을 반기지 않는 탑.">
-        Sound on. Dice, blood, and a tower that would rather you stayed outside.
-      </p>
-      <p class="trailer__note" data-ko="세로로 찍은 1분 남짓의 플레이 영상입니다.">A vertical cut of the game, shot on a phone.</p>
-      <a class="btn btn--text" href="https://www.youtube.com/watch?v=F3OeuwKuyJU" target="_blank" rel="noopener" data-ko="유튜브에서 보기">
-        Watch on YouTube
-        <svg class="btn__arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+<!-- ================================================================ WORLD -->
+<section class="view view--world" id="world" data-title="World &amp; VFX — Ashbell: The Endless Roll" tabindex="-1" aria-label="World and visual effects" hidden>
+  <header class="vhead vhead--split">
+    <div>
+      <p class="eyebrow eyebrow--rule" data-ko="03 — 세계와 전투 효과">03 &mdash; World &amp; VFX</p>
+      <h2 class="h2" data-ko="서른 층.<br>한 층도 그냥 지나가지 않는다.">Thirty floors.<br>Every one of them drawn.</h2>
+    </div>
+    <p class="sub" data-ko="탑의 아래 네 층과, 현재 빌드의 전투 효과 49종 중 네 가지. 발밑의 돌바닥부터 주문이 터지는 순간까지 손으로 그린다.">
+      Four of the floors below the tower's crown, and four of the forty-nine combat effects in the current build. From the flagstones underfoot to the instant a spell lands, it is all drawn by hand.
+    </p>
+  </header>
+
+  <div class="world">
+    <div class="floors">
+      <figure class="floors__stage">
+        <img id="floorArt" src="assets/img/floor/floor01.webp" width="760" height="760" alt="Ashbell floor art: a swordsman down on the flagstones before a burning gate">
+        <figcaption class="floors__cap">
+          <span class="floors__no" id="floorNo">Floor 01</span>
+          <span class="floors__name" id="floorName">The burning gate</span>
+        </figcaption>
+      </figure>
+      <div class="floors__thumbs" role="tablist" aria-label="Floors">
+        <button class="floors__thumb is-on" type="button" role="tab" aria-selected="true" data-floor="floor01" data-art="assets/img/floor/floor01.webp" data-no="Floor 01" data-label-key="floor1">
+          <img src="assets/img/floor/floor01.webp" width="760" height="760" alt="" loading="lazy"><span>01</span>
+        </button>
+        <button class="floors__thumb" type="button" role="tab" aria-selected="false" data-floor="floor02" data-art="assets/img/floor/floor02.webp" data-no="Floor 02" data-label-key="floor2">
+          <img src="assets/img/floor/floor02.webp" width="760" height="760" alt="" loading="lazy"><span>02</span>
+        </button>
+        <button class="floors__thumb" type="button" role="tab" aria-selected="false" data-floor="floor03" data-art="assets/img/floor/floor03.webp" data-no="Floor 03" data-label-key="floor3">
+          <img src="assets/img/floor/floor03.webp" width="760" height="760" alt="" loading="lazy"><span>03</span>
+        </button>
+        <button class="floors__thumb" type="button" role="tab" aria-selected="false" data-floor="floor04" data-art="assets/img/floor/floor04.webp" data-no="Floor 04" data-label-key="floor4">
+          <img src="assets/img/floor/floor04.webp" width="760" height="760" alt="" loading="lazy"><span>04</span>
+        </button>
+      </div>
+      <div class="floors__labels" hidden>
+        <span data-floor-label="floor1" data-ko="불타는 성문">The burning gate</span>
+        <span data-floor-label="floor2" data-ko="텅 빈 시장">The empty market</span>
+        <span data-floor-label="floor3" data-ko="달빛 우물">The moonlit well</span>
+        <span data-floor-label="floor4" data-ko="망루의 계단">The watchtower stair</span>
+      </div>
     </div>
 
-    <figure class="phone" id="trailerPhone" data-yt="F3OeuwKuyJU">
-      <div class="phone__screen">
-        <img class="phone__poster" src="https://i.ytimg.com/vi/F3OeuwKuyJU/maxresdefault.jpg" width="1080" height="1920" alt="Ashbell: The Endless Roll — official gameplay trailer" loading="lazy">
-        <button class="phone__play" type="button" aria-label="Play the trailer">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
+    <div class="vfx">
+      <div class="vfx__head">
+        <h3 class="vfx__title" data-ko="전투 효과">Combat VFX</h3>
+        <span class="vfx__count">49</span>
+      </div>
+      <ul class="vfx__grid">
+        <li class="vfx__card">
+          <span class="vfx__spr" style="--spr:url(assets/img/vfx/clash-hit.webp)"></span>
+          <span class="vfx__label" data-ko="타격">Hit</span>
+          <span class="vfx__sub" data-ko="근접 · 충돌">Melee &middot; clash</span>
+        </li>
+        <li class="vfx__card">
+          <span class="vfx__spr" style="--spr:url(assets/img/vfx/execu-execute.webp)"></span>
+          <span class="vfx__label" data-ko="처형">Execution</span>
+          <span class="vfx__sub" data-ko="집행자의 기술">The executioner's art</span>
+        </li>
+        <li class="vfx__card">
+          <span class="vfx__spr" style="--spr:url(assets/img/vfx/gatekeeper-lantern.webp)"></span>
+          <span class="vfx__label" data-ko="등불">Lantern</span>
+          <span class="vfx__sub" data-ko="문지기의 기술">The gatekeeper's art</span>
+        </li>
+        <li class="vfx__card">
+          <span class="vfx__spr" style="--spr:url(assets/img/vfx/bsaint-prayer.webp)"></span>
+          <span class="vfx__label" data-ko="기도">Prayer</span>
+          <span class="vfx__sub" data-ko="타락 성녀의 기술">The fallen saint's art</span>
+        </li>
+      </ul>
+      <p class="fine" data-ko="전투 효과는 모두 게임 안에서 실시간으로 재생되는 스프라이트입니다.">
+        Every effect above is a sprite that plays live in the game.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ PLAY -->
+<section class="view view--play" id="play" data-title="Play &amp; press — Ashbell: The Endless Roll" tabindex="-1" aria-label="Play and press" hidden>
+  <header class="vhead">
+    <p class="eyebrow eyebrow--rule" data-ko="04 — 플레이와 소식">04 &mdash; Play &amp; press</p>
+    <h2 class="h2" data-ko="탑은 열려 있다.">The tower is open.</h2>
+    <p class="sub" data-ko="브라우저에서 바로, 또는 iOS 베타로. 1분 남짓의 플레이 트레일러부터.">
+      In your browser, or on the iOS beta. Start with a minute of the game.
+    </p>
+  </header>
+
+  <div class="play">
+    <figure class="trailer" id="trailerPhone" data-yt="F3OeuwKuyJU">
+      <div class="trailer__screen">
+        <img class="trailer__poster" src="https://i.ytimg.com/vi/F3OeuwKuyJU/maxresdefault.jpg" width="1080" height="1920" alt="Ashbell: The Endless Roll — official gameplay trailer" loading="lazy">
+        <button class="trailer__play" type="button" aria-label="Play the trailer">
+          <span class="trailer__play-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
+          </span>
           <span data-ko="트레일러 재생">Play trailer</span>
         </button>
       </div>
-      <figcaption class="phone__caption"><span data-ko="공식 플레이 트레일러">Official gameplay trailer</span><span class="phone__dot" aria-hidden="true"></span><span>1:04</span></figcaption>
+      <figcaption class="trailer__cap"><span data-ko="공식 플레이 트레일러">Official gameplay trailer</span><span aria-hidden="true">&middot;</span><span>1:04</span></figcaption>
     </figure>
-  </div>
-</section>
 
-<!-- ================================================================ PRESS -->
-<section class="section press" id="press">
-  <div class="wrap">
-    <header class="sec-head">
-      <p class="eyebrow eyebrow--rule" data-ko="05 — 소식과 플랫폼">05 &mdash; Press &amp; platforms</p>
-      <h2 class="h2" data-ko="탑 밖에서">Out in the world</h2>
-    </header>
-
-    <div class="press__grid">
-      <a class="press-card" href="https://www.gamemeca.com/view.php?gid=1784817" target="_blank" rel="noopener">
-        <p class="press-card__meta"><span>GameMeca</span><span>2026.12.04</span></p>
-        <h3 class="press-card__title">주사위 로그라이크 '애쉬벨' 웹 데모와 iOS 베타 공개</h3>
-        <p class="press-card__en">Dice roguelike &lsquo;Ashbell&rsquo; opens its web demo and iOS beta <span class="press-card__tr">(translated from Korean)</span></p>
-        <p class="press-card__quote" data-ko="“신이 남긴 주사위를 활용해 시간이 멈춘 30층 높이의 탑을 정복해 나가는 전략 로그라이크.”">
-          &ldquo;A strategy roguelike about climbing a 30-floor tower where time has stopped, using the dice a god left behind.&rdquo;
-        </p>
-        <span class="press-card__more"><span data-ko="기사 읽기">Read the article</span>
-          <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-      </a>
+    <div class="play__side">
+      <div class="play__cta">
+        <a class="btn btn--primary btn--block" href="https://ashbellglobaldemo.vercel.app" target="_blank" rel="noopener">
+          <span data-ko="무료 웹 데모 플레이">Play free demo</span>
+          <svg class="btn__arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--ghost btn--block" href="https://testflight.apple.com/join/vkWts7CS" target="_blank" rel="noopener" data-ko="iOS 베타 · TestFlight">iOS beta &middot; TestFlight</a>
+      </div>
 
       <ul class="platforms">
-        <li><a href="https://ashbellglobaldemo.vercel.app" target="_blank" rel="noopener">
-          <span class="platforms__name">Web demo</span>
-          <span class="platforms__sub" data-ko="브라우저에서 바로">Play in your browser</span>
-          <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a></li>
-        <li><a href="https://testflight.apple.com/join/vkWts7CS" target="_blank" rel="noopener">
-          <span class="platforms__name">iOS beta</span>
-          <span class="platforms__sub" data-ko="TestFlight 초대">TestFlight invite</span>
-          <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a></li>
-        <li><a href="https://kkssn55.itch.io/ashbell-the-endless-roll" target="_blank" rel="noopener">
-          <span class="platforms__name">itch.io</span>
-          <span class="platforms__sub" data-ko="데모 페이지">Demo page</span>
-          <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a></li>
-        <li><a href="https://gamejolt.com/games/ashbell-the-endless-roll/1125243" target="_blank" rel="noopener">
-          <span class="platforms__name">Game Jolt</span>
-          <span class="platforms__sub" data-ko="게임 페이지">Game page</span>
-          <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a></li>
-        <li><a href="https://www.indiedb.com/games/ashbell-the-endless-roll" target="_blank" rel="noopener">
-          <span class="platforms__name">IndieDB</span>
-          <span class="platforms__sub" data-ko="게임 페이지">Game page</span>
-          <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a></li>
-        <li><a href="https://www.youtube.com/watch?v=F3OeuwKuyJU" target="_blank" rel="noopener">
-          <span class="platforms__name">YouTube</span>
-          <span class="platforms__sub" data-ko="공식 트레일러">Official trailer</span>
-          <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a></li>
+        <li><a href="https://kkssn55.itch.io/ashbell-the-endless-roll" target="_blank" rel="noopener"><span class="platforms__name">itch.io</span><span class="platforms__sub" data-ko="데모 페이지">Demo page</span></a></li>
+        <li><a href="https://gamejolt.com/games/ashbell-the-endless-roll/1125243" target="_blank" rel="noopener"><span class="platforms__name">Game Jolt</span><span class="platforms__sub" data-ko="게임 페이지">Game page</span></a></li>
+        <li><a href="https://www.indiedb.com/games/ashbell-the-endless-roll" target="_blank" rel="noopener"><span class="platforms__name">IndieDB</span><span class="platforms__sub" data-ko="게임 페이지">Game page</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=F3OeuwKuyJU" target="_blank" rel="noopener"><span class="platforms__name">YouTube</span><span class="platforms__sub" data-ko="공식 트레일러">Official trailer</span></a></li>
       </ul>
-    </div>
-  </div>
-</section>
 
-<!-- ================================================================ CTA BAND -->
-<section class="band">
-  <div class="band__art" aria-hidden="true">
-    <img src="assets/img/heroes/isel.webp" width="878" height="1560" loading="lazy" alt="">
-  </div>
-  <div class="wrap band__inner">
-    <p class="eyebrow" data-ko="지금 플레이">Play now</p>
-    <h2 class="band__title" data-ko="탑은 열려 있다.">The tower is open.</h2>
-    <div class="hero__actions hero__actions--center">
-      <a class="btn btn--primary" href="https://ashbellglobaldemo.vercel.app" target="_blank" rel="noopener" data-ko="무료 웹 데모 플레이">Play free demo</a>
-      <a class="btn btn--ghost" href="https://testflight.apple.com/join/vkWts7CS" target="_blank" rel="noopener" data-ko="iOS 베타 · TestFlight">iOS beta &middot; TestFlight</a>
-    </div>
-  </div>
-</section>
+      <a class="press" href="https://www.gamemeca.com/view.php?gid=1784817" target="_blank" rel="noopener">
+        <span class="press__meta"><span>GameMeca</span><span>2026.12.04</span></span>
+        <span class="press__quote" data-ko="“신이 남긴 주사위를 활용해 시간이 멈춘 30층 높이의 탑을 정복해 나가는 전략 로그라이크.”">
+          &ldquo;A strategy roguelike about climbing a 30-floor tower where time has stopped, using the dice a god left behind.&rdquo;
+        </span>
+        <span class="press__more"><span data-ko="기사 읽기">Read the article</span> <span aria-hidden="true">&rarr;</span></span>
+      </a>
 
-<!-- ================================================================ STUDIO -->
-<section class="section studio" id="studio">
-  <div class="wrap studio__grid">
-    <div>
-      <p class="eyebrow eyebrow--rule" data-ko="06 — 스튜디오">06 &mdash; Studio</p>
-      <h2 class="h2">Studio Ashbell</h2>
-      <p class="studio__text" data-ko="인천의 1인 스튜디오. 어두운 판타지와 주사위 하나로 탑을 쌓는다. 기획, 개발, 아트 디렉션까지 김범준이 직접 만든다.">
-        A one-person studio in Incheon, Republic of Korea, building a dark-fantasy dice roguelike one roll at a time. Designed, built and directed by Beomjun Kim.
-      </p>
-      <p class="studio__text studio__text--dim" data-ko="보도 자료, 키아트, 스크린샷, 인터뷰 요청은 메일로 보내 주세요.">
-        Press kit, key art, screenshots and interviews: just ask.
-      </p>
-      <div class="hero__actions">
-        <a class="btn btn--primary" href="mailto:vixen3874@gmail.com?subject=Ashbell%20%E2%80%94%20press%20enquiry">vixen3874@gmail.com</a>
+      <div class="studio">
+        <p class="studio__text" data-ko="인천의 1인 스튜디오. 기획, 개발, 아트 디렉션까지 김범준이 직접 만든다. 보도 자료·키아트·인터뷰는 메일로.">
+          A one-person studio in Incheon, Republic of Korea. Designed, built and directed by Beomjun Kim. Press kit, key art and interviews by mail.
+        </p>
+        <div class="studio__meta">
+          <a href="mailto:vixen3874@gmail.com">vixen3874@gmail.com</a>
+          <span data-ko="사업자등록번호 883-56-00979">Business reg. no. 883-56-00979</span>
+        </div>
       </div>
     </div>
-
-    <dl class="studio__meta">
-      <div><dt data-ko="스튜디오">Studio</dt><dd>Studio Ashbell <span class="dim">/ 스튜디오 애쉬벨</span></dd></div>
-      <div><dt data-ko="개발">Developer</dt><dd>Beomjun Kim <span class="dim">/ 김범준</span></dd></div>
-      <div><dt data-ko="위치">Location</dt><dd>Incheon, Republic of Korea</dd></div>
-      <div><dt data-ko="사업자등록번호">Business reg. no.</dt><dd>883-56-00979</dd></div>
-      <div><dt data-ko="문의">Contact</dt><dd><a href="mailto:vixen3874@gmail.com">vixen3874@gmail.com</a></dd></div>
-    </dl>
   </div>
+
+  <p class="fine vfoot" data-ko="© 2026 스튜디오 애쉬벨. Ashbell: The Endless Roll과 모든 아트의 권리는 스튜디오 애쉬벨에 있습니다.">
+    &copy; 2026 Studio Ashbell. Ashbell: The Endless Roll and all artwork &copy; Studio Ashbell. All rights reserved.
+  </p>
 </section>
 
 </main>
 
-<footer class="footer">
-  <div class="wrap footer__inner">
-    <div class="footer__brand">
-      <span class="brand__text">Ashbell</span>
-      <p data-ko="다크판타지 주사위 로그라이크. 스튜디오 애쉬벨 제작.">A dark-fantasy dice roguelike by Studio Ashbell.</p>
-    </div>
-    <nav class="footer__links" aria-label="Footer">
-      <a href="https://ashbellglobaldemo.vercel.app" target="_blank" rel="noopener">Web demo</a>
-      <a href="https://testflight.apple.com/join/vkWts7CS" target="_blank" rel="noopener">TestFlight</a>
-      <a href="https://kkssn55.itch.io/ashbell-the-endless-roll" target="_blank" rel="noopener">itch.io</a>
-      <a href="https://gamejolt.com/games/ashbell-the-endless-roll/1125243" target="_blank" rel="noopener">Game Jolt</a>
-      <a href="https://www.indiedb.com/games/ashbell-the-endless-roll" target="_blank" rel="noopener">IndieDB</a>
-      <a href="https://www.youtube.com/watch?v=F3OeuwKuyJU" target="_blank" rel="noopener">YouTube</a>
-      <a href="mailto:vixen3874@gmail.com">Email</a>
-    </nav>
-    <p class="footer__legal" data-ko="© 2026 스튜디오 애쉬벨. Ashbell: The Endless Roll과 모든 아트의 권리는 스튜디오 애쉬벨에 있습니다.">
-      &copy; 2026 Studio Ashbell. Ashbell: The Endless Roll and all artwork &copy; Studio Ashbell. All rights reserved.
-    </p>
-  </div>
-</footer>
+<nav class="tabbar" aria-label="Sections">
+  <a class="tabbar__item is-on" href="#overview" data-tab="overview">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3 21 9.6 18 21H6L3 9.6Z"/><path d="M12 3v18M3 9.6h18"/></g></svg>
+    <span data-ko="개요">Overview</span>
+  </a>
+  <a class="tabbar__item" href="#heroes" data-tab="heroes">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.4"/><path d="M5.2 20c0-3.6 3-6 6.8-6s6.8 2.4 6.8 6"/></g></svg>
+    <span data-ko="영웅">Heroes</span>
+  </a>
+  <a class="tabbar__item" href="#enemies" data-tab="enemies">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3c4.4 0 7.4 3 7.4 7 0 2.6-1.2 4.6-3 5.7V19h-8.8v-3.3C5.8 14.6 4.6 12.6 4.6 10c0-4 3-7 7.4-7Z"/><circle cx="9.4" cy="10.3" r="1" fill="currentColor" stroke="none"/><circle cx="14.6" cy="10.3" r="1" fill="currentColor" stroke="none"/></g></svg>
+    <span data-ko="적">Enemies</span>
+  </a>
+  <a class="tabbar__item" href="#world" data-tab="world">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 19l5.4-8.4 3.6 5.4 2.2-3.2L21 19z"/><circle cx="16.6" cy="6.4" r="2.1"/></g></svg>
+    <span data-ko="세계">World</span>
+  </a>
+  <a class="tabbar__item" href="#play" data-tab="play">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M10 8.4l6 3.6-6 3.6z"/></g></svg>
+    <span data-ko="플레이">Play</span>
+  </a>
+</nav>
 
-<script src="assets/js/dice.js?v=9" defer></script>
-<script src="assets/js/site.js?v=8" defer></script>
+<script src="assets/js/app.js?v=1" defer></script>
 </body>
 </html>
