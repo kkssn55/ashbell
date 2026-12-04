@@ -868,10 +868,10 @@ html[lang="ko"] .showcase__name { font-family: var(--ko); font-weight: 700; lett
   position: relative;
   flex: 1 1 auto;
   display: grid;
-  grid-template-columns: 26px 52px minmax(0, 1fr) 16px;
+  grid-template-columns: 26px 46px minmax(0, 1fr) 16px;
   align-items: center;
-  gap: clamp(10px, 1.4vw, 16px);
-  padding: 8px 12px;
+  gap: clamp(10px, 1.3vw, 15px);
+  padding: 6px 12px;
   border: 1px solid transparent;
   border-radius: 4px;
   text-align: left;
@@ -892,8 +892,8 @@ html[lang="ko"] .showcase__name { font-family: var(--ko); font-weight: 700; lett
 }
 .roster__thumb {
   display: block;
-  width: 52px;
-  height: 76px;
+  width: 46px;
+  height: 64px;
   overflow: hidden;
   border-radius: 2px;
   border: 1px solid rgba(255, 255, 255, .08);
