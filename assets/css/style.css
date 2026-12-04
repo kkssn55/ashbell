@@ -255,18 +255,19 @@ html[lang="ko"] .tab { letter-spacing: .06em; font-size: 11px; }
 .tab.is-on { color: var(--gold-2); }
 .tab.is-on::after { transform: scaleX(1); }
 
-.topbar__side { display: flex; align-items: center; gap: 14px; flex: 0 0 auto; margin-left: auto; }
+.topbar__side { display: flex; align-items: center; gap: 20px; flex: 0 0 auto; margin-left: auto; }
 .tabs + .topbar__side { margin-left: 0; }
 
 .lang { display: inline-flex; align-items: center; gap: 6px; }
 .lang__btn {
   font-size: 9.5px;
   letter-spacing: .16em;
-  color: var(--ink-3);
+  color: rgba(244, 238, 229, .58);
   padding: 4px 2px;
   transition: color .3s;
 }
 .lang__btn.is-on { color: var(--gold-2); }
+.lang__btn:hover { color: #fff; }
 .lang__btn:hover { color: var(--ink); }
 .lang__sep { color: rgba(255, 255, 255, .16); font-size: 9px; }
 
@@ -472,10 +473,11 @@ html[lang="ko"] .qcard__label { font-family: var(--ko); font-weight: 600; font-s
   max-width: 100%;
   font-size: 10.5px;
   color: var(--ink-3);
-  line-height: 1.4;
+  line-height: 1.35;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
 }
 .qcard__arrow {
   margin-left: auto;
