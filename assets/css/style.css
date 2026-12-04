@@ -1264,7 +1264,7 @@ html[lang="ko"] .press__more { letter-spacing: .04em; font-size: 10px; }
   /* heroes */
   .heroes { display: block; }
   .stage { position: relative; height: auto; max-width: none; }
-  .stage__art { position: relative; aspect-ratio: 4 / 4.6; border-radius: 5px; }
+  .stage__art { position: relative; aspect-ratio: 4 / 4.4; border-radius: 5px; }
   .stage__art img { object-position: 50% 14%; }
   .stage__cap {
     position: absolute;
@@ -1290,25 +1290,25 @@ html[lang="ko"] .press__more { letter-spacing: .04em; font-size: 10px; }
   .roster::-webkit-scrollbar { display: none; }
   .roster__item {
     flex: 0 0 auto;
-    width: 82px;
+    width: 76px;
     aspect-ratio: auto;
-    padding: 5px;
+    padding: 4px;
     scroll-snap-align: start;
     background: rgba(255, 255, 255, .022);
     border-color: rgba(255, 255, 255, .07);
     opacity: .7;
   }
   .roster__no { display: none; }
-  .roster__thumb { position: static; width: 100%; height: 76px; }
+  .roster__thumb { position: static; width: 100%; height: 66px; }
   .roster__id {
     position: static;
-    padding: 6px 0 0;
+    padding: 5px 0 0;
     background: none;
     align-items: center;
     text-align: center;
   }
-  .roster__name { font-size: 11px; }
-  .roster__role { font-size: 8px; letter-spacing: .05em; }
+  .roster__name { font-size: 10.5px; }
+  .roster__role { font-size: 7.5px; letter-spacing: .04em; }
   .roster__item.is-on { opacity: 1; background: rgba(201, 168, 106, .12); }
   .roster__item:hover { transform: none; }
 
