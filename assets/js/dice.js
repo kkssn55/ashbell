@@ -115,11 +115,11 @@
       if (nrm[2] > -0.02) continue;
 
       var light = Math.max(0, nrm[0] * LIGHT[0] + nrm[1] * LIGHT[1] + nrm[2] * LIGHT[2]);
-      var t = 0.22 + 0.78 * Math.pow(light, 0.85);
+      var t = 0.16 + 0.84 * Math.pow(light, 1.15);
 
-      var r = Math.round(56 + (247 - 56) * t);
-      var g = Math.round(34 + (226 - 34) * t);
-      var b = Math.round(18 + (183 - 18) * t);
+      var r = Math.round(48 + (240 - 48) * t);
+      var g = Math.round(28 + (212 - 28) * t);
+      var b = Math.round(14 + (164 - 14) * t);
 
       ctx.beginPath();
       ctx.moveTo(f.pts[0][0], f.pts[0][1]);
@@ -297,7 +297,7 @@
       if (heroVisible && heroState) {
         var hx = reduceMotion ? -0.4 : -0.45 + sy * 0.0018 + Math.sin(t * 0.5) * 0.05;
         var hy = reduceMotion ? 0.6 : 0.55 + sy * 0.0046 + t * 0.14;
-        drawGround(heroState.ctx, heroState.w, heroState.h, 0.3);
+        heroState.ctx.clearRect(0, 0, heroState.w, heroState.h);
         drawDie(heroState.ctx, heroState.w, [hx, hy, 0.12], 1, 0, 0);
       }
       if (embers && heroVisible) embers.draw(t, dt);
@@ -314,9 +314,9 @@
 
         ctx.clearRect(0, 0, S, rollState.h);
         drawGround(ctx, rollState.w, rollState.h, 0.4);
-        drawDie(ctx, S, [0.9 + p * Math.PI * 1.6, 1.5 + p * Math.PI * 2.8, 0.4], 0.62, 0.17, -0.1);
+        drawDie(ctx, S, [0.9 + p * Math.PI * 1.6, 1.5 + p * Math.PI * 2.8, 0.4], 0.56, 0.19, -0.17);
         var front = frontNumber(rotMatrix(rx, ry, rz));
-        drawDie(ctx, S, [rx, ry, rz], 1, -0.06, bob / S);
+        drawDie(ctx, S, [rx, ry, rz], 0.96, -0.09, 0.06 + bob / S);
 
         if (front !== currentFate) {
           currentFate = front;
