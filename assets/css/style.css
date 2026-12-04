@@ -49,7 +49,7 @@ body {
   min-height: 100dvh;
 }
 
-html[lang="ko"] body { font-family: var(--ko); word-break: keep-all; overflow-wrap: break-word; }
+html[lang="ko"] body { font-family: var(--ko); word-break: keep-all; }
 
 /* film grain */
 body::after {
