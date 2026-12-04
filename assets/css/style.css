@@ -1217,6 +1217,8 @@ html[lang="ko"] .press__more { letter-spacing: .04em; font-size: 10px; }
     padding-top: 18px;
     padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
     min-height: 0;
+    /* a #view deep link lands with the header and tabs still on screen */
+    scroll-margin-top: calc(var(--nav-h) + var(--tabbar-h));
   }
 
   .vhead { margin-bottom: 18px; }
