@@ -325,7 +325,7 @@ html[lang="ko"] .vhead .h2 { max-width: 24ch; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 54% 6%;
+  object-position: 50% 34%;
   filter: saturate(.92) contrast(1.03);
 }
 .ov__shade {
@@ -562,41 +562,48 @@ html[lang="ko"] .hero-bio__name { font-family: var(--ko); font-weight: 700; }
 
 .roster {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 5px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
   align-content: center;
   min-width: 0;
 }
 .roster__item {
-  display: grid;
-  grid-template-columns: 22px 40px minmax(0, 1fr) 18px;
-  align-items: center;
-  gap: 12px;
-  padding: 5px 10px 5px 8px;
-  border: 1px solid transparent;
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1.06;
+  padding: 0;
+  border: 1px solid var(--hair);
   border-radius: 3px;
+  overflow: hidden;
   text-align: left;
-  color: var(--ink-2);
-  opacity: .62;
-  transition: opacity .35s, background .35s, border-color .35s, transform .4s var(--ease);
+  background: #0a0810;
+  opacity: .6;
+  transition: opacity .35s, border-color .35s, transform .45s var(--ease), box-shadow .45s;
 }
-.roster__item:hover { opacity: .92; background: rgba(255, 255, 255, .025); }
+.roster__item:hover { opacity: .95; border-color: rgba(201, 168, 106, .45); transform: translateY(-2px); }
 .roster__item.is-on {
   opacity: 1;
-  background: linear-gradient(90deg, rgba(201, 168, 106, .13), rgba(201, 168, 106, .02));
-  border-color: rgba(201, 168, 106, .3);
+  border-color: rgba(201, 168, 106, .75);
+  box-shadow: 0 22px 44px -28px #000, inset 0 0 0 1px rgba(201, 168, 106, .22);
 }
 .roster__no {
+  position: absolute;
+  top: 8px;
+  left: 9px;
+  z-index: 2;
   font-family: var(--serif);
-  font-size: 10px;
-  letter-spacing: .1em;
-  color: var(--ink-3);
+  font-size: 9.5px;
+  letter-spacing: .12em;
+  color: rgba(255, 255, 255, .55);
+  text-shadow: 0 1px 5px rgba(0, 0, 0, .9);
 }
-.roster__item.is-on .roster__no { color: var(--gold); }
+.roster__item.is-on .roster__no { color: var(--gold-2); }
 .roster__thumb {
-  width: 40px;
-  height: 50px;
-  border-radius: 2px;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
   overflow: hidden;
   background: #0c0912;
 }
@@ -604,33 +611,44 @@ html[lang="ko"] .hero-bio__name { font-family: var(--ko); font-weight: 700; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 14%;
-  filter: saturate(.8) brightness(.86);
-  transition: filter .4s;
+  object-position: 50% 12%;
+  filter: saturate(.78) brightness(.78);
+  transition: filter .4s, transform .7s var(--ease);
 }
 .roster__item.is-on .roster__thumb img,
 .roster__item:hover .roster__thumb img { filter: saturate(1) brightness(1); }
-.roster__id { display: flex; flex-direction: column; min-width: 0; }
+.roster__item:hover .roster__thumb img { transform: scale(1.04); }
+.roster__id {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 34px 10px 8px;
+  background: linear-gradient(180deg, rgba(7, 6, 10, 0), rgba(7, 6, 10, .82) 52%, rgba(7, 6, 10, .96));
+}
 .roster__name {
   font-family: var(--serif);
-  font-size: 13px;
+  font-size: 12.5px;
   letter-spacing: .04em;
-  color: #efe7d8;
+  color: #f2e9d8;
   line-height: 1.25;
 }
 html[lang="ko"] .roster__name { font-family: var(--ko); font-weight: 600; }
 .roster__role {
-  font-size: 9.5px;
+  font-size: 8.5px;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--ink-3);
+  color: rgba(189, 177, 184, .8);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-html[lang="ko"] .roster__role { letter-spacing: .02em; font-size: 10.5px; }
-.roster__arrow { color: rgba(201, 168, 106, .4); font-size: 12px; justify-self: end; opacity: 0; transition: opacity .3s; }
-.roster__item.is-on .roster__arrow { opacity: 1; }
+html[lang="ko"] .roster__role { letter-spacing: .02em; font-size: 9.5px; }
+.roster__arrow { display: none; }
 
 /* ================================================================ ENEMIES */
 .enemies {
@@ -691,7 +709,7 @@ html[lang="ko"] .roster__role { letter-spacing: .02em; font-size: 10.5px; }
 .bossart {
   position: relative;
   margin: 0;
-  height: clamp(320px, 54svh, 560px);
+  height: clamp(300px, 50svh, 540px);
   aspect-ratio: 4 / 5;
   justify-self: center;
   border: 1px solid var(--line);
@@ -742,6 +760,7 @@ html[lang="ko"] .roster__role { letter-spacing: .02em; font-size: 10.5px; }
     linear-gradient(160deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .008));
 }
 .spritecard__stage { display: flex; width: 100%; height: clamp(150px, 20svh, 215px); align-items: flex-end; justify-content: center; }
+.spritecard__stage .mob { width: auto; height: 100%; max-width: 100%; }
 .spritecard__label {
   font-size: 8.5px;
   letter-spacing: .22em;
@@ -759,10 +778,10 @@ html[lang="ko"] .spritecard__label { letter-spacing: .06em; font-size: 10px; }
 /* in-game sprite sheets */
 .mob {
   display: block;
-  height: 100%;
+  width: 100%;
+  height: auto;
   max-width: 100%;
   aspect-ratio: var(--ratio, 1);
-  background-image: var(--spr);
   background-repeat: no-repeat;
   background-position: 0 0;
   background-size: 500% 100%;
@@ -808,7 +827,7 @@ html[lang="ko"] .bestiary__note { letter-spacing: .03em; font-size: 10px; }
   transition: border-color .4s, background .4s;
 }
 .bestiary__item:hover { border-color: rgba(201, 168, 106, .32); background: rgba(201, 168, 106, .05); }
-.bestiary__item .mob { height: auto; max-height: 74%; width: auto; max-width: 82%; }
+.bestiary__item .mob { width: auto; height: 62%; max-width: 86%; }
 .bestiary__name {
   font-size: 8.5px;
   letter-spacing: .14em;
@@ -916,9 +935,9 @@ html[lang="ko"] .vfx__title { font-family: var(--ko); font-weight: 700; }
 }
 .vfx__card:hover { border-color: rgba(201, 168, 106, .34); }
 .vfx__spr {
-  width: 100%;
+  width: min(100%, 176px);
+  margin: 0 auto;
   aspect-ratio: 1 / 1;
-  background-image: var(--spr);
   background-repeat: no-repeat;
   background-position: 0 0;
   background-size: 600% 100%;
@@ -943,7 +962,8 @@ html[lang="ko"] .vfx__title { font-family: var(--ko); font-weight: 700; }
 /* ================================================================ PLAY */
 .play {
   display: grid;
-  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  max-width: 1040px;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
   gap: clamp(24px, 4vw, 64px);
   align-items: start;
 }
@@ -1012,7 +1032,7 @@ html[lang="ko"] .trailer__play { letter-spacing: .06em; font-size: 11px; }
 html[lang="ko"] .trailer__cap { letter-spacing: .04em; font-size: 10px; }
 
 .play__side { display: flex; flex-direction: column; gap: clamp(14px, 2.2vh, 22px); }
-.play__cta { display: flex; flex-direction: column; gap: 8px; max-width: 420px; }
+.play__cta { display: flex; flex-direction: column; gap: 8px; max-width: 480px; }
 .play__cta .btn { padding: 15px 22px; }
 
 .platforms {
@@ -1022,7 +1042,7 @@ html[lang="ko"] .trailer__cap { letter-spacing: .04em; font-size: 10px; }
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6px;
-  max-width: 420px;
+  max-width: 480px;
 }
 .platforms a {
   display: flex;
@@ -1074,9 +1094,7 @@ html[lang="ko"] .press__more { letter-spacing: .04em; font-size: 10px; }
 @media (max-width: 1024px) {
   .view { padding-top: calc(var(--nav-h) + 18px); }
   .heroes { gap: 22px; }
-  .roster__item { grid-template-columns: 18px 34px minmax(0, 1fr); gap: 10px; padding: 4px 8px; }
-  .roster__thumb { width: 34px; height: 44px; }
-  .roster__arrow { display: none; }
+  .roster { gap: 6px; }
   .enemies { grid-template-columns: minmax(0, 1fr) minmax(0, 250px); }
   .bosslist { grid-column: 1 / -1; grid-row: 2; display: flex; overflow-x: auto; gap: 4px; padding-bottom: 4px; scrollbar-width: none; }
   .bosslist::-webkit-scrollbar { display: none; }
@@ -1157,7 +1175,7 @@ html[lang="ko"] .press__more { letter-spacing: .04em; font-size: 10px; }
   /* overview */
   .view--overview { min-height: calc(100svh - var(--tab-h)); }
   .ov { display: block; min-height: 0; padding: 18px 20px 26px; }
-  .ov__bg img { object-position: 58% 4%; }
+  .ov__bg img { object-position: 50% 50%; }
   .ov__shade {
     background:
       linear-gradient(180deg, rgba(7, 6, 10, .78) 0%, rgba(7, 6, 10, .42) 26%, rgba(7, 6, 10, .72) 66%, var(--bg) 100%),
@@ -1206,21 +1224,27 @@ html[lang="ko"] .press__more { letter-spacing: .04em; font-size: 10px; }
   .roster::-webkit-scrollbar { display: none; }
   .roster__item {
     flex: 0 0 auto;
-    width: 78px;
-    grid-template-columns: 1fr;
-    gap: 6px;
-    padding: 6px;
-    text-align: center;
+    width: 82px;
+    aspect-ratio: auto;
+    padding: 5px;
     scroll-snap-align: start;
     background: rgba(255, 255, 255, .022);
-    border-color: rgba(255, 255, 255, .06);
+    border-color: rgba(255, 255, 255, .07);
+    opacity: .7;
   }
   .roster__no { display: none; }
-  .roster__thumb { width: 100%; height: 74px; }
-  .roster__id { align-items: center; }
+  .roster__thumb { position: static; width: 100%; height: 76px; }
+  .roster__id {
+    position: static;
+    padding: 6px 0 0;
+    background: none;
+    align-items: center;
+    text-align: center;
+  }
   .roster__name { font-size: 11px; }
-  .roster__role { font-size: 8px; letter-spacing: .06em; }
-  .roster__item.is-on { background: rgba(201, 168, 106, .12); }
+  .roster__role { font-size: 8px; letter-spacing: .05em; }
+  .roster__item.is-on { opacity: 1; background: rgba(201, 168, 106, .12); }
+  .roster__item:hover { transform: none; }
 
   /* enemies */
   .enemies { display: block; }
@@ -1240,7 +1264,7 @@ html[lang="ko"] .press__more { letter-spacing: .04em; font-size: 10px; }
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
   }
-  .spritebadge__spr { height: 100%; margin: 0 auto; }
+  .spritebadge__spr { width: auto; height: 100%; max-width: 100%; margin: 0 auto; }
   .bossmeta { display: none; }
   .bosslist {
     display: flex;
@@ -1318,3 +1342,6 @@ html[lang="ko"] .press__more { letter-spacing: .04em; font-size: 10px; }
   .mob, .vfx__spr { animation: none !important; }
   .view.is-on { animation: none; }
 }
+
+/* the play view's legal line lines up with its narrower grid */
+.view--play .vfoot { max-width: 1040px; }
