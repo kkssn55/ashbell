@@ -28,11 +28,20 @@
   f.title = 'Ashbell mobile preview';
   document.body.appendChild(f);
   var sc = +(q.get('scroll') || 0);
-  if (sc) {
-    f.addEventListener('load', function () {
-      setTimeout(function () { try { f.contentWindow.scrollBy(0, sc); } catch (e) {} }, 350);
-    });
-  }
+  f.addEventListener('load', function () {
+    setTimeout(function () {
+      try {
+        var w = f.contentWindow, d = f.contentDocument;
+        d.documentElement.style.scrollBehavior = 'auto';
+        var y = 0;
+        if (target && target !== 'top') {
+          var el = d.getElementById(target);
+          if (el) y = el.getBoundingClientRect().top + w.scrollY;
+        }
+        w.scrollTo(0, y + sc);
+      } catch (e) {}
+    }, 1100);
+  });
 </script>
 </body>
 </html>
