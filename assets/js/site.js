@@ -151,9 +151,6 @@
 
     tabs.forEach(function (tab, idx) {
       tab.addEventListener('click', function () { select(idx); });
-      tab.addEventListener('mouseenter', function () {
-        if (window.matchMedia('(hover: hover)').matches) select(idx);
-      });
       tab.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); select(current + 1, true); }
         else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); select(current - 1, true); }
