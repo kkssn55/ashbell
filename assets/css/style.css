@@ -320,12 +320,12 @@ html[lang="ko"] .vhead .h2 { max-width: 24ch; }
 
 /* ================================================================ OVERVIEW */
 .view--overview { padding-top: var(--nav-h); padding-bottom: 0; overflow: hidden; }
-.ov__bg { position: absolute; top: 0; right: 0; bottom: 0; width: 62%; z-index: 0; }
+.ov__bg { position: absolute; top: 0; right: 0; bottom: 0; width: 60%; z-index: 0; }
 .ov__bg img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 10%;
+  object-position: 50% 20%;
   filter: saturate(.95) contrast(1.03);
 }
 .ov__shade {
