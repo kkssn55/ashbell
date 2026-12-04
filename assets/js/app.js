@@ -259,6 +259,29 @@
     }
   }
 
+  /* ------------------------------------------------------------ warm the pickers
+     Images inside hidden views start loading only when the view opens, so the
+     first switch to Heroes or Enemies shows empty tiles for a beat. Fetch the
+     small thumbnails (and the two art pieces each view opens on) once the page
+     is idle, so switching tabs is instant. */
+  function warmCache() {
+    var urls = [];
+    Array.prototype.forEach.call(
+      document.querySelectorAll('.roster__thumb img, .bosslist__thumb img, .floors__thumb img, .qcard__thumb img'),
+      function (img) { if (img.getAttribute('src')) urls.push(img.getAttribute('src')); }
+    );
+    if (heroStage) urls.push(heroStage.getAttribute('src'));
+    if (bossArt) urls.push(bossArt.getAttribute('src'));
+    if (floorArt) urls.push(floorArt.getAttribute('src'));
+    urls.forEach(function (u) { var i = new Image(); i.src = u; });
+  }
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(warmCache, { timeout: 3000 });
+  } else {
+    window.addEventListener('load', function () { setTimeout(warmCache, 800); });
+  }
+
   /* ------------------------------------------------------------ boot */
   var saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
