@@ -36,14 +36,15 @@
 <meta name="naver-site-verification" content="d3825167285f2fa0d016e3efd3c0b5f2243a3db2">
 
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/img/og.jpg">
+<link rel="icon" href="assets/img/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
 <link rel="preload" as="image" href="assets/img/hero-towerdoor.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=52">
+<link rel="stylesheet" href="assets/css/style.css?v=53">
 <script>document.documentElement.classList.add('js');</script>
 
 <script type="application/ld+json">
@@ -110,7 +111,7 @@
   <div class="topbar__inner">
     <a class="brand" href="#overview" aria-label="Ashbell — overview">
       <span class="brand__mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" width="24" height="24"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M16 3 L28 12 L23.6 26 L8.4 26 L4 12 Z"/><path d="M16 3 L16 16 M16 16 L4 12 M16 16 L28 12 M16 16 L8.4 26 M16 16 L23.6 26"/></g></svg>
+        <img src="assets/img/logo-emblem.png" width="32" height="32" alt="" decoding="async">
       </span>
       <span class="brand__text">Ashbell</span>
     </a>
@@ -135,6 +136,29 @@
     </div>
   </div>
 </header>
+
+<nav class="tabbar" aria-label="Sections">
+  <a class="tabbar__item is-on" href="#overview" data-tab="overview">
+    <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.4 20 10.6V20.6H4V10.6Z"/><path d="M9.7 20.6v-5.4h4.6v5.4"/></g></svg>
+    <span data-ko="개요">Overview</span>
+  </a>
+  <a class="tabbar__item" href="#heroes" data-tab="heroes">
+    <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.4"/><path d="M5.2 20c0-3.6 3-6 6.8-6s6.8 2.4 6.8 6"/></g></svg>
+    <span data-ko="영웅">Heroes</span>
+  </a>
+  <a class="tabbar__item" href="#enemies" data-tab="enemies">
+    <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3c4.4 0 7.4 3 7.4 7 0 2.6-1.2 4.6-3 5.7V19h-8.8v-3.3C5.8 14.6 4.6 12.6 4.6 10c0-4 3-7 7.4-7Z"/><circle cx="9.4" cy="10.3" r="1" fill="currentColor" stroke="none"/><circle cx="14.6" cy="10.3" r="1" fill="currentColor" stroke="none"/></g></svg>
+    <span data-ko="적">Enemies</span>
+  </a>
+  <a class="tabbar__item" href="#world" data-tab="world">
+    <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 19l5.4-8.4 3.6 5.4 2.2-3.2L21 19z"/><circle cx="16.6" cy="6.4" r="2.1"/></g></svg>
+    <span data-ko="세계">World</span>
+  </a>
+  <a class="tabbar__item" href="#play" data-tab="play">
+    <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M10 8.4l6 3.6-6 3.6z"/></g></svg>
+    <span data-ko="플레이">Play</span>
+  </a>
+</nav>
 
 <main id="main">
 
@@ -571,29 +595,6 @@
 </section>
 
 </main>
-
-<nav class="tabbar" aria-label="Sections">
-  <a class="tabbar__item is-on" href="#overview" data-tab="overview">
-    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3 21 9.6 18 21H6L3 9.6Z"/><path d="M12 3v18M3 9.6h18"/></g></svg>
-    <span data-ko="개요">Overview</span>
-  </a>
-  <a class="tabbar__item" href="#heroes" data-tab="heroes">
-    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.4"/><path d="M5.2 20c0-3.6 3-6 6.8-6s6.8 2.4 6.8 6"/></g></svg>
-    <span data-ko="영웅">Heroes</span>
-  </a>
-  <a class="tabbar__item" href="#enemies" data-tab="enemies">
-    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3c4.4 0 7.4 3 7.4 7 0 2.6-1.2 4.6-3 5.7V19h-8.8v-3.3C5.8 14.6 4.6 12.6 4.6 10c0-4 3-7 7.4-7Z"/><circle cx="9.4" cy="10.3" r="1" fill="currentColor" stroke="none"/><circle cx="14.6" cy="10.3" r="1" fill="currentColor" stroke="none"/></g></svg>
-    <span data-ko="적">Enemies</span>
-  </a>
-  <a class="tabbar__item" href="#world" data-tab="world">
-    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 19l5.4-8.4 3.6 5.4 2.2-3.2L21 19z"/><circle cx="16.6" cy="6.4" r="2.1"/></g></svg>
-    <span data-ko="세계">World</span>
-  </a>
-  <a class="tabbar__item" href="#play" data-tab="play">
-    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M10 8.4l6 3.6-6 3.6z"/></g></svg>
-    <span data-ko="플레이">Play</span>
-  </a>
-</nav>
 
 <script src="assets/js/app.js?v=2" defer></script>
 </body>
