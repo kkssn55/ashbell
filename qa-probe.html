@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>probe</title></head>
+<body>
+<pre id="out">…</pre>
+<script>
+  var lines = [];
+  lines.push('language: ' + navigator.language);
+  lines.push('languages: ' + (navigator.languages || []).join(' / '));
+  try { lines.push('storage: ' + String(localStorage.getItem('ashbell-lang'))); }
+  catch (e) { lines.push('storage: throws ' + e.name); }
+  lines.push('ko test: ' + /^ko(-|$)/i.test(String(navigator.languages && navigator.languages.length ? navigator.languages[0] : navigator.language)));
+  document.getElementById('out').textContent = lines.join('\n');
+</script>
+</body>
+</html>

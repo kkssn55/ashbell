@@ -18,6 +18,16 @@
 <body>
 <div class="wrap">
   <div class="col">
+    <h1>top document</h1>
+    <iframe class="desk" id="probeTop" src="qa-probe.html" title="probe top"></iframe>
+  </div>
+  <div class="col">
+    <h1>sandboxed iframe (opaque origin)</h1>
+    <iframe class="desk" id="probeSandbox" src="qa-probe.html" sandbox="allow-scripts" title="probe sandbox"></iframe>
+  </div>
+</div>
+<div class="wrap">
+  <div class="col">
     <h1>sandboxed &mdash; no stored choice, system language only</h1>
     <iframe class="desk" id="auto" src="index.html" sandbox="allow-scripts" title="auto language check"></iframe>
   </div>
