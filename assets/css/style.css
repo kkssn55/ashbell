@@ -987,7 +987,9 @@ html[lang="ko"] .vfx__title { font-family: var(--ko); font-weight: 700; }
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(7, 6, 10, .3), rgba(7, 6, 10, 0) 30%, rgba(7, 6, 10, .55));
+  background:
+    radial-gradient(52% 26% at 50% 50%, rgba(7, 6, 10, .62), rgba(7, 6, 10, 0) 78%),
+    linear-gradient(180deg, rgba(7, 6, 10, .34), rgba(7, 6, 10, .04) 30%, rgba(7, 6, 10, .62));
   pointer-events: none;
 }
 .trailer__play {
@@ -1205,13 +1207,16 @@ html[lang="ko"] .press__more { letter-spacing: .04em; font-size: 10px; }
 
   /* heroes */
   .heroes { display: block; }
-  .stage { position: static; height: auto; max-width: none; }
+  .stage { position: relative; height: auto; max-width: none; }
   .stage__art { position: relative; aspect-ratio: 4 / 5; border-radius: 5px; }
   .stage__art img { object-position: 50% 14%; }
   .stage__cap {
-    position: static;
-    padding: 14px 2px 0;
-    background: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 16px 16px 14px;
+    background: linear-gradient(180deg, rgba(7, 6, 10, 0) 0%, rgba(7, 6, 10, .72) 30%, rgba(7, 6, 10, .96) 100%);
   }
   .hero-bio__name { font-size: 26px; }
   .hero-bio__story { font-size: 12.5px; line-height: 1.72; }
@@ -1219,8 +1224,10 @@ html[lang="ko"] .press__more { letter-spacing: .04em; font-size: 10px; }
     display: flex;
     gap: 6px;
     overflow-x: auto;
-    margin: 16px -20px 0;
-    padding: 2px 20px 8px;
+    margin: 14px -20px 0;
+    padding: 2px 24px 8px 20px;
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 92%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0, #000 92%, transparent 100%);
     scroll-snap-type: x proximity;
     scrollbar-width: none;
   }
@@ -1274,9 +1281,11 @@ html[lang="ko"] .press__more { letter-spacing: .04em; font-size: 10px; }
     overflow-x: auto;
     gap: 6px;
     margin: 14px -20px 0;
-    padding: 2px 20px 6px;
+    padding: 2px 24px 6px 20px;
     scroll-snap-type: x proximity;
     scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 90%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0, #000 90%, transparent 100%);
   }
   .bosslist::-webkit-scrollbar { display: none; }
   .bosslist__item { flex: 0 0 auto; width: 132px; grid-template-columns: 30px 1fr; gap: 8px; scroll-snap-align: start; }
@@ -1319,10 +1328,11 @@ html[lang="ko"] .press__more { letter-spacing: .04em; font-size: 10px; }
 @media (max-width: 480px) {
   .ov__name { font-size: clamp(48px, 17.4vw, 76px); }
   .cta-row .btn { font-size: 9.5px; padding: 12px 8px; }
-  .facts { justify-content: space-between; }
-  .facts li { margin-right: 0; padding-right: 0; border-right: 0; }
-  .facts strong { font-size: 17px; }
-  .qcards { grid-template-columns: 1fr; }
+  .facts { justify-content: space-between; gap: 4px; }
+  .facts li { flex: 0 0 auto; margin-right: 0; padding-right: 0; border-right: 0; gap: 5px; }
+  .facts strong { font-size: 16px; }
+  .facts span { font-size: 8px; letter-spacing: .08em; }
+  .qcards { grid-template-columns: 1fr 1fr; gap: 7px; }
   .qcard__thumb { width: 34px; height: 44px; }
   .vfx__grid { grid-template-columns: 1fr 1fr; }
   .play__cta { flex-direction: column; }
