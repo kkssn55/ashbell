@@ -3,7 +3,7 @@
 The promo site for **Ashbell: The Endless Roll** (애쉬벨: 디 엔드리스 롤), a dark-fantasy
 dice roguelike by Studio Ashbell. Static single page — no build step, no dependencies.
 
-Live: https://kkssn55.github.io/ashbell/
+Live: https://studioashbell.com/ashbell/
 
 ## What is here
 
