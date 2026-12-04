@@ -243,15 +243,17 @@
     var hero = document.querySelector('.hero');
     var heroDie = document.getElementById('heroDie');
     var rollDie = document.getElementById('rollDie');
+    var tileDie = document.getElementById('tileDie');
     var rollSection = document.getElementById('roll');
     var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
     var fateValue = document.getElementById('fateValue');
 
     var heroState = heroDie ? fitCanvas(heroDie) : null;
     var rollState = rollDie ? fitCanvas(rollDie) : null;
+    var tileState = tileDie ? fitCanvas(tileDie) : null;
     var embers = hero ? initEmbers(hero) : null;
 
-    var heroVisible = true, rollVisible = false;
+    var heroVisible = true, rollVisible = false, tileVisible = true;
 
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
@@ -261,6 +263,12 @@
       new IntersectionObserver(function (entries) {
         entries.forEach(function (e) { rollVisible = e.isIntersecting; });
       }, { rootMargin: '140px' }).observe(rollSection);
+
+      if (tileDie) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { tileVisible = e.isIntersecting; });
+        }, { rootMargin: '160px' }).observe(tileDie);
+      }
     } else {
       rollVisible = true;
     }
@@ -302,6 +310,12 @@
       }
       if (embers && heroVisible) embers.draw(t, dt);
 
+      if (tileVisible && tileState) {
+        tileState.ctx.clearRect(0, 0, tileState.w, tileState.h);
+        var tr = reduceMotion ? 0.42 : 0.42 + Math.sin(t * 0.28) * 0.05;
+        drawDie(tileState.ctx, Math.min(tileState.w, tileState.h), [tr, 0.92 + (reduceMotion ? 0 : t * 0.06), 0.08], 1.02, 0, 0);
+      }
+
       if (rollVisible && rollState) {
         var p = reduceMotion ? 0.55 : progress();
         var ctx = rollState.ctx, S = rollState.w;
@@ -335,6 +349,7 @@
       lastFitW = w;
       heroState = heroDie ? fitCanvas(heroDie) : null;
       rollState = rollDie ? fitCanvas(rollDie) : null;
+      tileState = tileDie ? fitCanvas(tileDie) : null;
       if (embers) embers.resize();
     }
 
