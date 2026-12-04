@@ -553,8 +553,8 @@ html[lang="ko"] .qcard__sub { display: block; -webkit-line-clamp: none; }
 }
 html[lang="ko"] .stage__badge { letter-spacing: .06em; font-size: 9.5px; }
 
-/* the ninth hero is hidden until the game reveals it: an empty, fog-lit frame
-   with a single question mark instead of art */
+/* the ninth hero is hidden until the game reveals it: the art is a blurred,
+   darkened silhouette and a single question mark marks the slot */
 .stage__q {
   display: none;
   position: absolute;

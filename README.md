@@ -16,7 +16,7 @@ Live: https://studioashbell.com/ashbell/
     assets/img/ashbell-title.svg
                           the title lockup from the same kit, kept for social and press use
     assets/img/heroes/    the nine hero portraits: <name>.webp (878w) and -360.webp thumbnails
-                          (the ninth is hidden.webp — a fog-lit placeholder, no character)
+                          (the ninth is hidden.webp — the real art darkened and blurred past recognition)
     assets/img/boss/      boss key art in 4:5 plus a 260px thumbnail each
     assets/img/floor/     the floor illustrations
     assets/img/mob/       in-game enemy sprites: one five-frame sheet each
