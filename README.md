@@ -7,7 +7,7 @@ Live: https://studioashbell.com/ashbell/
 
 ## What is here
 
-    index.html            the whole page: five views, EN default, KO toggle
+    index.html            the whole page: five views, EN default, KO / JA / ZH toggles
     assets/css/style.css  layout and theme
     assets/js/app.js      hash routing, language toggle, hero / boss / floor pickers, trailer
     assets/img/           web-sized art (sources live in work/ashbell, not here)
@@ -57,13 +57,30 @@ dice modelling anywhere on the page.
 
 ## Language
 
-Every translatable node carries `data-ko`; the English text is the markup itself and is
-stashed in `data-en` on first switch. The page opens in the language the reader's browser
-asks for: `?lang=ko` / `?lang=en` wins, then a choice the reader made by hand on an earlier
-visit (`localStorage`, `ashbell-lang`), then the system language — a browser whose first
-language is Korean (`ko`, `ko-KR`) opens on Korean, every other language on English.
-Names that live in the pickers' `data-name` / `data-name-ko` and `data-no` / `data-no-ko`
-attributes (bosses, heroes, floors) are rebuilt whenever the language changes.
+Four languages: **EN / KO / JA / ZH**, switched at the top of the page and addressable as
+`?lang=en`, `?lang=ko`, `?lang=ja`, `?lang=zh`. Every translatable node carries `data-ko`,
+`data-ja` and `data-zh`; the English text is the markup itself and is stashed in `data-en`
+on first switch. The page opens in the language the reader's browser asks for: `?lang=`
+wins, then a choice the reader made by hand on an earlier visit (`localStorage`,
+`ashbell-lang`), then the system language — a Korean, Japanese or Chinese browser opens on
+that language, every other language on English.
+
+Japanese and Simplified Chinese use the same official names as the game itself (the
+in-game dictionaries `i18n-ja.json` / `i18n-zh.json`, 3,693 keys, extracted from the demo
+build): 英雄 · ボス · 遺物 · 試練, the nine heroes, six zones, fourteen bosses (거짓 태양 =
+偽りの太陽 / 虚假太阳), 階 / 层 for floors. The site copy is kept in
+`work/ashbell/i18n/site-ja-zh.json`.
+
+Names that live in the pickers' `data-name` / `data-name-ko` / `data-name-ja` /
+`data-name-zh` and `data-no` / `data-no-ko` / `data-no-ja` / `data-no-zh` attributes
+(bosses, heroes, floors) are rebuilt whenever the language changes.
+
+`html[lang="ja"]` and `html[lang="zh-Hans"]` get their own font stacks (Hiragino / Yu
+Gothic / Noto Sans JP; PingFang / Songti / Noto Sans SC) and `word-break: normal`, because
+the Korean `keep-all` leaves Japanese and Chinese only punctuation as a break point. The
+play-free buttons pass the reader's language on to the web demo
+(`https://ashbellglobaldemo.vercel.app/?lang=ja` and `?lang=zh`), which reads the same
+`?lang=` parameter.
 
 ## Search
 
@@ -72,9 +89,11 @@ attributes (bosses, heroes, floors) are rebuilt whenever the language changes.
 
 The title and description are Korean-led with the English name kept in front, so the page
 answers both `애쉬벨` / `애쉬벨 게임` and `Ashbell: The Endless Roll` / `Ashbell dice roguelike`.
-`?lang=ko` and `?lang=en` are declared as hreflang alternates with `x-default` on the bare
-URL; a small inline script in the head makes each `?lang=` address self-canonical (canonical,
-`og:url`, `og:locale`), so the Korean version can be indexed as its own page.
+`ja` and `zh-Hans` titles and descriptions are set by `app.js` for those versions.
+`?lang=ko`, `?lang=en`, `?lang=ja` and `?lang=zh` are declared as hreflang alternates with
+`x-default` on the bare URL; a small inline script in the head makes each `?lang=` address
+self-canonical (canonical, `og:url`, `og:locale`), so each language version can be indexed
+as its own page.
 
 After deploying a new domain or URL, submit the site in
 [Google Search Console](https://search.google.com/search-console) and

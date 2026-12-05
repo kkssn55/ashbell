@@ -27,6 +27,20 @@
   --tabbar-h: 52px;
 }
 
+/* Japanese and Simplified Chinese get their own glyph shapes: a Korean font put
+   first would draw kanji/hanzi in Korean forms, so it is not in these stacks.
+   Sizes and spacing for CJK are shared with Korean below. */
+html[lang="ja"] {
+  --serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
+  --ko: var(--sans);
+}
+html[lang^="zh"] {
+  --serif: "Songti SC", "STSong", "Noto Serif SC", serif;
+  --sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --ko: var(--sans);
+}
+
 * { box-sizing: border-box; }
 
 html {
@@ -50,6 +64,10 @@ body {
 }
 
 html[lang="ko"] body { font-family: var(--ko); word-break: keep-all; }
+/* Japanese and Chinese break between characters: keep-all would leave only
+   the punctuation as break points, so their lines would run uneven and overflow */
+html[lang="ja"] body,
+html[lang^="zh"] body { font-family: var(--sans); word-break: normal; line-break: strict; }
 
 /* film grain */
 body::after {
@@ -92,7 +110,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   color: var(--gold);
   font-weight: 400;
 }
-html[lang="ko"] .eyebrow { letter-spacing: .12em; font-size: 11px; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .eyebrow { letter-spacing: .12em; font-size: 11px; }
 .eyebrow--rule { display: flex; align-items: center; gap: 14px; }
 .eyebrow--rule::before {
   content: "";
@@ -112,7 +130,7 @@ html[lang="ko"] .eyebrow { letter-spacing: .12em; font-size: 11px; }
   color: #f6f0e5;
   text-wrap: balance;
 }
-html[lang="ko"] .h2 {
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .h2 {
   font-family: var(--ko);
   font-weight: 700;
   font-size: clamp(27px, 3.5vw, 46px);
@@ -128,7 +146,7 @@ html[lang="ko"] .h2 {
   font-weight: 300;
   max-width: 46ch;
 }
-html[lang="ko"] .lede { font-size: 15.5px; line-height: 1.85; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .lede { font-size: 15.5px; line-height: 1.85; }
 
 .sub {
   margin: 0;
@@ -165,7 +183,7 @@ html[lang="ko"] .lede { font-size: 15.5px; line-height: 1.85; }
   white-space: nowrap;
   transition: transform .45s var(--ease), background .35s, border-color .35s, color .35s, box-shadow .45s;
 }
-html[lang="ko"] .btn { letter-spacing: .06em; font-size: 12px; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .btn { letter-spacing: .06em; font-size: 12px; }
 .btn--primary {
   background: linear-gradient(180deg, #e3c98f, #c9a86a);
   color: #17110a;
@@ -238,7 +256,7 @@ body.is-stuck .topbar { border-bottom-color: var(--hair); }
   color: var(--ink-3);
   transition: color .3s;
 }
-html[lang="ko"] .tab { letter-spacing: .06em; font-size: 11px; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .tab { letter-spacing: .06em; font-size: 11px; }
 .tab::after {
   content: "";
   position: absolute;
@@ -309,7 +327,7 @@ html[lang="ko"] .tab { letter-spacing: .06em; font-size: 11px; }
 
 .vhead { margin-bottom: clamp(14px, 2.2vh, 28px); }
 .vhead .h2 { max-width: 20ch; }
-html[lang="ko"] .vhead .h2 { max-width: 24ch; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .vhead .h2 { max-width: 24ch; }
 .vhead .sub { margin-top: 14px; }
 .vhead--split {
   max-width: none;
@@ -380,7 +398,7 @@ html[lang="ko"] .vhead .h2 { max-width: 24ch; }
   -webkit-text-fill-color: transparent;
   text-shadow: 0 30px 70px rgba(0, 0, 0, .45);
 }
-html[lang="ko"] .ov__name {
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .ov__name {
   font-family: var(--ko);
   font-weight: 800;
   letter-spacing: .01em;
@@ -423,8 +441,8 @@ html[lang="ko"] .ov__name {
   line-height: 1;
 }
 .facts span { font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-3); }
-html[lang="ko"] .facts span { letter-spacing: .04em; font-size: 11px; }
-html[lang="ko"] .facts li { gap: 3px; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .facts span { letter-spacing: .04em; font-size: 11px; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .facts li { gap: 3px; }
 
 /* quick cards */
 .qcards {
@@ -478,7 +496,7 @@ html[lang="ko"] .facts li { gap: 3px; }
   color: #f4ecdd;
   line-height: 1.3;
 }
-html[lang="ko"] .qcard__label { font-family: var(--ko); font-weight: 600; font-size: 14px; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .qcard__label { font-family: var(--ko); font-weight: 600; font-size: 14px; }
 .qcard__sub {
   display: block;
   max-width: 100%;
@@ -492,7 +510,7 @@ html[lang="ko"] .qcard__label { font-family: var(--ko); font-weight: 600; font-s
 }
 /* Chromium's line clamp breaks Korean words mid-character, so Korean copy wraps
    as a plain block instead (the strings are short enough for two lines) */
-html[lang="ko"] .qcard__sub { display: block; -webkit-line-clamp: none; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .qcard__sub { display: block; -webkit-line-clamp: none; }
 .qcard__arrow {
   margin-left: auto;
   color: rgba(201, 168, 106, .55);
@@ -551,7 +569,7 @@ html[lang="ko"] .qcard__sub { display: block; -webkit-line-clamp: none; }
   text-transform: uppercase;
   color: rgba(238, 220, 184, .8);
 }
-html[lang="ko"] .stage__badge { letter-spacing: .06em; font-size: 9.5px; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .stage__badge { letter-spacing: .06em; font-size: 9.5px; }
 
 /* the ninth hero is hidden until the game reveals it: the art is a blurred,
    darkened silhouette and a single question mark marks the slot */
@@ -599,7 +617,7 @@ html[lang="ko"] .stage__badge { letter-spacing: .06em; font-size: 9.5px; }
   text-transform: uppercase;
   color: var(--gold);
 }
-html[lang="ko"] .hero-bio__role { letter-spacing: .08em; font-size: 10px; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .hero-bio__role { letter-spacing: .08em; font-size: 10px; }
 .hero-bio__name {
   margin: 0 0 8px;
   font-family: var(--serif);
@@ -608,7 +626,7 @@ html[lang="ko"] .hero-bio__role { letter-spacing: .08em; font-size: 10px; }
   letter-spacing: .03em;
   color: #f8f2e6;
 }
-html[lang="ko"] .hero-bio__name { font-family: var(--ko); font-weight: 700; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .hero-bio__name { font-family: var(--ko); font-weight: 700; }
 .hero-bio__story {
   margin: 0;
   font-size: 12.5px;
@@ -703,7 +721,7 @@ html[lang="ko"] .hero-bio__name { font-family: var(--ko); font-weight: 700; }
   color: #f2e9d8;
   line-height: 1.25;
 }
-html[lang="ko"] .roster__name { font-family: var(--ko); font-weight: 600; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .roster__name { font-family: var(--ko); font-weight: 600; }
 .roster__role {
   font-size: 8.5px;
   letter-spacing: .14em;
@@ -713,7 +731,7 @@ html[lang="ko"] .roster__name { font-family: var(--ko); font-weight: 600; }
   overflow: hidden;
   text-overflow: ellipsis;
 }
-html[lang="ko"] .roster__role { letter-spacing: .02em; font-size: 9.5px; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .roster__role { letter-spacing: .02em; font-size: 9.5px; }
 .roster__arrow { display: none; }
 .roster__q {
   position: absolute;
@@ -787,8 +805,8 @@ html[lang="ko"] .roster__role { letter-spacing: .02em; font-size: 9.5px; }
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-html[lang="ko"] .bosslist__name { font-family: var(--ko); font-weight: 600; letter-spacing: .01em; font-size: 12.5px; }
-html[lang="ko"] .bosslist__sub { letter-spacing: .06em; font-size: 10px; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .bosslist__name { font-family: var(--ko); font-weight: 600; letter-spacing: .01em; font-size: 12.5px; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .bosslist__sub { letter-spacing: .06em; font-size: 10px; }
 
 .bossart {
   position: relative;
@@ -827,7 +845,7 @@ html[lang="ko"] .bosslist__sub { letter-spacing: .06em; font-size: 10px; }
   color: #f7f1e4;
   line-height: 1.2;
 }
-html[lang="ko"] .bossart__name { font-family: var(--ko); font-weight: 700; letter-spacing: .01em; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .bossart__name { font-family: var(--ko); font-weight: 700; letter-spacing: .01em; }
 
 .spritebadge { display: none; }
 
@@ -852,7 +870,7 @@ html[lang="ko"] .bossart__name { font-family: var(--ko); font-weight: 700; lette
   text-transform: uppercase;
   color: var(--ink-3);
 }
-html[lang="ko"] .spritecard__label { letter-spacing: .06em; font-size: 10px; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .spritecard__label { letter-spacing: .06em; font-size: 10px; }
 .bossmeta__text {
   margin: 0;
   font-size: 11.5px;
@@ -889,7 +907,7 @@ html[lang="ko"] .spritecard__label { letter-spacing: .06em; font-size: 10px; }
 .bestiary__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
 .bestiary__head .eyebrow { margin: 0; }
 .bestiary__note { font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
-html[lang="ko"] .bestiary__note { letter-spacing: .03em; font-size: 10px; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .bestiary__note { letter-spacing: .03em; font-size: 10px; }
 .bestiary__grid {
   list-style: none;
   margin: 0;
@@ -920,7 +938,7 @@ html[lang="ko"] .bestiary__note { letter-spacing: .03em; font-size: 10px; }
   color: var(--ink-3);
   white-space: nowrap;
 }
-html[lang="ko"] .bestiary__name { font-family: var(--ko); letter-spacing: .01em; font-size: 9.5px; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .bestiary__name { font-family: var(--ko); letter-spacing: .01em; font-size: 9.5px; }
 
 /* ================================================================ WORLD */
 .world {
@@ -955,7 +973,7 @@ html[lang="ko"] .bestiary__name { font-family: var(--ko); letter-spacing: .01em;
   background: linear-gradient(180deg, transparent, rgba(7, 6, 10, .74) 40%, rgba(7, 6, 10, .96));
 }
 .floors__no { font-family: var(--serif); font-size: 9.5px; letter-spacing: .22em; color: rgba(238, 220, 184, .95); text-shadow: 0 1px 6px rgba(0,0,0,.9); }
-html[lang="ko"] .floors__no { font-family: var(--ko); letter-spacing: .04em; font-size: 10.5px; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .floors__no { font-family: var(--ko); letter-spacing: .04em; font-size: 10.5px; }
 .floors__name { font-size: 14px; color: #f7f1e6; letter-spacing: .01em; text-shadow: 0 1px 8px rgba(0,0,0,.85); }
 
 .floors__thumbs { display: flex; gap: 7px; margin-top: 9px; max-width: min(100%, 460px); }
@@ -993,7 +1011,7 @@ html[lang="ko"] .floors__no { font-family: var(--ko); letter-spacing: .04em; fon
   letter-spacing: .04em;
   color: #f2ead9;
 }
-html[lang="ko"] .vfx__title { font-family: var(--ko); font-weight: 700; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .vfx__title { font-family: var(--ko); font-weight: 700; }
 .vfx__count {
   font-family: var(--serif);
   font-size: 26px;
@@ -1101,7 +1119,7 @@ html[lang="ko"] .vfx__title { font-family: var(--ko); font-weight: 700; }
   text-transform: uppercase;
   color: #f5ecdb;
 }
-html[lang="ko"] .trailer__play { letter-spacing: .06em; font-size: 11px; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .trailer__play { letter-spacing: .06em; font-size: 11px; }
 .trailer__play-icon {
   display: inline-flex;
   align-items: center;
@@ -1127,7 +1145,7 @@ html[lang="ko"] .trailer__play { letter-spacing: .06em; font-size: 11px; }
   text-transform: uppercase;
   color: rgba(244, 238, 229, .55);
 }
-html[lang="ko"] .trailer__cap { letter-spacing: .04em; font-size: 10px; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .trailer__cap { letter-spacing: .04em; font-size: 10px; }
 
 .play__side { display: flex; flex-direction: column; gap: clamp(14px, 2.2vh, 22px); }
 .play__cta { display: flex; flex-direction: column; gap: 8px; max-width: 480px; }
@@ -1140,7 +1158,7 @@ html[lang="ko"] .trailer__cap { letter-spacing: .04em; font-size: 10px; }
   letter-spacing: .03em;
   font-size: 12.5px;
 }
-html[lang="ko"] .play__cta .btn--sentence { font-size: 13px; letter-spacing: .01em; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .play__cta .btn--sentence { font-size: 13px; letter-spacing: .01em; }
 .play__soon {
   margin: 2px 0 0;
   text-align: center;
@@ -1149,7 +1167,7 @@ html[lang="ko"] .play__cta .btn--sentence { font-size: 13px; letter-spacing: .01
   text-transform: uppercase;
   color: var(--ink-3);
 }
-html[lang="ko"] .play__soon { letter-spacing: .03em; font-size: 10.5px; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .play__soon { letter-spacing: .03em; font-size: 10.5px; }
 
 .platforms {
   list-style: none;
@@ -1171,7 +1189,7 @@ html[lang="ko"] .play__soon { letter-spacing: .03em; font-size: 10.5px; }
 }
 .platforms a:hover { border-color: rgba(201, 168, 106, .4); background: rgba(201, 168, 106, .05); }
 .platforms__name { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: #eee6d7; }
-html[lang="ko"] .platforms__name { letter-spacing: .02em; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .platforms__name { letter-spacing: .02em; }
 .platforms__sub { font-size: 9px; color: var(--ink-3); letter-spacing: .04em; }
 
 .press {
@@ -1190,7 +1208,7 @@ html[lang="ko"] .platforms__name { letter-spacing: .02em; }
 .press__meta { display: flex; justify-content: space-between; font-size: 8.5px; letter-spacing: .18em; text-transform: uppercase; color: rgba(201, 168, 106, .85); }
 .press__quote { font-size: 12.5px; line-height: 1.7; color: #ded3d4; }
 .press__more { display: inline-flex; gap: 6px; font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
-html[lang="ko"] .press__more { letter-spacing: .04em; font-size: 10px; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .press__more { letter-spacing: .04em; font-size: 10px; }
 .press:hover .press__more { color: var(--gold-2); }
 
 .studio { max-width: 460px; }
@@ -1209,7 +1227,7 @@ html[lang="ko"] .press__more { letter-spacing: .04em; font-size: 10px; }
 .bossindex__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 10px; }
 .bossindex__head .eyebrow { margin: 0; }
 .bossindex__note { font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
-html[lang="ko"] .bossindex__note { letter-spacing: .03em; font-size: 10px; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .bossindex__note { letter-spacing: .03em; font-size: 10px; }
 .bossindex__cols { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: clamp(16px, 3vw, 48px); }
 .bossindex__title {
   margin: 0 0 6px;
@@ -1219,7 +1237,7 @@ html[lang="ko"] .bossindex__note { letter-spacing: .03em; font-size: 10px; }
   font-weight: 400;
   color: var(--gold);
 }
-html[lang="ko"] .bossindex__title { letter-spacing: .06em; font-size: 10.5px; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .bossindex__title { letter-spacing: .06em; font-size: 10.5px; }
 .bossindex__list {
   list-style: none;
   margin: 0;
@@ -1230,13 +1248,13 @@ html[lang="ko"] .bossindex__title { letter-spacing: .06em; font-size: 10.5px; }
 }
 .bossindex__list li { display: flex; flex-direction: column; min-width: 0; }
 .bossindex__name { font-size: 11.5px; line-height: 1.35; color: #e8ded0; }
-html[lang="ko"] .bossindex__name { font-size: 12px; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .bossindex__name { font-size: 12px; }
 .bossindex__hint { font-size: 9.5px; line-height: 1.4; color: var(--ink-3); }
-html[lang="ko"] .bossindex__hint { font-size: 10.5px; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .bossindex__hint { font-size: 10.5px; }
 .bossindex__roll { margin: 0; font-size: 11.5px; line-height: 1.75; color: #ded4d0; }
-html[lang="ko"] .bossindex__roll { font-size: 12px; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .bossindex__roll { font-size: 12px; }
 .bossindex__secret { margin: 7px 0 0; font-size: 10.5px; line-height: 1.6; color: var(--ink-3); }
-html[lang="ko"] .bossindex__secret { font-size: 11px; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .bossindex__secret { font-size: 11px; }
 
 /* ---------------------------------------------------------------- creed
    The three rules of the game, straight from the official copy. */
@@ -1266,9 +1284,9 @@ html[lang="ko"] .bossindex__secret { font-size: 11px; }
   line-height: 1.25;
   color: #f3ebdb;
 }
-html[lang="ko"] .creed__title { font-family: var(--ko); font-weight: 700; letter-spacing: -.01em; font-size: clamp(15px, 1.45vw, 19px); }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .creed__title { font-family: var(--ko); font-weight: 700; letter-spacing: -.01em; font-size: clamp(15px, 1.45vw, 19px); }
 .creed__text { margin: 0; font-size: 11.5px; line-height: 1.72; color: var(--ink-2); max-width: 42ch; }
-html[lang="ko"] .creed__text { font-size: 12px; line-height: 1.7; }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .creed__text { font-size: 12px; line-height: 1.7; }
 
 /* ---------------------------------------------------------------- six zones */
 .zones {
@@ -1300,7 +1318,7 @@ html[lang="ko"] .creed__text { font-size: 12px; line-height: 1.7; }
   line-height: 1.45;
   color: var(--ink-3);
 }
-html[lang="ko"] .zones__name { font-size: 11px; letter-spacing: .01em; color: var(--ink-2); }
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .zones__name { font-size: 11px; letter-spacing: .01em; color: var(--ink-2); }
 
 /* ================================================================ responsive */
 
@@ -1346,7 +1364,9 @@ html[lang="ko"] .zones__name { font-size: 11px; letter-spacing: .01em; color: va
   .topbar__side,
   .tabs + .topbar__side { margin-left: auto; gap: 10px; }
   .topbar__cta { display: none; }
-  .lang__btn { padding: 9px 6px; font-size: 10px; }
+  .lang { gap: 1px; }
+  .lang__btn { padding: 9px 5px; font-size: 9.5px; letter-spacing: .1em; }
+  .lang__sep { display: none; }
 
   /* five tabs sit in the flow directly under the header */
   .tabbar {
@@ -1374,7 +1394,7 @@ html[lang="ko"] .zones__name { font-size: 11px; letter-spacing: .01em; color: va
     -webkit-tap-highlight-color: transparent;
   }
   .tabbar__item span { overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-  html[lang="ko"] .tabbar__item { font-size: 10px; letter-spacing: .02em; }
+  html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .tabbar__item { font-size: 10px; letter-spacing: .02em; }
   .tabbar__item svg { opacity: .78; }
   .tabbar__item.is-on { color: var(--gold-2); }
   .tabbar__item.is-on svg { opacity: 1; }
@@ -1400,8 +1420,8 @@ html[lang="ko"] .zones__name { font-size: 11px; letter-spacing: .01em; color: va
   .vhead--split { grid-template-columns: 1fr; gap: 12px; align-items: start; }
   .vhead--split .sub { margin: 0; }
   .h2 { font-size: clamp(28px, 7.4vw, 40px); line-height: 1.14; }
-  html[lang="ko"] .h2 { font-size: clamp(24px, 6.4vw, 34px); }
-  .vhead .h2, html[lang="ko"] .vhead .h2 { max-width: none; }
+  html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .h2 { font-size: clamp(24px, 6.4vw, 34px); }
+  .vhead .h2, html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .vhead .h2 { max-width: none; }
   .sub { font-size: 13px; line-height: 1.7; }
   .eyebrow { margin-bottom: 10px; }
 
@@ -1590,7 +1610,7 @@ html[lang="ko"] .zones__name { font-size: 11px; letter-spacing: .01em; color: va
   .qcard, .roster__item, .bosslist__item, .floors__thumb { -webkit-tap-highlight-color: transparent; }
 
   /* copy blocks added with the official text */
-  html[lang="ko"] .ov__name { font-size: clamp(52px, 17.4vw, 88px); }
+  html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .ov__name { font-size: clamp(52px, 17.4vw, 88px); }
   .creed { grid-template-columns: 1fr; gap: 11px; }
   .creed__text { max-width: none; }
   .creed__title { margin: 4px 0 4px; }
@@ -1602,6 +1622,7 @@ html[lang="ko"] .zones__name { font-size: 11px; letter-spacing: .01em; color: va
 }
 
 @media (max-width: 480px) {
+  .lang__btn { padding: 9px 4px; font-size: 9px; letter-spacing: .08em; }
   .ov__name { font-size: clamp(48px, 17.4vw, 76px); }
   .cta-row .btn { font-size: 9.5px; padding: 12px 8px; }
   .facts { justify-content: space-between; gap: 4px; }

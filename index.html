@@ -5,12 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ashbell: The Endless Roll — 애쉬벨 주사위 로그라이크 | 무료 웹 데모 &amp; iOS 베타</title>
 <meta name="description" content="애쉬벨(Ashbell: The Endless Roll)은 스튜디오 애쉬벨의 다크 판타지 주사위 로그라이크 게임. 5층까지 무료 웹 데모를 브라우저에서, iPhone은 TestFlight 베타. 30층·14보스·9영웅·61유물.">
-<meta name="keywords" content="Ashbell, The Endless Roll, 애쉬벨, 애쉬벨 게임, 애쉬벨 디 엔드리스 롤, 애쉬벨 웹 데모, 주사위 로그라이크, 다이스 로그라이크, 주사위 로그라이트, dice roguelike, dice roguelite, roguelike RPG, web demo, 웹 데모, TestFlight, iOS beta, indie game, Studio Ashbell, 스튜디오 애쉬벨">
+<meta name="keywords" content="Ashbell, The Endless Roll, 애쉬벨, 애쉬벨 게임, 애쉬벨 디 엔드리스 롤, 애쉬벨 웹 데모, 주사위 로그라이크, 다이스 로그라이크, 주사위 로그라이트, dice roguelike, dice roguelite, roguelike RPG, web demo, 웹 데모, アッシュベル, アッシュベル ゲーム, ダイスローグライク, ローグライク, 無料ブラウザゲーム, 艾什贝尔, 骰子游戏, 肉鸽游戏, 免费网页游戏, TestFlight, iOS beta, indie game, Studio Ashbell, 스튜디오 애쉬벨">
 <meta name="author" content="Studio Ashbell">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://studioashbell.com/ashbell/">
 <link rel="alternate" hreflang="en" href="https://studioashbell.com/ashbell/?lang=en">
 <link rel="alternate" hreflang="ko" href="https://studioashbell.com/ashbell/?lang=ko">
+<link rel="alternate" hreflang="ja" href="https://studioashbell.com/ashbell/?lang=ja">
+<link rel="alternate" hreflang="zh-Hans" href="https://studioashbell.com/ashbell/?lang=zh">
 <link rel="alternate" hreflang="x-default" href="https://studioashbell.com/ashbell/">
 <meta name="theme-color" content="#07060a">
 <meta name="color-scheme" content="dark">
@@ -27,6 +29,8 @@
 <meta property="og:image:alt" content="Ashbell: The Endless Roll — a summoner holding a pair of twelve-sided dice before the moonlit tower gate">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
 
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image">
@@ -48,7 +52,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=64">
+<link rel="stylesheet" href="assets/css/style.css?v=65">
 <script>document.documentElement.classList.add('js');</script>
 
 <script type="application/ld+json">
@@ -136,90 +140,101 @@
   "name": "Ashbell: The Endless Roll — 애쉬벨 공식 사이트",
   "alternateName": ["애쉬벨 공식 사이트", "Ashbell official site"],
   "url": "https://studioashbell.com/ashbell/",
-  "inLanguage": ["en", "ko"],
+  "inLanguage": ["en", "ko", "ja", "zh-Hans"],
   "publisher": { "@id": "https://studioashbell.com/#organization" },
   "about": { "@id": "https://studioashbell.com/ashbell/#videogame" }
 }
 </script>
 <script>
-/* ?lang=en|ko is the address of one language version of this single page. Keep that
-   version's canonical, og:url and locale self-referential, so the hreflang pair
-   declared in the head stays a valid cluster and the Korean page can be indexed. */
+/* ?lang=en|ko|ja|zh is the address of one language version of this single page.
+   Keep that version's canonical, og:url and locale self-referential, so the
+   hreflang cluster declared in the head stays valid and each version can be
+   indexed on its own. Runs before the body paints so html[lang] styling is
+   already right on the first frame. */
 (function () {
-  var m = /[?&]lang=(ko|en)(?:[&#]|$)/i.exec(window.location.search || '');
+  var m = /[?&]lang=(ko|en|ja|zh)(?:[&#]|$)/i.exec(window.location.search || '');
   if (!m) return;
   var lang = m[1].toLowerCase();
+  var LOCALES = { en: 'en_US', ko: 'ko_KR', ja: 'ja_JP', zh: 'zh_CN' };
+  var htmlLang = lang === 'zh' ? 'zh-Hans' : lang;
   var url = 'https://studioashbell.com/ashbell/?lang=' + lang;
-  document.documentElement.lang = lang;
+  document.documentElement.lang = htmlLang;
   var c = document.querySelector('link[rel="canonical"]');
   if (c) c.setAttribute('href', url);
   var u = document.querySelector('meta[property="og:url"]');
   if (u) u.setAttribute('content', url);
   var l = document.querySelector('meta[property="og:locale"]');
-  if (l) l.setAttribute('content', lang === 'ko' ? 'ko_KR' : 'en_US');
-  var a = document.querySelector('meta[property="og:locale:alternate"]');
-  if (a) a.setAttribute('content', lang === 'ko' ? 'en_US' : 'ko_KR');
+  if (l) l.setAttribute('content', LOCALES[lang]);
+  var alts = document.querySelectorAll('meta[property="og:locale:alternate"]');
+  var others = ['en', 'ko', 'ja', 'zh'].filter(function (v) { return v !== lang; });
+  for (var i = 0; i < alts.length; i++) {
+    if (i < others.length) alts[i].setAttribute('content', LOCALES[others[i]]);
+  }
 })();
 </script>
 </head>
 <body>
 
-<a class="skip" href="#main" data-ko="본문 바로가기">Skip to content</a>
+<a class="skip" href="#main" data-ko="본문 바로가기" data-ja="本文へスキップ" data-zh="跳到正文">Skip to content</a>
 
 <header class="topbar" id="topbar">
   <div class="topbar__inner">
-    <a class="brand" href="#overview" aria-label="Ashbell — overview">
+    <a class="brand" href="#overview" aria-label="Ashbell — overview" data-alabel="Ashbell — overview">
       <img class="brand__logo" src="assets/img/ashbell-header.svg" width="145" height="34" alt="Ashbell" decoding="async">
     </a>
 
-    <nav class="tabs" aria-label="Sections">
-      <a class="tab is-on" href="#overview" data-tab="overview"><span data-ko="개요">Overview</span></a>
-      <a class="tab" href="#heroes" data-tab="heroes"><span data-ko="영웅">Heroes</span></a>
-      <a class="tab" href="#enemies" data-tab="enemies"><span data-ko="적 · 보스">Enemies</span></a>
-      <a class="tab" href="#world" data-tab="world"><span data-ko="세계 · VFX">World</span></a>
-      <a class="tab" href="#play" data-tab="play"><span data-ko="플레이">Play</span></a>
+    <nav class="tabs" aria-label="Sections" data-alabel="Sections">
+      <a class="tab is-on" href="#overview" data-tab="overview"><span data-ko="개요" data-ja="概要" data-zh="概览">Overview</span></a>
+      <a class="tab" href="#heroes" data-tab="heroes"><span data-ko="영웅" data-ja="英雄" data-zh="英雄">Heroes</span></a>
+      <a class="tab" href="#enemies" data-tab="enemies"><span data-ko="적 · 보스" data-ja="敵 · ボス" data-zh="敌人 · 首领">Enemies</span></a>
+      <a class="tab" href="#world" data-tab="world"><span data-ko="세계 · VFX" data-ja="世界 · VFX" data-zh="世界 · VFX">World</span></a>
+      <a class="tab" href="#play" data-tab="play"><span data-ko="플레이" data-ja="プレイ" data-zh="游玩">Play</span></a>
     </nav>
 
     <div class="topbar__side">
-      <div class="lang" role="group" aria-label="Language">
-        <button class="lang__btn is-on" type="button" data-lang="en" aria-pressed="true">EN</button>
+      <div class="lang" role="group" aria-label="Language" data-alabel="Language">
+        <button class="lang__btn is-on" type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
         <span class="lang__sep" aria-hidden="true">/</span>
-        <button class="lang__btn" type="button" data-lang="ko" aria-pressed="false">KO</button>
+        <button class="lang__btn" type="button" data-lang="ko" aria-pressed="false" aria-label="한국어">KO</button>
+        <span class="lang__sep" aria-hidden="true">/</span>
+        <button class="lang__btn" type="button" data-lang="ja" aria-pressed="false" aria-label="日本語">JA</button>
+        <span class="lang__sep" aria-hidden="true">/</span>
+        <button class="lang__btn" type="button" data-lang="zh" aria-pressed="false" aria-label="简体中文">ZH</button>
       </div>
-      <a class="btn btn--primary btn--sm topbar__cta" href="https://ashbellglobaldemo.vercel.app" target="_blank" rel="noopener">
-        <span data-ko="무료 체험판">Play free</span>
+      <a class="btn btn--primary btn--sm topbar__cta" href="https://ashbellglobaldemo.vercel.app" target="_blank" rel="noopener" data-demo>
+        <span data-ko="무료 체험판" data-ja="無料体験版" data-zh="免费试玩版">Play free</span>
       </a>
     </div>
   </div>
 </header>
 
-<nav class="tabbar" aria-label="Sections">
+<nav class="tabbar" aria-label="Sections" data-alabel="Sections">
   <a class="tabbar__item is-on" href="#overview" data-tab="overview">
     <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.4 20 10.6V20.6H4V10.6Z"/><path d="M9.7 20.6v-5.4h4.6v5.4"/></g></svg>
-    <span data-ko="개요">Overview</span>
+    <span data-ko="개요" data-ja="概要" data-zh="概览">Overview</span>
   </a>
   <a class="tabbar__item" href="#heroes" data-tab="heroes">
     <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.4"/><path d="M5.2 20c0-3.6 3-6 6.8-6s6.8 2.4 6.8 6"/></g></svg>
-    <span data-ko="영웅">Heroes</span>
+    <span data-ko="영웅" data-ja="英雄" data-zh="英雄">Heroes</span>
   </a>
   <a class="tabbar__item" href="#enemies" data-tab="enemies">
     <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3c4.4 0 7.4 3 7.4 7 0 2.6-1.2 4.6-3 5.7V19h-8.8v-3.3C5.8 14.6 4.6 12.6 4.6 10c0-4 3-7 7.4-7Z"/><circle cx="9.4" cy="10.3" r="1" fill="currentColor" stroke="none"/><circle cx="14.6" cy="10.3" r="1" fill="currentColor" stroke="none"/></g></svg>
-    <span data-ko="적">Enemies</span>
+    <span data-ko="적" data-ja="敵" data-zh="敌人">Enemies</span>
   </a>
   <a class="tabbar__item" href="#world" data-tab="world">
     <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 19l5.4-8.4 3.6 5.4 2.2-3.2L21 19z"/><circle cx="16.6" cy="6.4" r="2.1"/></g></svg>
-    <span data-ko="세계">World</span>
+    <span data-ko="세계" data-ja="世界" data-zh="世界">World</span>
   </a>
   <a class="tabbar__item" href="#play" data-tab="play">
     <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M10 8.4l6 3.6-6 3.6z"/></g></svg>
-    <span data-ko="플레이">Play</span>
+    <span data-ko="플레이" data-ja="プレイ" data-zh="游玩">Play</span>
   </a>
 </nav>
 
 <main id="main">
 
 <!-- ================================================================ OVERVIEW -->
-<section class="view view--overview is-on" id="overview" data-title="Ashbell: The Endless Roll — free web demo &amp; iOS beta" tabindex="-1" aria-label="Overview">
+<section class="view view--overview is-on" id="overview" data-title="Ashbell: The Endless Roll — free web demo &amp; iOS beta" tabindex="-1" aria-label="Overview" data-alabel="Overview">
   <div class="ov__bg" aria-hidden="true">
     <img src="assets/img/hero-towerdoor.webp" width="878" height="1560" alt="" fetchpriority="high">
   </div>
@@ -227,44 +242,44 @@
 
   <div class="ov">
     <div class="ov__copy">
-      <p class="eyebrow eyebrow--rule" data-ko="다크 판타지 주사위 로그라이크">A dark-fantasy dice roguelike</p>
+      <p class="eyebrow eyebrow--rule" data-ko="다크 판타지 주사위 로그라이크" data-ja="ダークファンタジー・ダイスローグライク" data-zh="暗黑幻想骰子 Roguelike">A dark-fantasy dice roguelike</p>
 
       <h1 class="ov__title">
-        <span class="ov__name" data-ko="애쉬벨">Ashbell</span>
+        <span class="ov__name" data-ko="애쉬벨" data-ja="アッシュベル" data-zh="艾什贝尔">Ashbell</span>
         <span class="ov__sub">The Endless Roll</span>
       </h1>
 
-      <p class="lede" data-ko="신이 남기고 간 주사위. 시간이 멈춘 서른 층의 탑을 넷의 영웅과 12면체 주사위 두 개로 오른다. 대가는 나중에 치른다.">
+      <p class="lede" data-ko="신이 남기고 간 주사위. 시간이 멈춘 서른 층의 탑을 넷의 영웅과 12면체 주사위 두 개로 오른다. 대가는 나중에 치른다." data-ja="神が残していったサイコロ。時が止まった三十層の塔を、四人の英雄と十二面体のサイコロ二つで登る。代償はあとで払う。" data-zh="神明留下的骰子。以四位英雄和两枚十二面骰，登上时间静止的三十层高塔。代价，稍后偿还。">
         A god left its dice behind. Climb a thirty-floor tower where time has stopped, with four heroes, two twelve-sided dice, and a bargain that comes due later.
       </p>
 
       <div class="cta-row">
-        <a class="btn btn--primary" href="https://ashbellglobaldemo.vercel.app" target="_blank" rel="noopener">
-          <span data-ko="무료 체험판">Play free demo</span>
+        <a class="btn btn--primary" href="https://ashbellglobaldemo.vercel.app" target="_blank" rel="noopener" data-demo>
+          <span data-ko="무료 체험판" data-ja="無料体験版" data-zh="免费试玩版">Play free demo</span>
           <svg class="btn__arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a class="btn btn--ghost" href="https://testflight.apple.com/join/vkWts7CS" target="_blank" rel="noopener" data-ko="iOS 베타 &middot; TestFlight">iOS beta &middot; TestFlight</a>
+        <a class="btn btn--ghost" href="https://testflight.apple.com/join/vkWts7CS" target="_blank" rel="noopener" data-ko="iOS 베타 &middot; TestFlight" data-ja="iOSベータ · TestFlight" data-zh="iOS 测试版 · TestFlight">iOS beta &middot; TestFlight</a>
       </div>
 
       <ul class="facts">
-        <li><strong>30</strong><span data-ko="층">floors</span></li>
-        <li><strong>14</strong><span data-ko="보스">bosses</span></li>
-        <li><strong>9</strong><span data-ko="영웅">heroes</span></li>
-        <li><strong>61</strong><span data-ko="유물">relics</span></li>
+        <li><strong>30</strong><span data-ko="층" data-ja="階" data-zh="层">floors</span></li>
+        <li><strong>14</strong><span data-ko="보스" data-ja="体" data-zh="位首领">bosses</span></li>
+        <li><strong>9</strong><span data-ko="영웅" data-ja="人" data-zh="位英雄">heroes</span></li>
+        <li><strong>61</strong><span data-ko="유물" data-ja="個" data-zh="件遗物">relics</span></li>
       </ul>
 
-      <p class="fine ov__fine" data-ko="설치도, 계정도 필요 없어요. 한국어 · English · 日本語 · 中文">
+      <p class="fine ov__fine" data-ko="설치도, 계정도 필요 없어요. 한국어 · English · 日本語 · 中文" data-ja="インストールもアカウントも不要。日本語 · English · 한국어 · 中文" data-zh="无须安装，也无须账号。中文 · English · 日本語 · 한국어">
         No download, no account. English &middot; 한국어 &middot; 日本語 &middot; 中文
       </p>
     </div>
 
-    <nav class="qcards" aria-label="Sections">
+    <nav class="qcards" aria-label="Sections" data-alabel="Sections">
       <a class="qcard" href="#heroes">
         <span class="qcard__thumb"><img src="assets/img/heroes/isel-360.webp" width="360" height="640" alt=""></span>
         <span class="qcard__text">
           <span class="qcard__num">01</span>
-          <span class="qcard__label" data-ko="영웅">Heroes</span>
-          <span class="qcard__sub" data-ko="아홉 중 넷을 고른다">Nine heroes, pick four</span>
+          <span class="qcard__label" data-ko="영웅" data-ja="英雄" data-zh="英雄">Heroes</span>
+          <span class="qcard__sub" data-ko="아홉 중 넷을 고른다" data-ja="9人から4人を選ぶ" data-zh="从九人中选四人">Nine heroes, pick four</span>
         </span>
         <span class="qcard__arrow" aria-hidden="true">&rarr;</span>
       </a>
@@ -272,8 +287,8 @@
         <span class="qcard__thumb"><img src="assets/img/boss/gatekeeper-260.webp" width="260" height="325" alt=""></span>
         <span class="qcard__text">
           <span class="qcard__num">02</span>
-          <span class="qcard__label" data-ko="적 · 보스">Enemies</span>
-          <span class="qcard__sub" data-ko="보스 14종, 규칙도 14가지">Fourteen bosses, fourteen rules</span>
+          <span class="qcard__label" data-ko="적 · 보스" data-ja="敵 · ボス" data-zh="敌人 · 首领">Enemies</span>
+          <span class="qcard__sub" data-ko="보스 14종, 규칙도 14가지" data-ja="ボス14体、ルールも14通り" data-zh="14 位首领，14 种规则">Fourteen bosses, fourteen rules</span>
         </span>
         <span class="qcard__arrow" aria-hidden="true">&rarr;</span>
       </a>
@@ -281,8 +296,8 @@
         <span class="qcard__thumb"><img src="assets/img/floor/floor03.webp" width="760" height="760" alt=""></span>
         <span class="qcard__text">
           <span class="qcard__num">03</span>
-          <span class="qcard__label" data-ko="세계 · VFX">World &amp; VFX</span>
-          <span class="qcard__sub" data-ko="여섯 구역, 서른 층">Six zones, thirty floors</span>
+          <span class="qcard__label" data-ko="세계 · VFX" data-ja="世界 · VFX" data-zh="世界 · VFX">World &amp; VFX</span>
+          <span class="qcard__sub" data-ko="여섯 구역, 서른 층" data-ja="六つの区域、三十層" data-zh="六个区域，三十层">Six zones, thirty floors</span>
         </span>
         <span class="qcard__arrow" aria-hidden="true">&rarr;</span>
       </a>
@@ -290,8 +305,8 @@
         <span class="qcard__thumb"><img src="assets/img/heroes/camilla-360.webp" width="360" height="640" alt=""></span>
         <span class="qcard__text">
           <span class="qcard__num">04</span>
-          <span class="qcard__label" data-ko="플레이 · 소식">Play &amp; press</span>
-          <span class="qcard__sub" data-ko="데모, 베타, 트레일러">Demo, beta, trailer</span>
+          <span class="qcard__label" data-ko="플레이 · 소식" data-ja="プレイ · お知らせ" data-zh="游玩 · 消息">Play &amp; press</span>
+          <span class="qcard__sub" data-ko="데모, 베타, 트레일러" data-ja="デモ、ベータ、トレーラー" data-zh="试玩、测试版、预告片">Demo, beta, trailer</span>
         </span>
         <span class="qcard__arrow" aria-hidden="true">&rarr;</span>
       </a>
@@ -300,11 +315,11 @@
 </section>
 
 <!-- ================================================================ HEROES -->
-<section class="view view--heroes" id="heroes" data-title="Heroes — Ashbell: The Endless Roll" tabindex="-1" aria-label="Heroes" hidden>
+<section class="view view--heroes" id="heroes" data-title="Heroes — Ashbell: The Endless Roll" tabindex="-1" aria-label="Heroes" data-alabel="Heroes" hidden>
   <header class="vhead">
-    <p class="eyebrow eyebrow--rule" data-ko="01 — 파티">01 &mdash; The party</p>
-    <h2 class="h2" data-ko="아홉 중 넷.<br>누구를 데려갈지는 당신이 정한다.">Four of the nine.<br>Pick your four.</h2>
-    <p class="sub" data-ko="서약을 쌓는 호위 검사, 기세를 모으는 검사, 그리고 아직 베일 속에 있는 하나. 아홉 영웅에게는 저마다 다른 싸움의 방식이 있다.">
+    <p class="eyebrow eyebrow--rule" data-ko="01 — 파티" data-ja="01 — パーティ" data-zh="01 — 队伍">01 &mdash; The party</p>
+    <h2 class="h2" data-ko="아홉 중 넷.<br>누구를 데려갈지는 당신이 정한다." data-ja="九人から四人。<br>誰を連れて行くかは、あなたが決める。" data-zh="九人之中选四人。<br>带谁上路，由你决定。">Four of the nine.<br>Pick your four.</h2>
+    <p class="sub" data-ko="서약을 쌓는 호위 검사, 기세를 모으는 검사, 그리고 아직 베일 속에 있는 하나. 아홉 영웅에게는 저마다 다른 싸움의 방식이 있다." data-ja="誓約を積み重ねる護衛剣士、気勢を溜める剣士、そしてまだベールの向こうにいる一人。九人の英雄には、それぞれ違う戦い方がある。" data-zh="叠加誓约的护卫剑士、积蓄气势的剑士，还有仍藏在帷幕之后的那一位。九位英雄各有各的战斗方式。">
       An oath-stacking guardian, a swordsman gathering momentum, and one still behind the veil &mdash; nine heroes, nine ways to fight.
     </p>
   </header>
@@ -313,157 +328,157 @@
     <figure class="stage">
       <div class="stage__art">
         <img id="heroStage" src="assets/img/heroes/isel.webp" width="878" height="1560" alt="Isel — Ashbell hero art">
-        <span class="stage__badge" data-ko="인게임 영웅 원화">In-game hero art</span>
+        <span class="stage__badge" data-ko="인게임 영웅 원화" data-ja="ゲーム内英雄イラスト" data-zh="游戏内英雄原画">In-game hero art</span>
         <span class="stage__q" aria-hidden="true">?</span>
       </div>
       <figcaption class="stage__cap">
         <div class="hero-bio" data-hero="serin">
-          <p class="hero-bio__role" data-ko="검사">Swordsman</p>
-          <h3 class="hero-bio__name" data-ko="세린">Serin</h3>
-          <p class="hero-bio__story" data-ko="기세를 모아 한 번에 벤다">Gathers momentum for one clean cut</p>
+          <p class="hero-bio__role" data-ko="검사" data-ja="剣士" data-zh="剑士">Swordsman</p>
+          <h3 class="hero-bio__name" data-ko="세린" data-ja="セリン" data-zh="赛琳">Serin</h3>
+          <p class="hero-bio__story" data-ko="기세를 모아 한 번에 벤다" data-ja="気勢を溜めて一太刀に斬る" data-zh="积蓄气势，一刀斩下">Gathers momentum for one clean cut</p>
         </div>
         <div class="hero-bio" data-hero="sigrid">
-          <p class="hero-bio__role" data-ko="광전사">Berserker</p>
-          <h3 class="hero-bio__name" data-ko="시그리드">Sigrid</h3>
-          <p class="hero-bio__story" data-ko="맞을수록 분노가 차오른다">The more she bleeds, the angrier she gets</p>
+          <p class="hero-bio__role" data-ko="광전사" data-ja="狂戦士" data-zh="狂战士">Berserker</p>
+          <h3 class="hero-bio__name" data-ko="시그리드" data-ja="シグリッド" data-zh="西格丽德">Sigrid</h3>
+          <p class="hero-bio__story" data-ko="맞을수록 분노가 차오른다" data-ja="打たれるほど怒りが募る" data-zh="每受一击，怒火更盛">The more she bleeds, the angrier she gets</p>
         </div>
         <div class="hero-bio" data-hero="noel">
-          <p class="hero-bio__role" data-ko="저주술사">Hexer</p>
-          <h3 class="hero-bio__name" data-ko="노엘">Noel</h3>
-          <p class="hero-bio__story" data-ko="저주를 퍼뜨려 천천히 무너뜨린다">Spreads curses and lets them do the work</p>
+          <p class="hero-bio__role" data-ko="저주술사" data-ja="呪術師" data-zh="咒术师">Hexer</p>
+          <h3 class="hero-bio__name" data-ko="노엘" data-ja="ノエル" data-zh="诺埃尔">Noel</h3>
+          <p class="hero-bio__story" data-ko="저주를 퍼뜨려 천천히 무너뜨린다" data-ja="呪いを撒いて、じわじわと崩す" data-zh="散播诅咒，慢慢瓦解">Spreads curses and lets them do the work</p>
         </div>
         <div class="hero-bio" data-hero="renka">
-          <p class="hero-bio__role" data-ko="도적">Rogue</p>
-          <h3 class="hero-bio__name" data-ko="렌카">Renka</h3>
-          <p class="hero-bio__story" data-ko="독과 연타로 빈틈을 찌른다">Poison and flurries through every opening</p>
+          <p class="hero-bio__role" data-ko="도적" data-ja="盗賊" data-zh="盗贼">Rogue</p>
+          <h3 class="hero-bio__name" data-ko="렌카" data-ja="レンカ" data-zh="莲卡">Renka</h3>
+          <p class="hero-bio__story" data-ko="독과 연타로 빈틈을 찌른다" data-ja="毒と連撃で隙を突く" data-zh="以毒与连击刺穿破绽">Poison and flurries through every opening</p>
         </div>
         <div class="hero-bio" data-hero="lucia">
-          <p class="hero-bio__role" data-ko="타락 성녀">Fallen Saint</p>
-          <h3 class="hero-bio__name" data-ko="루시아">Lucia</h3>
-          <p class="hero-bio__story" data-ko="악마와 천사, 누가 답할지 모른다">A devil or an angel will answer. No one knows which</p>
+          <p class="hero-bio__role" data-ko="타락 성녀" data-ja="堕ちた聖女" data-zh="堕落圣女">Fallen Saint</p>
+          <h3 class="hero-bio__name" data-ko="루시아" data-ja="ルシア" data-zh="露西娅">Lucia</h3>
+          <p class="hero-bio__story" data-ko="악마와 천사, 누가 답할지 모른다" data-ja="悪魔か天使か、どちらが応えるかはわからない" data-zh="恶魔还是天使，无人知道谁会回应">A devil or an angel will answer. No one knows which</p>
         </div>
         <div class="hero-bio" data-hero="elin">
-          <p class="hero-bio__role" data-ko="사제">Priest</p>
-          <h3 class="hero-bio__name" data-ko="엘린">Elin</h3>
-          <p class="hero-bio__story" data-ko="쓰러진 동료를 다시 일으킨다">Brings the fallen back to their feet</p>
+          <p class="hero-bio__role" data-ko="사제" data-ja="司祭" data-zh="祭司">Priest</p>
+          <h3 class="hero-bio__name" data-ko="엘린" data-ja="エリン" data-zh="艾琳">Elin</h3>
+          <p class="hero-bio__story" data-ko="쓰러진 동료를 다시 일으킨다" data-ja="倒れた仲間を再び立たせる" data-zh="让倒下的同伴重新站起">Brings the fallen back to their feet</p>
         </div>
         <div class="hero-bio" data-hero="mystery">
-          <p class="hero-bio__role" data-ko="숨겨진 영웅">Hidden Hero</p>
-          <h3 class="hero-bio__name" data-ko="???">???</h3>
-          <p class="hero-bio__story" data-ko="탑 어딘가의 미지의 방에서 마주칠 수 있는 숨겨진 아홉 번째 영웅.">A hidden ninth hero, met by chance in an unknown room of the tower.</p>
+          <p class="hero-bio__role" data-ko="숨겨진 영웅" data-ja="隠された英雄" data-zh="隐藏英雄">Hidden Hero</p>
+          <h3 class="hero-bio__name" data-ko="???" data-ja="???" data-zh="???">???</h3>
+          <p class="hero-bio__story" data-ko="탑 어딘가의 미지의 방에서 마주칠 수 있는 숨겨진 아홉 번째 영웅." data-ja="塔のどこか、未知の部屋で出会う隠された九人目の英雄。" data-zh="在塔中某个未知房间里才能遇见的第九位隐藏英雄。">A hidden ninth hero, met by chance in an unknown room of the tower.</p>
         </div>
         <div class="hero-bio is-on" data-hero="isel">
-          <p class="hero-bio__role" data-ko="호위 검사">Guardian Blade</p>
-          <h3 class="hero-bio__name" data-ko="이셀">Isel</h3>
-          <p class="hero-bio__story" data-ko="서약을 쌓아 동료 앞을 막는다">Builds oaths to stand in front of her friends</p>
+          <p class="hero-bio__role" data-ko="호위 검사" data-ja="護衛剣士" data-zh="护卫剑士">Guardian Blade</p>
+          <h3 class="hero-bio__name" data-ko="이셀" data-ja="イセル" data-zh="伊瑟尔">Isel</h3>
+          <p class="hero-bio__story" data-ko="서약을 쌓아 동료 앞을 막는다" data-ja="誓約を積み、仲間の前に立つ" data-zh="叠加誓约，挡在同伴身前">Builds oaths to stand in front of her friends</p>
         </div>
         <div class="hero-bio" data-hero="camilla">
-          <p class="hero-bio__role" data-ko="도박꾼">Gambler</p>
-          <h3 class="hero-bio__name" data-ko="카밀라">Camilla</h3>
-          <p class="hero-bio__story" data-ko="주사위 눈에 모든 것을 건다">Bets everything on the next roll</p>
+          <p class="hero-bio__role" data-ko="도박꾼" data-ja="賭博師" data-zh="赌徒">Gambler</p>
+          <h3 class="hero-bio__name" data-ko="카밀라" data-ja="カミラ" data-zh="卡米拉">Camilla</h3>
+          <p class="hero-bio__story" data-ko="주사위 눈에 모든 것을 건다" data-ja="出目にすべてを賭ける" data-zh="把一切都押在骰子点数上">Bets everything on the next roll</p>
         </div>
       </figcaption>
     </figure>
 
-    <div class="roster" role="tablist" aria-label="Nine heroes">
-      <button class="roster__item is-on" type="button" role="tab" aria-selected="true" data-hero-tab="isel" data-art="assets/img/heroes/isel.webp" data-name="Isel" data-name-ko="이셀">
+    <div class="roster" role="tablist" aria-label="Nine heroes" data-alabel="Nine heroes">
+      <button class="roster__item is-on" type="button" role="tab" aria-selected="true" data-hero-tab="isel" data-art="assets/img/heroes/isel.webp" data-name="Isel" data-name-ko="이셀" data-name-ja="イセル" data-name-zh="伊瑟尔">
         <span class="roster__no">01</span>
         <span class="roster__thumb"><img src="assets/img/heroes/isel-360.webp" width="360" height="640" alt=""></span>
-        <span class="roster__id"><span class="roster__name" data-ko="이셀">Isel</span><span class="roster__role" data-ko="호위 검사">Guardian Blade</span></span>
+        <span class="roster__id"><span class="roster__name" data-ko="이셀" data-ja="イセル" data-zh="伊瑟尔">Isel</span><span class="roster__role" data-ko="호위 검사" data-ja="護衛剣士" data-zh="护卫剑士">Guardian Blade</span></span>
       </button>
-      <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="serin" data-art="assets/img/heroes/serin.webp" data-name="Serin" data-name-ko="세린">
+      <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="serin" data-art="assets/img/heroes/serin.webp" data-name="Serin" data-name-ko="세린" data-name-ja="セリン" data-name-zh="赛琳">
         <span class="roster__no">02</span>
         <span class="roster__thumb"><img src="assets/img/heroes/serin-360.webp" width="360" height="640" alt=""></span>
-        <span class="roster__id"><span class="roster__name" data-ko="세린">Serin</span><span class="roster__role" data-ko="검사">Swordsman</span></span>
+        <span class="roster__id"><span class="roster__name" data-ko="세린" data-ja="セリン" data-zh="赛琳">Serin</span><span class="roster__role" data-ko="검사" data-ja="剣士" data-zh="剑士">Swordsman</span></span>
       </button>
-      <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="sigrid" data-art="assets/img/heroes/sigrid.webp" data-name="Sigrid" data-name-ko="시그리드">
+      <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="sigrid" data-art="assets/img/heroes/sigrid.webp" data-name="Sigrid" data-name-ko="시그리드" data-name-ja="シグリッド" data-name-zh="西格丽德">
         <span class="roster__no">03</span>
         <span class="roster__thumb"><img src="assets/img/heroes/sigrid-360.webp" width="360" height="640" alt=""></span>
-        <span class="roster__id"><span class="roster__name" data-ko="시그리드">Sigrid</span><span class="roster__role" data-ko="광전사">Berserker</span></span>
+        <span class="roster__id"><span class="roster__name" data-ko="시그리드" data-ja="シグリッド" data-zh="西格丽德">Sigrid</span><span class="roster__role" data-ko="광전사" data-ja="狂戦士" data-zh="狂战士">Berserker</span></span>
       </button>
-      <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="noel" data-art="assets/img/heroes/noel.webp" data-name="Noel" data-name-ko="노엘">
+      <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="noel" data-art="assets/img/heroes/noel.webp" data-name="Noel" data-name-ko="노엘" data-name-ja="ノエル" data-name-zh="诺埃尔">
         <span class="roster__no">04</span>
         <span class="roster__thumb"><img src="assets/img/heroes/noel-360.webp" width="360" height="640" alt=""></span>
-        <span class="roster__id"><span class="roster__name" data-ko="노엘">Noel</span><span class="roster__role" data-ko="저주술사">Hexer</span></span>
+        <span class="roster__id"><span class="roster__name" data-ko="노엘" data-ja="ノエル" data-zh="诺埃尔">Noel</span><span class="roster__role" data-ko="저주술사" data-ja="呪術師" data-zh="咒术师">Hexer</span></span>
       </button>
-      <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="renka" data-art="assets/img/heroes/renka.webp" data-name="Renka" data-name-ko="렌카">
+      <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="renka" data-art="assets/img/heroes/renka.webp" data-name="Renka" data-name-ko="렌카" data-name-ja="レンカ" data-name-zh="莲卡">
         <span class="roster__no">05</span>
         <span class="roster__thumb"><img src="assets/img/heroes/renka-360.webp" width="360" height="640" alt=""></span>
-        <span class="roster__id"><span class="roster__name" data-ko="렌카">Renka</span><span class="roster__role" data-ko="도적">Rogue</span></span>
+        <span class="roster__id"><span class="roster__name" data-ko="렌카" data-ja="レンカ" data-zh="莲卡">Renka</span><span class="roster__role" data-ko="도적" data-ja="盗賊" data-zh="盗贼">Rogue</span></span>
       </button>
-      <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="lucia" data-art="assets/img/heroes/lucia.webp" data-name="Lucia" data-name-ko="루시아">
+      <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="lucia" data-art="assets/img/heroes/lucia.webp" data-name="Lucia" data-name-ko="루시아" data-name-ja="ルシア" data-name-zh="露西娅">
         <span class="roster__no">06</span>
         <span class="roster__thumb"><img src="assets/img/heroes/lucia-360.webp" width="360" height="640" alt=""></span>
-        <span class="roster__id"><span class="roster__name" data-ko="루시아">Lucia</span><span class="roster__role" data-ko="타락 성녀">Fallen Saint</span></span>
+        <span class="roster__id"><span class="roster__name" data-ko="루시아" data-ja="ルシア" data-zh="露西娅">Lucia</span><span class="roster__role" data-ko="타락 성녀" data-ja="堕ちた聖女" data-zh="堕落圣女">Fallen Saint</span></span>
       </button>
-      <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="elin" data-art="assets/img/heroes/elin.webp" data-name="Elin" data-name-ko="엘린">
+      <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="elin" data-art="assets/img/heroes/elin.webp" data-name="Elin" data-name-ko="엘린" data-name-ja="エリン" data-name-zh="艾琳">
         <span class="roster__no">07</span>
         <span class="roster__thumb"><img src="assets/img/heroes/elin-360.webp" width="360" height="640" alt=""></span>
-        <span class="roster__id"><span class="roster__name" data-ko="엘린">Elin</span><span class="roster__role" data-ko="사제">Priest</span></span>
+        <span class="roster__id"><span class="roster__name" data-ko="엘린" data-ja="エリン" data-zh="艾琳">Elin</span><span class="roster__role" data-ko="사제" data-ja="司祭" data-zh="祭司">Priest</span></span>
       </button>
-      <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="camilla" data-art="assets/img/heroes/camilla.webp" data-name="Camilla" data-name-ko="카밀라">
+      <button class="roster__item" type="button" role="tab" aria-selected="false" data-hero-tab="camilla" data-art="assets/img/heroes/camilla.webp" data-name="Camilla" data-name-ko="카밀라" data-name-ja="カミラ" data-name-zh="卡米拉">
         <span class="roster__no">08</span>
         <span class="roster__thumb"><img src="assets/img/heroes/camilla-360.webp" width="360" height="640" alt=""></span>
-        <span class="roster__id"><span class="roster__name" data-ko="카밀라">Camilla</span><span class="roster__role" data-ko="도박꾼">Gambler</span></span>
+        <span class="roster__id"><span class="roster__name" data-ko="카밀라" data-ja="カミラ" data-zh="卡米拉">Camilla</span><span class="roster__role" data-ko="도박꾼" data-ja="賭博師" data-zh="赌徒">Gambler</span></span>
       </button>
-      <button class="roster__item roster__item--mystery" type="button" role="tab" aria-selected="false" data-hero-tab="mystery" data-art="assets/img/heroes/hidden.webp" data-name="???" data-name-ko="???" data-mystery="1">
+      <button class="roster__item roster__item--mystery" type="button" role="tab" aria-selected="false" data-hero-tab="mystery" data-art="assets/img/heroes/hidden.webp" data-name="???" data-name-ko="???" data-name-ja="???" data-name-zh="???" data-mystery="1">
         <span class="roster__no">09</span>
         <span class="roster__thumb"><img src="assets/img/heroes/hidden-360.webp" width="360" height="640" alt=""><span class="roster__q" aria-hidden="true">?</span></span>
-        <span class="roster__id"><span class="roster__name" data-ko="???">???</span><span class="roster__role" data-ko="숨겨진 영웅">Hidden Hero</span></span>
+        <span class="roster__id"><span class="roster__name" data-ko="???" data-ja="???" data-zh="???">???</span><span class="roster__role" data-ko="숨겨진 영웅" data-ja="隠された英雄" data-zh="隐藏英雄">Hidden Hero</span></span>
       </button>
     </div>
   </div>
 
-  <p class="fine vfoot" data-ko="영웅 원화는 모두 실제 게임에 들어 있는 것이다. 데모에서는 이 중 넷으로 파티를 꾸린다.">
+  <p class="fine vfoot" data-ko="영웅 원화는 모두 실제 게임에 들어 있는 것이다. 데모에서는 이 중 넷으로 파티를 꾸린다." data-ja="英雄イラストはすべて実際のゲームのもの。体験版ではこの中から四人でパーティを組む。" data-zh="英雄原画全部取自游戏本身。试玩版中可从中挑选四人组建队伍。">
     All hero art is taken from the game itself. In the demo you pick four of these nine.
   </p>
 </section>
 
 <!-- ================================================================ ENEMIES -->
-<section class="view view--enemies" id="enemies" data-title="Enemies &amp; bosses — Ashbell: The Endless Roll" tabindex="-1" aria-label="Enemies and bosses" hidden>
+<section class="view view--enemies" id="enemies" data-title="Enemies &amp; bosses — Ashbell: The Endless Roll" tabindex="-1" aria-label="Enemies and bosses" data-alabel="Enemies and bosses" hidden>
   <header class="vhead vhead--split">
     <div>
-      <p class="eyebrow eyebrow--rule" data-ko="02 — 적과 보스">02 &mdash; Enemies &amp; bosses</p>
-      <h2 class="h2" data-ko="보스 14종.<br>규칙도 14가지.">Fourteen bosses.<br>Fourteen rules.</h2>
+      <p class="eyebrow eyebrow--rule" data-ko="02 — 적과 보스" data-ja="02 — 敵とボス" data-zh="02 — 敌人与首领">02 &mdash; Enemies &amp; bosses</p>
+      <h2 class="h2" data-ko="보스 14종.<br>규칙도 14가지." data-ja="ボスは14体。<br>ルールも14通り。" data-zh="14 位首领。<br>14 种规则。">Fourteen bosses.<br>Fourteen rules.</h2>
     </div>
-    <p class="sub" data-ko="여섯 구역의 끝을 지키는 구역 보스와, 시련에서 기다리는 보스. 큰 기술이 오면 주사위를 맞대고 카드를 한 장 뒤집는다. 그중 여덟을 원화와 전장 스프라이트로 소개한다.">
+    <p class="sub" data-ko="여섯 구역의 끝을 지키는 구역 보스와, 시련에서 기다리는 보스. 큰 기술이 오면 주사위를 맞대고 카드를 한 장 뒤집는다. 그중 여덟을 원화와 전장 스프라이트로 소개한다." data-ja="六つの区域の果てを守る区域ボスと、試練で待つボス。大技が来ればサイコロを突き合わせ、カードを一枚めくる。そのうち八体をイラストと戦場のスプライトで紹介する。" data-zh="镇守六个区域尽头的区域首领，以及在试炼中等待的首领。大技来临时，骰子相抵，翻开一张卡。这里以原画和战场精灵图介绍其中八位。">
       Six zone bosses hold the ends of the zones; the rest wait in the trials. When a big move comes, clash dice and flip a card. Eight of them appear here, with the key art and the sprite that stands on the board.
     </p>
   </header>
 
   <div class="enemies">
-    <div class="bosslist" role="tablist" aria-label="Bosses">
-      <button class="bosslist__item is-on" type="button" role="tab" aria-selected="true" data-boss="gatekeeper" data-art="assets/img/boss/gatekeeper.webp" data-spr="assets/img/mob/boss-gatekeeper.webp" data-ratio="338/262" data-name="Headless Gatekeeper" data-name-ko="목 없는 문지기">
+    <div class="bosslist" role="tablist" aria-label="Bosses" data-alabel="Bosses">
+      <button class="bosslist__item is-on" type="button" role="tab" aria-selected="true" data-boss="gatekeeper" data-art="assets/img/boss/gatekeeper.webp" data-spr="assets/img/mob/boss-gatekeeper.webp" data-ratio="338/262" data-name="Headless Gatekeeper" data-name-ko="목 없는 문지기" data-name-ja="首なしの門番" data-name-zh="无头守门人">
         <span class="bosslist__thumb"><img src="assets/img/boss/gatekeeper-260.webp" width="260" height="325" alt=""></span>
-        <span class="bosslist__id"><span class="bosslist__name" data-ko="목 없는 문지기">Headless Gatekeeper</span><span class="bosslist__sub" data-ko="등불이 꺼지기 전에 깨뜨려라">Break the lantern before it burns out</span></span>
+        <span class="bosslist__id"><span class="bosslist__name" data-ko="목 없는 문지기" data-ja="首なしの門番" data-zh="无头守门人">Headless Gatekeeper</span><span class="bosslist__sub" data-ko="등불이 꺼지기 전에 깨뜨려라" data-ja="灯火が消える前に砕け" data-zh="在提灯熄灭前击碎它">Break the lantern before it burns out</span></span>
       </button>
-      <button class="bosslist__item" type="button" role="tab" aria-selected="false" data-boss="bishop" data-art="assets/img/boss/bishop.webp" data-spr="assets/img/mob/boss-bishop.webp" data-ratio="335/226" data-name="Belua, the Drowned Bishop" data-name-ko="익사한 주교 벨루아">
+      <button class="bosslist__item" type="button" role="tab" aria-selected="false" data-boss="bishop" data-art="assets/img/boss/bishop.webp" data-spr="assets/img/mob/boss-bishop.webp" data-ratio="335/226" data-name="Belua, the Drowned Bishop" data-name-ko="익사한 주교 벨루아" data-name-ja="溺れた司教ベルア" data-name-zh="溺亡主教贝露亚">
         <span class="bosslist__thumb"><img src="assets/img/boss/bishop-260.webp" width="260" height="325" alt=""></span>
-        <span class="bosslist__id"><span class="bosslist__name" data-ko="익사한 주교 벨루아">Belua, the Drowned Bishop</span><span class="bosslist__sub" data-ko="물에 잠긴 종">The drowned bell</span></span>
+        <span class="bosslist__id"><span class="bosslist__name" data-ko="익사한 주교 벨루아" data-ja="溺れた司教ベルア" data-zh="溺亡主教贝露亚">Belua, the Drowned Bishop</span><span class="bosslist__sub" data-ko="물에 잠긴 종" data-ja="水に沈んだ鐘" data-zh="沉入水中的钟">The drowned bell</span></span>
       </button>
-      <button class="bosslist__item" type="button" role="tab" aria-selected="false" data-boss="golem" data-art="assets/img/boss/golem.webp" data-spr="assets/img/mob/boss-golem.webp" data-ratio="288/236" data-name="Gorma the Founder" data-name-ko="주조공 고르마">
+      <button class="bosslist__item" type="button" role="tab" aria-selected="false" data-boss="golem" data-art="assets/img/boss/golem.webp" data-spr="assets/img/mob/boss-golem.webp" data-ratio="288/236" data-name="Gorma the Founder" data-name-ko="주조공 고르마" data-name-ja="鋳造工ゴルマ" data-name-zh="铸造工戈尔玛">
         <span class="bosslist__thumb"><img src="assets/img/boss/golem-260.webp" width="260" height="325" alt=""></span>
-        <span class="bosslist__id"><span class="bosslist__name" data-ko="주조공 고르마">Gorma the Founder</span><span class="bosslist__sub" data-ko="대장간에서 태어난 것">Forge-born</span></span>
+        <span class="bosslist__id"><span class="bosslist__name" data-ko="주조공 고르마" data-ja="鋳造工ゴルマ" data-zh="铸造工戈尔玛">Gorma the Founder</span><span class="bosslist__sub" data-ko="대장간에서 태어난 것" data-ja="鍛冶場に生まれたもの" data-zh="生于铁匠铺之物">Forge-born</span></span>
       </button>
-      <button class="bosslist__item" type="button" role="tab" aria-selected="false" data-boss="execu" data-art="assets/img/boss/execu.webp" data-spr="assets/img/mob/boss-execu.webp" data-ratio="345/284" data-name="Neve the Executioner" data-name-ko="처형인 네베">
+      <button class="bosslist__item" type="button" role="tab" aria-selected="false" data-boss="execu" data-art="assets/img/boss/execu.webp" data-spr="assets/img/mob/boss-execu.webp" data-ratio="345/284" data-name="Neve the Executioner" data-name-ko="처형인 네베" data-name-ja="処刑人ネーヴェ" data-name-zh="处刑人涅薇">
         <span class="bosslist__thumb"><img src="assets/img/boss/execu-260.webp" width="260" height="325" alt=""></span>
-        <span class="bosslist__id"><span class="bosslist__name" data-ko="처형인 네베">Neve the Executioner</span><span class="bosslist__sub" data-ko="서리 도끼">Frosted axe</span></span>
+        <span class="bosslist__id"><span class="bosslist__name" data-ko="처형인 네베" data-ja="処刑人ネーヴェ" data-zh="处刑人涅薇">Neve the Executioner</span><span class="bosslist__sub" data-ko="서리 도끼" data-ja="霜の斧" data-zh="霜之斧">Frosted axe</span></span>
       </button>
-      <button class="bosslist__item" type="button" role="tab" aria-selected="false" data-boss="maw" data-art="assets/img/boss/maw.webp" data-spr="assets/img/mob/boss-maw.webp" data-ratio="309/247" data-name="Blooming Maw" data-name-ko="만개한 아가리">
+      <button class="bosslist__item" type="button" role="tab" aria-selected="false" data-boss="maw" data-art="assets/img/boss/maw.webp" data-spr="assets/img/mob/boss-maw.webp" data-ratio="309/247" data-name="Blooming Maw" data-name-ko="만개한 아가리" data-name-ja="満開の顎" data-name-zh="盛放之口">
         <span class="bosslist__thumb"><img src="assets/img/boss/maw-260.webp" width="260" height="325" alt=""></span>
-        <span class="bosslist__id"><span class="bosslist__name" data-ko="만개한 아가리">Blooming Maw</span><span class="bosslist__sub" data-ko="온실의 꽃">The greenhouse flower</span></span>
+        <span class="bosslist__id"><span class="bosslist__name" data-ko="만개한 아가리" data-ja="満開の顎" data-zh="盛放之口">Blooming Maw</span><span class="bosslist__sub" data-ko="온실의 꽃" data-ja="温室の花" data-zh="温室之花">The greenhouse flower</span></span>
       </button>
-      <button class="bosslist__item" type="button" role="tab" aria-selected="false" data-boss="scribe" data-art="assets/img/boss/scribe.webp" data-spr="assets/img/mob/boss-scribe.webp" data-ratio="282/235" data-name="Odel, Keeper of the Roll" data-name-ko="명부지기 오델">
+      <button class="bosslist__item" type="button" role="tab" aria-selected="false" data-boss="scribe" data-art="assets/img/boss/scribe.webp" data-spr="assets/img/mob/boss-scribe.webp" data-ratio="282/235" data-name="Odel, Keeper of the Roll" data-name-ko="명부지기 오델" data-name-ja="名簿守オデル" data-name-zh="名册守护者奥德尔">
         <span class="bosslist__thumb"><img src="assets/img/boss/scribe-260.webp" width="260" height="325" alt=""></span>
-        <span class="bosslist__id"><span class="bosslist__name" data-ko="명부지기 오델">Odel, Keeper of the Roll</span><span class="bosslist__sub" data-ko="장부를 지키는 자">Keeper of the ledger</span></span>
+        <span class="bosslist__id"><span class="bosslist__name" data-ko="명부지기 오델" data-ja="名簿守オデル" data-zh="名册守护者奥德尔">Odel, Keeper of the Roll</span><span class="bosslist__sub" data-ko="장부를 지키는 자" data-ja="台帳を守る者" data-zh="守护账册之人">Keeper of the ledger</span></span>
       </button>
-      <button class="bosslist__item" type="button" role="tab" aria-selected="false" data-boss="hierarch" data-art="assets/img/boss/hierarch.webp" data-spr="assets/img/mob/boss-hierarch.webp" data-ratio="332/232" data-name="High Priest Cassiel" data-name-ko="대사제 카시엘">
+      <button class="bosslist__item" type="button" role="tab" aria-selected="false" data-boss="hierarch" data-art="assets/img/boss/hierarch.webp" data-spr="assets/img/mob/boss-hierarch.webp" data-ratio="332/232" data-name="High Priest Cassiel" data-name-ko="대사제 카시엘" data-name-ja="大司祭カシエル" data-name-zh="大祭司卡西尔">
         <span class="bosslist__thumb"><img src="assets/img/boss/hierarch-260.webp" width="260" height="325" alt=""></span>
-        <span class="bosslist__id"><span class="bosslist__name" data-ko="대사제 카시엘">High Priest Cassiel</span><span class="bosslist__sub" data-ko="황금의 눈">Golden eye</span></span>
+        <span class="bosslist__id"><span class="bosslist__name" data-ko="대사제 카시엘" data-ja="大司祭カシエル" data-zh="大祭司卡西尔">High Priest Cassiel</span><span class="bosslist__sub" data-ko="황금의 눈" data-ja="黄金の眼" data-zh="黄金之眼">Golden eye</span></span>
       </button>
-      <button class="bosslist__item" type="button" role="tab" aria-selected="false" data-boss="eyeless" data-art="assets/img/boss/eyeless.webp" data-spr="assets/img/mob/boss-eyeless.webp" data-ratio="314/218" data-name="False Sun" data-name-ko="거짓 태양">
+      <button class="bosslist__item" type="button" role="tab" aria-selected="false" data-boss="eyeless" data-art="assets/img/boss/eyeless.webp" data-spr="assets/img/mob/boss-eyeless.webp" data-ratio="314/218" data-name="False Sun" data-name-ko="거짓 태양" data-name-ja="偽りの太陽" data-name-zh="虚假太阳">
         <span class="bosslist__thumb"><img src="assets/img/boss/eyeless-260.webp" width="260" height="325" alt=""></span>
-        <span class="bosslist__id"><span class="bosslist__name" data-ko="거짓 태양">False Sun</span><span class="bosslist__sub" data-ko="일식">Eclipse</span></span>
+        <span class="bosslist__id"><span class="bosslist__name" data-ko="거짓 태양" data-ja="偽りの太陽" data-zh="虚假太阳">False Sun</span><span class="bosslist__sub" data-ko="일식" data-ja="日食" data-zh="日食">Eclipse</span></span>
       </button>
     </div>
 
@@ -483,9 +498,9 @@
         <span class="spritecard__stage">
           <span class="mob mob--lg" id="bossSprite" style="background-image:url('assets/img/mob/boss-gatekeeper.webp');--ratio:338/262"></span>
         </span>
-        <span class="spritecard__label" data-ko="인게임 전투 스프라이트">In-game battle sprite</span>
+        <span class="spritecard__label" data-ko="인게임 전투 스프라이트" data-ja="ゲーム内戦闘スプライト" data-zh="游戏内战斗精灵图">In-game battle sprite</span>
       </div>
-      <p class="bossmeta__text" data-ko="원화는 그 보스가 어떤 존재인지를, 스프라이트는 전장에서 마주 섰을 때의 모습을 보여 준다. 그 아래는 탑의 보스 열넷과, 탑에 사는 나머지 몬스터들.">
+      <p class="bossmeta__text" data-ko="원화는 그 보스가 어떤 존재인지를, 스프라이트는 전장에서 마주 섰을 때의 모습을 보여 준다. 그 아래는 탑의 보스 열넷과, 탑에 사는 나머지 몬스터들." data-ja="イラストはそのボスが何者かを、スプライトは戦場で向かい合ったときの姿を見せる。その下は塔のボス十四体と、塔に棲む残りの怪物たち。" data-zh="原画展现首领是怎样的存在，精灵图展现你在战场上与它相对时的模样。下方是塔的十四位首领，以及塔中其余的怪物。">
         The key art says what the boss is. The sprite shows it as it stands across the board from you. Below: the tower's fourteen, and the rest of its residents.
       </p>
     </aside>
@@ -493,85 +508,85 @@
 
   <div class="bossindex">
     <div class="bossindex__head">
-      <p class="eyebrow" data-ko="탑의 보스">The tower's bosses</p>
-      <span class="bossindex__note" data-ko="구역 보스 여섯 · 시련 보스 일곱 · 그리고 하나">Six zone bosses &middot; seven trial bosses &middot; and one more</span>
+      <p class="eyebrow" data-ko="탑의 보스" data-ja="塔のボス" data-zh="塔中首领">The tower's bosses</p>
+      <span class="bossindex__note" data-ko="구역 보스 여섯 · 시련 보스 일곱 · 그리고 하나" data-ja="区域ボス6体 · 試練ボス7体 · そしてもう1体" data-zh="六位区域首领 · 七位试炼首领 · 还有一位">Six zone bosses &middot; seven trial bosses &middot; and one more</span>
     </div>
     <div class="bossindex__cols">
       <section class="bossindex__col">
-        <h3 class="bossindex__title" data-ko="구역 보스">Zone bosses</h3>
+        <h3 class="bossindex__title" data-ko="구역 보스" data-ja="区域ボス" data-zh="区域首领">Zone bosses</h3>
         <ul class="bossindex__list">
-          <li><span class="bossindex__name" data-ko="목 없는 문지기">Headless Gatekeeper</span><span class="bossindex__hint" data-ko="등불이 꺼지기 전에 깨뜨려라">Break the lantern before it burns out</span></li>
-          <li><span class="bossindex__name" data-ko="천 개의 목소리를 가진 마녀">Witch of a Thousand Voices</span><span class="bossindex__hint" data-ko="주사위를 빼앗아 간다">She steals your dice</span></li>
-          <li><span class="bossindex__name" data-ko="기도하는 살육의 성녀">Praying Saint of Slaughter</span><span class="bossindex__hint" data-ko="기도가 끝나면 피가 흐른다">When the prayer ends, blood flows</span></li>
-          <li><span class="bossindex__name" data-ko="백 번 죽은 불멸왕">Hundred-Times-Dead Immortal King</span><span class="bossindex__hint" data-ko="백 번을 죽여도 일어선다">Kill him a hundred times. He still rises</span></li>
-          <li><span class="bossindex__name" data-ko="버려진 가능성">Abandoned Possibility</span><span class="bossindex__hint" data-ko="거울 속의 또 다른 너">The other you, in the mirror</span></li>
-          <li><span class="bossindex__name" data-ko="영겁의 시계지기">Eternal Clockkeeper</span><span class="bossindex__hint" data-ko="탑의 마지막 문">The tower's last door</span></li>
+          <li><span class="bossindex__name" data-ko="목 없는 문지기" data-ja="首なしの門番" data-zh="无头守门人">Headless Gatekeeper</span><span class="bossindex__hint" data-ko="등불이 꺼지기 전에 깨뜨려라" data-ja="灯火が消える前に砕け" data-zh="在提灯熄灭前击碎它">Break the lantern before it burns out</span></li>
+          <li><span class="bossindex__name" data-ko="천 개의 목소리를 가진 마녀" data-ja="千の声を持つ魔女" data-zh="千声魔女">Witch of a Thousand Voices</span><span class="bossindex__hint" data-ko="주사위를 빼앗아 간다" data-ja="サイコロを奪っていく" data-zh="它会夺走你的骰子">She steals your dice</span></li>
+          <li><span class="bossindex__name" data-ko="기도하는 살육의 성녀" data-ja="祈る殺戮の聖女" data-zh="祈祷的杀戮圣女">Praying Saint of Slaughter</span><span class="bossindex__hint" data-ko="기도가 끝나면 피가 흐른다" data-ja="祈りが終われば血が流れる" data-zh="祈祷结束，鲜血流淌">When the prayer ends, blood flows</span></li>
+          <li><span class="bossindex__name" data-ko="백 번 죽은 불멸왕" data-ja="百度死んだ不滅王" data-zh="死过百次的不灭王">Hundred-Times-Dead Immortal King</span><span class="bossindex__hint" data-ko="백 번을 죽여도 일어선다" data-ja="百度殺しても立ち上がる" data-zh="杀他百次，他仍会站起">Kill him a hundred times. He still rises</span></li>
+          <li><span class="bossindex__name" data-ko="버려진 가능성" data-ja="棄てられた可能性" data-zh="被舍弃的可能性">Abandoned Possibility</span><span class="bossindex__hint" data-ko="거울 속의 또 다른 너" data-ja="鏡の中のもう一人のあなた" data-zh="镜中的另一个你">The other you, in the mirror</span></li>
+          <li><span class="bossindex__name" data-ko="영겁의 시계지기" data-ja="永劫の時計守" data-zh="永劫守钟人">Eternal Clockkeeper</span><span class="bossindex__hint" data-ko="탑의 마지막 문" data-ja="塔の最後の扉" data-zh="塔的最后一道门">The tower's last door</span></li>
         </ul>
       </section>
       <section class="bossindex__col">
-        <h3 class="bossindex__title" data-ko="시련의 보스">Trial bosses</h3>
-        <p class="bossindex__roll" data-ko="익사한 주교 벨루아 · 주조공 고르마 · 처형인 네베 · 만개한 아가리 · 명부지기 오델 · 대사제 카시엘 · 거짓 태양">Belua, the Drowned Bishop &middot; Gorma the Founder &middot; Neve the Executioner &middot; Blooming Maw &middot; Odel, Keeper of the Roll &middot; High Priest Cassiel &middot; False Sun</p>
-        <p class="bossindex__secret" data-ko="그리고 시간을 먹는 자 — 찾아낸 사람만 만난다">And one that eats time &mdash; only for those who find it</p>
+        <h3 class="bossindex__title" data-ko="시련의 보스" data-ja="試練のボス" data-zh="试炼首领">Trial bosses</h3>
+        <p class="bossindex__roll" data-ko="익사한 주교 벨루아 · 주조공 고르마 · 처형인 네베 · 만개한 아가리 · 명부지기 오델 · 대사제 카시엘 · 거짓 태양" data-ja="溺れた司教ベルア · 鋳造工ゴルマ · 処刑人ネーヴェ · 満開の顎 · 名簿守オデル · 大司祭カシエル · 偽りの太陽" data-zh="溺亡主教贝露亚 · 铸造工戈尔玛 · 处刑人涅薇 · 盛放之口 · 名册守护者奥德尔 · 大祭司卡西尔 · 虚假太阳">Belua, the Drowned Bishop &middot; Gorma the Founder &middot; Neve the Executioner &middot; Blooming Maw &middot; Odel, Keeper of the Roll &middot; High Priest Cassiel &middot; False Sun</p>
+        <p class="bossindex__secret" data-ko="그리고 시간을 먹는 자 — 찾아낸 사람만 만난다" data-ja="そして時を喰らう者 — 見つけ出した者だけが出会う" data-zh="还有那位吞食时间者 — 只有找到它的人才能遇见">And one that eats time &mdash; only for those who find it</p>
       </section>
     </div>
   </div>
 
   <div class="bestiary">
     <div class="bestiary__head">
-      <p class="eyebrow" data-ko="탑의 나머지">The rest of the tower</p>
-      <span class="bestiary__note" data-ko="인게임 스프라이트 · 5프레임">In-game sprites &middot; five frames each</span>
+      <p class="eyebrow" data-ko="탑의 나머지" data-ja="塔の残り" data-zh="塔中的其余">The rest of the tower</p>
+      <span class="bestiary__note" data-ko="인게임 스프라이트 · 5프레임" data-ja="ゲーム内スプライト · 5フレーム" data-zh="游戏内精灵图 · 5 帧">In-game sprites &middot; five frames each</span>
     </div>
     <ul class="bestiary__grid">
-      <li class="bestiary__item"><span class="mob" style="background-image:url('assets/img/mob/imp.webp');--ratio:159/120"></span><span class="bestiary__name" data-ko="임프">Imp</span></li>
-      <li class="bestiary__item"><span class="mob" style="background-image:url('assets/img/mob/hound.webp');--ratio:137/117"></span><span class="bestiary__name" data-ko="사냥개">Hound</span></li>
-      <li class="bestiary__item"><span class="mob" style="background-image:url('assets/img/mob/wraith.webp');--ratio:213/161"></span><span class="bestiary__name" data-ko="망령">Wraith</span></li>
-      <li class="bestiary__item"><span class="mob" style="background-image:url('assets/img/mob/cultist.webp');--ratio:187/159"></span><span class="bestiary__name" data-ko="광신도">Cultist</span></li>
-      <li class="bestiary__item"><span class="mob" style="background-image:url('assets/img/mob/mimic.webp');--ratio:151/127"></span><span class="bestiary__name" data-ko="미믹">Mimic</span></li>
-      <li class="bestiary__item"><span class="mob" style="background-image:url('assets/img/mob/spider.webp');--ratio:154/113"></span><span class="bestiary__name" data-ko="거미">Spider</span></li>
-      <li class="bestiary__item"><span class="mob" style="background-image:url('assets/img/mob/bellghost.webp');--ratio:200/155"></span><span class="bestiary__name" data-ko="종귀">Bellghost</span></li>
-      <li class="bestiary__item"><span class="mob" style="background-image:url('assets/img/mob/knight_1.webp');--ratio:283/214"></span><span class="bestiary__name" data-ko="기사">Knight</span></li>
+      <li class="bestiary__item"><span class="mob" style="background-image:url('assets/img/mob/imp.webp');--ratio:159/120"></span><span class="bestiary__name" data-ko="임프" data-ja="インプ" data-zh="小恶魔">Imp</span></li>
+      <li class="bestiary__item"><span class="mob" style="background-image:url('assets/img/mob/hound.webp');--ratio:137/117"></span><span class="bestiary__name" data-ko="사냥개" data-ja="猟犬" data-zh="猎犬">Hound</span></li>
+      <li class="bestiary__item"><span class="mob" style="background-image:url('assets/img/mob/wraith.webp');--ratio:213/161"></span><span class="bestiary__name" data-ko="망령" data-ja="亡霊" data-zh="亡魂">Wraith</span></li>
+      <li class="bestiary__item"><span class="mob" style="background-image:url('assets/img/mob/cultist.webp');--ratio:187/159"></span><span class="bestiary__name" data-ko="광신도" data-ja="狂信者" data-zh="狂信徒">Cultist</span></li>
+      <li class="bestiary__item"><span class="mob" style="background-image:url('assets/img/mob/mimic.webp');--ratio:151/127"></span><span class="bestiary__name" data-ko="미믹" data-ja="ミミック" data-zh="宝箱怪">Mimic</span></li>
+      <li class="bestiary__item"><span class="mob" style="background-image:url('assets/img/mob/spider.webp');--ratio:154/113"></span><span class="bestiary__name" data-ko="거미" data-ja="蜘蛛" data-zh="蜘蛛">Spider</span></li>
+      <li class="bestiary__item"><span class="mob" style="background-image:url('assets/img/mob/bellghost.webp');--ratio:200/155"></span><span class="bestiary__name" data-ko="종귀" data-ja="鐘鬼" data-zh="钟鬼">Bellghost</span></li>
+      <li class="bestiary__item"><span class="mob" style="background-image:url('assets/img/mob/knight_1.webp');--ratio:283/214"></span><span class="bestiary__name" data-ko="기사" data-ja="騎士" data-zh="骑士">Knight</span></li>
     </ul>
   </div>
 </section>
 
 <!-- ================================================================ WORLD -->
-<section class="view view--world" id="world" data-title="World &amp; VFX — Ashbell: The Endless Roll" tabindex="-1" aria-label="World and visual effects" hidden>
+<section class="view view--world" id="world" data-title="World &amp; VFX — Ashbell: The Endless Roll" tabindex="-1" aria-label="World and visual effects" data-alabel="World and visual effects" hidden>
   <header class="vhead vhead--split">
     <div>
-      <p class="eyebrow eyebrow--rule" data-ko="03 — 세계와 전투 효과">03 &mdash; World &amp; VFX</p>
-      <h2 class="h2" data-ko="여섯 구역,<br>서른 층.">Six zones,<br>thirty floors.</h2>
+      <p class="eyebrow eyebrow--rule" data-ko="03 — 세계와 전투 효과" data-ja="03 — 世界と戦闘エフェクト" data-zh="03 — 世界与战斗特效">03 &mdash; World &amp; VFX</p>
+      <h2 class="h2" data-ko="여섯 구역,<br>서른 층." data-ja="六つの区域、<br>三十層。" data-zh="六个区域，<br>三十层。">Six zones,<br>thirty floors.</h2>
     </div>
-    <p class="sub" data-ko="잿빛의 성읍에서 종언의 천문대까지, 여섯 구역 서른 층. 쓰러진 순례자, 잠든 상인, 떠돌이 결투가, 계약의 악마. 층과 층 사이에서 기다리는 만남과 선택. 영웅과 보스의 모든 기술은 저마다의 그림으로 터진다.">
+    <p class="sub" data-ko="잿빛의 성읍에서 종언의 천문대까지, 여섯 구역 서른 층. 쓰러진 순례자, 잠든 상인, 떠돌이 결투가, 계약의 악마. 층과 층 사이에서 기다리는 만남과 선택. 영웅과 보스의 모든 기술은 저마다의 그림으로 터진다." data-ja="灰の城邑から終焉の天文台まで、六つの区域三十層。倒れた巡礼者、眠る商人、流れの決闘者、契約の悪魔。階と階の間に待つ出会いと選択。英雄とボスのあらゆる技は、それぞれの絵で弾ける。" data-zh="从灰烬城邑到终焉天文台，六个区域三十层。倒下的朝圣者、沉睡的商人、流浪的决斗者、带着契约的恶魔。层与层之间等待着的相遇与选择。英雄与首领的每一种技能，都以各自的画面迸发。">
       From the Ashen Town to the Observatory of the End: six zones, thirty floors. A fallen pilgrim, a sleeping merchant, a wandering duelist, a devil with a contract. Between every floor, a meeting and a choice. Every hero and boss skill lands with its own visual effect.
     </p>
   </header>
 
   <div class="zones">
     <ol class="zones__list">
-      <li><span class="zones__no">01</span><span class="zones__name" data-ko="잿빛의 성읍">Ashen Town</span></li>
-      <li><span class="zones__no">02</span><span class="zones__name" data-ko="속삭이는 장송림">Whispering Funeral Woods</span></li>
-      <li><span class="zones__no">03</span><span class="zones__name" data-ko="피의 대성당">Cathedral of Blood</span></li>
-      <li><span class="zones__no">04</span><span class="zones__name" data-ko="망각의 왕좌">Throne of Oblivion</span></li>
-      <li><span class="zones__no">05</span><span class="zones__name" data-ko="부서진 시간의 회랑">Corridor of Broken Time</span></li>
-      <li><span class="zones__no">06</span><span class="zones__name" data-ko="종언의 천문대">Observatory of the End</span></li>
+      <li><span class="zones__no">01</span><span class="zones__name" data-ko="잿빛의 성읍" data-ja="灰の城邑" data-zh="灰烬城邑">Ashen Town</span></li>
+      <li><span class="zones__no">02</span><span class="zones__name" data-ko="속삭이는 장송림" data-ja="囁きの葬送林" data-zh="低语送葬林">Whispering Funeral Woods</span></li>
+      <li><span class="zones__no">03</span><span class="zones__name" data-ko="피의 대성당" data-ja="血の大聖堂" data-zh="鲜血大教堂">Cathedral of Blood</span></li>
+      <li><span class="zones__no">04</span><span class="zones__name" data-ko="망각의 왕좌" data-ja="忘却の玉座" data-zh="遗忘王座">Throne of Oblivion</span></li>
+      <li><span class="zones__no">05</span><span class="zones__name" data-ko="부서진 시간의 회랑" data-ja="砕けた時の回廊" data-zh="破碎时间回廊">Corridor of Broken Time</span></li>
+      <li><span class="zones__no">06</span><span class="zones__name" data-ko="종언의 천문대" data-ja="終焉の天文台" data-zh="终焉天文台">Observatory of the End</span></li>
     </ol>
   </div>
 
   <ul class="creed">
     <li class="creed__item">
       <span class="creed__no">01</span>
-      <h3 class="creed__title" data-ko="주사위가 곧 무기다">The dice are your weapon</h3>
-      <p class="creed__text" data-ko="두 개를 굴려 합으로 공격하고, 막고, 기술을 쓴다. 같은 눈이 나오면 더 강해지고, 운이 따르면 주사위가 황금빛으로 구른다.">Roll two, and the total decides how hard you strike, guard or cast. Doubles hit harder, and when luck smiles the dice roll gold.</p>
+      <h3 class="creed__title" data-ko="주사위가 곧 무기다" data-ja="サイコロこそが武器だ" data-zh="骰子就是武器">The dice are your weapon</h3>
+      <p class="creed__text" data-ko="두 개를 굴려 합으로 공격하고, 막고, 기술을 쓴다. 같은 눈이 나오면 더 강해지고, 운이 따르면 주사위가 황금빛으로 구른다." data-ja="二つを振り、合計で攻め、受け、技を使う。同じ目が出ればより強く、運が向けばサイコロは黄金色に転がる。" data-zh="掷出两枚骰，以点数之和攻击、格挡、施放技能。点数相同则更强，运势来临时骰子会滚出金色。">Roll two, and the total decides how hard you strike, guard or cast. Doubles hit harder, and when luck smiles the dice roll gold.</p>
     </li>
     <li class="creed__item">
       <span class="creed__no">02</span>
-      <h3 class="creed__title" data-ko="강한 공격엔 대결">Big attacks start a duel</h3>
-      <p class="creed__text" data-ko="보스가 큰 기술을 꺼내면 주사위를 맞대고 카드를 한 장 뒤집는다. 이기면 막고, 지면 맞는다.">When a boss reaches for its strongest move, clash dice and flip a card. Win and you block it. Lose and you take it.</p>
+      <h3 class="creed__title" data-ko="강한 공격엔 대결" data-ja="強い攻撃には対決" data-zh="强力攻击，引发对决">Big attacks start a duel</h3>
+      <p class="creed__text" data-ko="보스가 큰 기술을 꺼내면 주사위를 맞대고 카드를 한 장 뒤집는다. 이기면 막고, 지면 맞는다." data-ja="ボスが大技を繰り出せば、サイコロを突き合わせ、カードを一枚めくる。勝てば防ぎ、負ければ受ける。" data-zh="首领使出大技时，骰子相抵，翻开一张卡。赢了就挡下，输了就承受。">When a boss reaches for its strongest move, clash dice and flip a card. Win and you block it. Lose and you take it.</p>
     </li>
     <li class="creed__item">
       <span class="creed__no">03</span>
-      <h3 class="creed__title" data-ko="매 판이 다른 길">No two climbs alike</h3>
-      <p class="creed__text" data-ko="여신의 축복과 악마의 계약, 유물, 상점과 대장간, 여관과 기도실. 무엇을 고르느냐에 따라 같은 탑도 다른 이야기가 된다.">Blessings and pacts, relics, shops, the smithy, the inn and the chapel. Every choice bends the same tower into a different story.</p>
+      <h3 class="creed__title" data-ko="매 판이 다른 길" data-ja="毎回違う道" data-zh="每一局都是不同的路">No two climbs alike</h3>
+      <p class="creed__text" data-ko="여신의 축복과 악마의 계약, 유물, 상점과 대장간, 여관과 기도실. 무엇을 고르느냐에 따라 같은 탑도 다른 이야기가 된다." data-ja="女神の祝福と悪魔の契約、遺物、店と鍛冶場、宿屋と祈りの間。何を選ぶかで、同じ塔も違う物語になる。" data-zh="女神的祝福与恶魔的契约、遗物、商店与铁匠铺、旅店与祈祷室。选择不同，同一座塔也会变成不同的故事。">Blessings and pacts, relics, shops, the smithy, the inn and the chapel. Every choice bends the same tower into a different story.</p>
     </li>
   </ul>
 
@@ -584,56 +599,56 @@
           <span class="floors__name" id="floorName">The burning gate</span>
         </figcaption>
       </figure>
-      <div class="floors__thumbs" role="tablist" aria-label="Floors">
-        <button class="floors__thumb is-on" type="button" role="tab" aria-selected="true" data-floor="floor01" data-art="assets/img/floor/floor01.webp" data-no="Floor 01" data-no-ko="1층" data-label-key="floor1">
+      <div class="floors__thumbs" role="tablist" aria-label="Floors" data-alabel="Floors">
+        <button class="floors__thumb is-on" type="button" role="tab" aria-selected="true" data-floor="floor01" data-art="assets/img/floor/floor01.webp" data-no="Floor 01" data-no-ko="1층" data-no-ja="1階" data-no-zh="1层" data-label-key="floor1">
           <img src="assets/img/floor/floor01-200.webp" width="200" height="200" alt=""><span>01</span>
         </button>
-        <button class="floors__thumb" type="button" role="tab" aria-selected="false" data-floor="floor02" data-art="assets/img/floor/floor02.webp" data-no="Floor 02" data-no-ko="2층" data-label-key="floor2">
+        <button class="floors__thumb" type="button" role="tab" aria-selected="false" data-floor="floor02" data-art="assets/img/floor/floor02.webp" data-no="Floor 02" data-no-ko="2층" data-no-ja="2階" data-no-zh="2层" data-label-key="floor2">
           <img src="assets/img/floor/floor02-200.webp" width="200" height="200" alt=""><span>02</span>
         </button>
-        <button class="floors__thumb" type="button" role="tab" aria-selected="false" data-floor="floor03" data-art="assets/img/floor/floor03.webp" data-no="Floor 03" data-no-ko="3층" data-label-key="floor3">
+        <button class="floors__thumb" type="button" role="tab" aria-selected="false" data-floor="floor03" data-art="assets/img/floor/floor03.webp" data-no="Floor 03" data-no-ko="3층" data-no-ja="3階" data-no-zh="3层" data-label-key="floor3">
           <img src="assets/img/floor/floor03-200.webp" width="200" height="200" alt=""><span>03</span>
         </button>
-        <button class="floors__thumb" type="button" role="tab" aria-selected="false" data-floor="floor04" data-art="assets/img/floor/floor04.webp" data-no="Floor 04" data-no-ko="4층" data-label-key="floor4">
+        <button class="floors__thumb" type="button" role="tab" aria-selected="false" data-floor="floor04" data-art="assets/img/floor/floor04.webp" data-no="Floor 04" data-no-ko="4층" data-no-ja="4階" data-no-zh="4层" data-label-key="floor4">
           <img src="assets/img/floor/floor04-200.webp" width="200" height="200" alt=""><span>04</span>
         </button>
       </div>
       <div class="floors__labels" hidden>
-        <span data-floor-label="floor1" data-ko="불타는 성문">The burning gate</span>
-        <span data-floor-label="floor2" data-ko="텅 빈 시장">The empty market</span>
-        <span data-floor-label="floor3" data-ko="달빛 우물">The moonlit well</span>
-        <span data-floor-label="floor4" data-ko="망루의 계단">The watchtower stair</span>
+        <span data-floor-label="floor1" data-ko="불타는 성문" data-ja="燃える城門" data-zh="燃烧的城门">The burning gate</span>
+        <span data-floor-label="floor2" data-ko="텅 빈 시장" data-ja="空っぽの市場" data-zh="空荡的集市">The empty market</span>
+        <span data-floor-label="floor3" data-ko="달빛 우물" data-ja="月明かりの井戸" data-zh="月光之井">The moonlit well</span>
+        <span data-floor-label="floor4" data-ko="망루의 계단" data-ja="望楼の階段" data-zh="瞭望塔的阶梯">The watchtower stair</span>
       </div>
     </div>
 
     <div class="vfx">
       <div class="vfx__head">
-        <h3 class="vfx__title" data-ko="전투 효과">Combat VFX</h3>
+        <h3 class="vfx__title" data-ko="전투 효과" data-ja="戦闘エフェクト" data-zh="战斗特效">Combat VFX</h3>
         <span class="vfx__count">49</span>
       </div>
       <ul class="vfx__grid">
         <li class="vfx__card">
           <span class="vfx__spr" style="background-image:url('assets/img/vfx/clash-crit.webp');--ratio:224/196"></span>
-          <span class="vfx__label" data-ko="치명타">Critical</span>
-          <span class="vfx__sub" data-ko="근접 · 격돌">Melee &middot; clash</span>
+          <span class="vfx__label" data-ko="치명타" data-ja="クリティカル" data-zh="暴击">Critical</span>
+          <span class="vfx__sub" data-ko="근접 · 격돌" data-ja="近接 · 激突" data-zh="近战 · 交锋">Melee &middot; clash</span>
         </li>
         <li class="vfx__card">
           <span class="vfx__spr" style="background-image:url('assets/img/vfx/execu-execute.webp');--ratio:226/212"></span>
-          <span class="vfx__label" data-ko="처형">Execution</span>
-          <span class="vfx__sub" data-ko="처형인의 기술">The executioner's art</span>
+          <span class="vfx__label" data-ko="처형" data-ja="処刑" data-zh="处决">Execution</span>
+          <span class="vfx__sub" data-ko="처형인의 기술" data-ja="処刑人の技" data-zh="处刑人的技能">The executioner's art</span>
         </li>
         <li class="vfx__card">
           <span class="vfx__spr" style="background-image:url('assets/img/vfx/gatekeeper-lantern.webp');--ratio:211/225"></span>
-          <span class="vfx__label" data-ko="등불">Lantern</span>
-          <span class="vfx__sub" data-ko="문지기의 기술">The gatekeeper's art</span>
+          <span class="vfx__label" data-ko="등불" data-ja="灯火" data-zh="提灯">Lantern</span>
+          <span class="vfx__sub" data-ko="문지기의 기술" data-ja="門番の技" data-zh="守门人的技能">The gatekeeper's art</span>
         </li>
         <li class="vfx__card">
           <span class="vfx__spr" style="background-image:url('assets/img/vfx/bsaint-prayer.webp');--ratio:228/195"></span>
-          <span class="vfx__label" data-ko="기도">Prayer</span>
-          <span class="vfx__sub" data-ko="살육의 성녀의 기술">The saint of slaughter's art</span>
+          <span class="vfx__label" data-ko="기도" data-ja="祈り" data-zh="祈祷">Prayer</span>
+          <span class="vfx__sub" data-ko="살육의 성녀의 기술" data-ja="殺戮の聖女の技" data-zh="杀戮圣女的技能">The saint of slaughter's art</span>
         </li>
       </ul>
-      <p class="fine" data-ko="위 효과는 모두 게임 안에서 실시간으로 재생되는 스프라이트입니다.">
+      <p class="fine" data-ko="위 효과는 모두 게임 안에서 실시간으로 재생되는 스프라이트입니다." data-ja="上のエフェクトはすべて、ゲーム内でリアルタイムに再生されるスプライトです。" data-zh="以上特效全部是游戏内实时播放的精灵图。">
         Every effect above is a sprite that plays live in the game.
       </p>
     </div>
@@ -642,11 +657,11 @@
 </section>
 
 <!-- ================================================================ PLAY -->
-<section class="view view--play" id="play" data-title="Play &amp; press — Ashbell: The Endless Roll" tabindex="-1" aria-label="Play and press" hidden>
+<section class="view view--play" id="play" data-title="Play &amp; press — Ashbell: The Endless Roll" tabindex="-1" aria-label="Play and press" data-alabel="Play and press" hidden>
   <header class="vhead">
-    <p class="eyebrow eyebrow--rule" data-ko="04 — 플레이와 소식">04 &mdash; Play &amp; press</p>
-    <h2 class="h2" data-ko="탑은 열려 있다.">The tower is open.</h2>
-    <p class="sub" data-ko="브라우저에서 바로, 5층까지 무료. iPhone은 TestFlight 베타로. 트레일러는 1분 남짓.">
+    <p class="eyebrow eyebrow--rule" data-ko="04 — 플레이와 소식" data-ja="04 — プレイとお知らせ" data-zh="04 — 游玩与消息">04 &mdash; Play &amp; press</p>
+    <h2 class="h2" data-ko="탑은 열려 있다." data-ja="塔は開いている。" data-zh="塔已开启。">The tower is open.</h2>
+    <p class="sub" data-ko="브라우저에서 바로, 5층까지 무료. iPhone은 TestFlight 베타로. 트레일러는 1분 남짓." data-ja="ブラウザですぐ、5階まで無料。iPhoneはTestFlightベータで。トレーラーは一分少々。" data-zh="直接在浏览器中游玩，前五层免费。iPhone 可通过 TestFlight 测试版。预告片一分多钟。">
       In your browser right now, free to floor five. On iPhone, the TestFlight beta. The trailer runs a little over a minute.
     </p>
   </header>
@@ -659,56 +674,56 @@
           <span class="trailer__play-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
           </span>
-          <span data-ko="트레일러 보기">Watch the trailer</span>
+          <span data-ko="트레일러 보기" data-ja="トレーラーを見る" data-zh="观看预告片">Watch the trailer</span>
         </button>
       </div>
-      <figcaption class="trailer__cap"><span data-ko="공식 플레이 트레일러">Official gameplay trailer</span><span aria-hidden="true">&middot;</span><span>1:04</span></figcaption>
+      <figcaption class="trailer__cap"><span data-ko="공식 플레이 트레일러" data-ja="公式プレイトレーラー" data-zh="官方游玩预告片">Official gameplay trailer</span><span aria-hidden="true">&middot;</span><span>1:04</span></figcaption>
     </figure>
 
     <div class="play__side">
       <div class="play__cta">
-        <a class="btn btn--primary btn--block btn--sentence" href="https://ashbellglobaldemo.vercel.app" target="_blank" rel="noopener">
-          <span data-ko="지금 브라우저에서 바로 — 5층까지 무료 체험판">Play in your browser now — free demo, first five floors</span>
+        <a class="btn btn--primary btn--block btn--sentence" href="https://ashbellglobaldemo.vercel.app" target="_blank" rel="noopener" data-demo>
+          <span data-ko="지금 브라우저에서 바로 — 5층까지 무료 체험판" data-ja="今すぐブラウザで — 5階まで無料体験版" data-zh="现在就在浏览器中游玩 — 前五层免费试玩">Play in your browser now — free demo, first five floors</span>
           <svg class="btn__arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a class="btn btn--ghost btn--block btn--sentence" href="https://testflight.apple.com/join/vkWts7CS" target="_blank" rel="noopener" data-ko="iPhone — TestFlight 베타 참여">iPhone — join the TestFlight beta</a>
-        <p class="play__soon" data-ko="App Store · Google Play — 출시 준비 중">App Store &middot; Google Play — coming soon</p>
+        <a class="btn btn--ghost btn--block btn--sentence" href="https://testflight.apple.com/join/vkWts7CS" target="_blank" rel="noopener" data-ko="iPhone — TestFlight 베타 참여" data-ja="iPhone — TestFlightベータに参加" data-zh="iPhone — 加入 TestFlight 测试版">iPhone — join the TestFlight beta</a>
+        <p class="play__soon" data-ko="App Store · Google Play — 출시 준비 중" data-ja="App Store · Google Play — 配信準備中" data-zh="App Store · Google Play — 即将上线">App Store &middot; Google Play — coming soon</p>
       </div>
 
       <ul class="platforms">
-        <li><a href="https://kkssn55.itch.io/ashbell-the-endless-roll" target="_blank" rel="noopener"><span class="platforms__name">itch.io</span><span class="platforms__sub" data-ko="데모 페이지">Demo page</span></a></li>
-        <li><a href="https://gamejolt.com/games/ashbell-the-endless-roll/1125243" target="_blank" rel="noopener"><span class="platforms__name">Game Jolt</span><span class="platforms__sub" data-ko="게임 페이지">Game page</span></a></li>
-        <li><a href="https://www.indiedb.com/games/ashbell-the-endless-roll" target="_blank" rel="noopener"><span class="platforms__name">IndieDB</span><span class="platforms__sub" data-ko="게임 페이지">Game page</span></a></li>
-        <li><a href="https://www.youtube.com/watch?v=F3OeuwKuyJU" target="_blank" rel="noopener"><span class="platforms__name">YouTube</span><span class="platforms__sub" data-ko="공식 트레일러">Official trailer</span></a></li>
+        <li><a href="https://kkssn55.itch.io/ashbell-the-endless-roll" target="_blank" rel="noopener"><span class="platforms__name">itch.io</span><span class="platforms__sub" data-ko="데모 페이지" data-ja="デモページ" data-zh="试玩页面">Demo page</span></a></li>
+        <li><a href="https://gamejolt.com/games/ashbell-the-endless-roll/1125243" target="_blank" rel="noopener"><span class="platforms__name">Game Jolt</span><span class="platforms__sub" data-ko="게임 페이지" data-ja="ゲームページ" data-zh="游戏页面">Game page</span></a></li>
+        <li><a href="https://www.indiedb.com/games/ashbell-the-endless-roll" target="_blank" rel="noopener"><span class="platforms__name">IndieDB</span><span class="platforms__sub" data-ko="게임 페이지" data-ja="ゲームページ" data-zh="游戏页面">Game page</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=F3OeuwKuyJU" target="_blank" rel="noopener"><span class="platforms__name">YouTube</span><span class="platforms__sub" data-ko="공식 트레일러" data-ja="公式トレーラー" data-zh="官方预告片">Official trailer</span></a></li>
       </ul>
 
       <a class="press" href="https://www.gamemeca.com/view.php?gid=1784817" target="_blank" rel="noopener">
         <span class="press__meta"><span>GameMeca</span><span>2026.12.04</span></span>
-        <span class="press__quote" data-ko="“신이 남긴 주사위를 활용해 시간이 멈춘 30층 높이의 탑을 정복해 나가는 전략 로그라이크.”">
+        <span class="press__quote" data-ko="“신이 남긴 주사위를 활용해 시간이 멈춘 30층 높이의 탑을 정복해 나가는 전략 로그라이크.”" data-ja="「神が残したサイコロを使い、時が止まった30層の塔を制していく戦略ローグライク。」" data-zh="“运用神明留下的骰子，一路征服这座时间静止的三十层高塔的策略类 Roguelike。”">
           &ldquo;A strategy roguelike about climbing a 30-floor tower where time has stopped, using the dice a god left behind.&rdquo;
         </span>
-        <span class="press__more"><span data-ko="기사 읽기">Read the article</span> <span aria-hidden="true">&rarr;</span></span>
+        <span class="press__more"><span data-ko="기사 읽기" data-ja="記事を読む" data-zh="阅读报道">Read the article</span> <span aria-hidden="true">&rarr;</span></span>
       </a>
 
       <div class="studio">
-        <p class="studio__text" data-ko="인천의 인디 게임 스튜디오. 《애쉬벨: The Endless Roll》을 만들고 있습니다.">
+        <p class="studio__text" data-ko="인천의 인디 게임 스튜디오. 《애쉬벨: The Endless Roll》을 만들고 있습니다." data-ja="仁川のインディーゲームスタジオ。《アッシュベル: The Endless Roll》をつくっています。" data-zh="位于仁川的独立游戏工作室。正在制作《艾什贝尔: The Endless Roll》。">
           An independent game studio in Incheon, Republic of Korea. We make Ashbell: The Endless Roll.
         </p>
         <div class="studio__meta">
-          <a class="studio__mail" href="mailto:contact@studioashbell.com" data-ko="문의 · 보도 자료: contact@studioashbell.com">Contact &amp; press: contact@studioashbell.com</a>
-          <span data-ko="사업자등록번호 883-56-00979">Business reg. no. 883-56-00979</span>
+          <a class="studio__mail" href="mailto:contact@studioashbell.com" data-ko="문의 · 보도 자료: contact@studioashbell.com" data-ja="お問い合わせ · プレス: contact@studioashbell.com" data-zh="咨询 · 媒体资料：contact@studioashbell.com">Contact &amp; press: contact@studioashbell.com</a>
+          <span data-ko="사업자등록번호 883-56-00979" data-ja="事業者登録番号 883-56-00979" data-zh="营业执照号 883-56-00979">Business reg. no. 883-56-00979</span>
         </div>
       </div>
     </div>
   </div>
 
-  <p class="fine vfoot" data-ko="© 2026 스튜디오 애쉬벨. Ashbell: The Endless Roll과 모든 아트의 저작권은 스튜디오 애쉬벨에 있습니다.">
+  <p class="fine vfoot" data-ko="© 2026 스튜디오 애쉬벨. Ashbell: The Endless Roll과 모든 아트의 저작권은 스튜디오 애쉬벨에 있습니다." data-ja="© 2026 Studio Ashbell. Ashbell: The Endless Roll およびすべてのアートの著作権は Studio Ashbell に帰属します。" data-zh="© 2026 Studio Ashbell. Ashbell: The Endless Roll 及所有美术作品的著作权归 Studio Ashbell 所有。">
     &copy; 2026 Studio Ashbell. Ashbell: The Endless Roll and all artwork &copy; Studio Ashbell. All rights reserved.
   </p>
 </section>
 
 </main>
 
-<script src="assets/js/app.js?v=11" defer></script>
+<script src="assets/js/app.js?v=12" defer></script>
 </body>
 </html>
