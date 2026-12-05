@@ -65,4 +65,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://studioashbell.com/ashbell/privacy/?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://studioashbell.com/ashbell/privacy/"/>
   </url>
+  <url>
+    <loc>https://studioashbell.com/ashbell/support/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://studioashbell.com/ashbell/support/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studioashbell.com/ashbell/support/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studioashbell.com/ashbell/support/"/>
+  </url>
+  <url>
+    <loc>https://studioashbell.com/ashbell/delete-account/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://studioashbell.com/ashbell/delete-account/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studioashbell.com/ashbell/delete-account/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studioashbell.com/ashbell/delete-account/"/>
+  </url>
 </urlset>

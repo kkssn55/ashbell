@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>계정 및 데이터 삭제 — 애쉬벨: The Endless Roll</title>
+<meta name="description" content="애쉬벨: The Endless Roll 계정과 게임 기록을 지우는 방법 — 게임 안에서 바로 지우기, 이메일로 삭제 요청하기 (한국어·English).">
+<link rel="canonical" href="https://studioashbell.com/ashbell/delete-account/">
+<link rel="alternate" hreflang="ko" href="https://studioashbell.com/ashbell/delete-account/">
+<link rel="alternate" hreflang="en" href="https://studioashbell.com/ashbell/delete-account/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://studioashbell.com/ashbell/delete-account/">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/css/legal.css">
+</head>
+<body>
+<header class="top">
+  <a class="top__home" href="../">← Ashbell: The Endless Roll</a>
+  <span class="top__lang"><a href="?lang=ko" data-l="ko">한국어</a> · <a href="?lang=en" data-l="en">English</a></span>
+</header>
+
+<main>
+  <!-- ===================== 한국어 ===================== -->
+  <div class="ko">
+    <h1>계정 및 데이터 삭제</h1>
+    <p class="sub">애쉬벨 · The Endless Roll · 스튜디오 애쉬벨</p>
+    <p class="meta">2026년 12월 6일 기준</p>
+
+    <p>게스트로 플레이하면 진행 기록은 기기 안에만 있어요. Apple 또는 Google로 로그인하면 기록을 여러 기기에서 이어 하도록 로그인 계정(계정 ID · 이메일)이 Firebase Authentication에, 진행 기록이 Cloud Firestore(Google)에 저장돼요. 게임 안에서 지우면 기기와 서버의 기록, 로그인 계정이 함께 지워져요. 앱을 지웠거나 기기를 잃어버렸다면 이메일로 요청해 주세요.</p>
+
+    <div class="step">
+      <p class="kicker">방법 1 · 게임 안에서 바로</p>
+      <h2><span>1</span> 설정에서 모든 기록 지우기</h2>
+      <ol>
+        <li>애쉬벨을 실행해요.</li>
+        <li>로비 위쪽의 톱니바퀴 설정을 눌러요. 등반 중이라면 일시정지 메뉴의 설정에서도 할 수 있어요.</li>
+        <li>맨 아래 모든 기록 지우기를 누르고, 버튼 문구가 「한 번 더 누르면 모든 기록이 지워져요」로 바뀌면 한 번 더 눌러요.</li>
+        <li>기기의 진행 기록 · 해금 기록 · 설정, 서버에 저장된 진행 기록, 로그인 계정이 모두 지워지고 첫 화면으로 돌아가요. 통신이 안 되면 다음에 앱을 켤 때 서버 쪽을 마저 지워요.</li>
+      </ol>
+      <div class="note">
+        <p>앱만 삭제하면 기기 안의 기록은 지워지지만, 서버에 저장된 기록과 로그인 계정은 남아요. 앱을 지운 뒤라면 방법 2로 요청해 주세요.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <p class="kicker">방법 2 · 이메일로 요청</p>
+      <h2><span>2</span> 삭제 요청 보내기</h2>
+      <div class="card">
+        <p class="card__mail"><a href="mailto:contact@studioashbell.com">contact@studioashbell.com</a><button class="copy" type="button" data-copy="contact@studioashbell.com">주소 복사</button></p>
+      </div>
+      <p>아래 양식을 복사해 보내 주세요. 받은 날부터 10일 안에 처리 결과를 답장드려요.</p>
+      <pre id="form-ko">제목: [애쉬벨] 계정 및 데이터 삭제 요청
+로그인 방식: Apple / Google / Google Play 게임즈 / 게스트 중 하나
+로그인에 쓴 이메일 (Apple·Google인 경우):
+사용 기기: 예) Galaxy S24, iPhone 15
+요청 내용: 계정 및 데이터 삭제</pre>
+      <div class="form-row"><button class="copy" type="button" data-copy-target="form-ko">양식 복사</button></div>
+    </div>
+
+    <h2><span>3</span> 지워지는 정보</h2>
+    <ul>
+      <li>로그인 계정 정보 (계정 식별값, 이름, 이메일)</li>
+      <li>게임 진행 기록 (최고 층, 진행 중인 등반, 장비·유물)</li>
+      <li>해금 기록, 도감, 기록실, 도전과제</li>
+      <li>설정값 (소리, 진동 등)</li>
+      <li>서버에 저장된 진행 기록 (Cloud Firestore)</li>
+      <li>로그인 계정 (Firebase Authentication의 계정 ID · 이메일)</li>
+      <li>스튜디오에 보낸 문의 이메일 (요청 시 즉시)</li>
+    </ul>
+
+    <h2><span>4</span> 스튜디오가 지울 수 없는 정보</h2>
+    <ul>
+      <li>결제 내역: Google Play와 App Store가 관련 법령에 따라 보관해요(전자상거래법상 최대 5년). 구매한 영웅은 다시 설치한 뒤 설정의 구매 복원으로 되찾을 수 있어요.</li>
+      <li>광고 관련 정보: Google AdMob이 처리해요. Android 기기 설정 → 개인정보 보호 → 광고에서 광고 ID를 삭제할 수 있어요.</li>
+      <li>기기 백업: Android 백업을 켠 경우 Google 계정 백업에 사본이 있을 수 있어요. Google 계정의 백업 설정에서 지울 수 있어요.</li>
+      <li>Apple·Google 계정 연결: 계정 설정의 「Apple로 로그인」 또는 「Google 계정에 연결된 앱」에서 애쉬벨 연결을 끊을 수 있어요.</li>
+      <li>Google Play 게임즈 기록: Play 게임즈 앱 → 프로필 → 설정에서 애쉬벨 게임 데이터와 연결을 지울 수 있어요.</li>
+    </ul>
+
+    <div class="note">
+      <p>지운 진행 기록은 되살릴 수 없어요. 기기와 서버(Cloud Firestore)의 기록, 로그인 계정이 함께 지워집니다.</p>
+    </div>
+
+    <nav class="pager">
+      <a href="../privacy/">개인정보 처리방침</a>
+      <a href="../support/">고객 지원</a>
+      <a href="../">애쉬벨: The Endless Roll</a>
+    </nav>
+  </div>
+
+  <!-- ===================== English ===================== -->
+  <div class="en">
+    <h1>Account and data deletion</h1>
+    <p class="sub">Ashbell: The Endless Roll · Studio Ashbell</p>
+    <p class="meta">As of 6 December 2026</p>
+
+    <p>As a guest, your progress stays on your device. If you sign in with Apple or Google, your sign-in account (account ID and email) is stored in Firebase Authentication and your progress in Cloud Firestore (Google) so it can follow you across devices. Deleting from inside the game removes the device save, the server save, and the sign-in account together. If you have removed the app or lost the device, please write to us.</p>
+
+    <div class="step">
+      <p class="kicker">Method 1 · in the game</p>
+      <h2><span>1</span> Delete all data in Settings</h2>
+      <ol>
+        <li>Open Ashbell.</li>
+        <li>Press the gear in the lobby. During a climb, the pause menu’s Settings works too.</li>
+        <li>Press Delete all data at the bottom; when the button changes to “Press once more to erase everything”, press it again.</li>
+        <li>Your progress, unlocks, and settings on the device, the save on our server, and the sign-in account are all removed, and the game returns to its first screen. If the connection drops, the server side is finished the next time you open the app.</li>
+      </ol>
+      <div class="note">
+        <p>Deleting the app alone clears the save on the device, but the server save and the sign-in account remain. If you have already removed the app, use Method 2.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <p class="kicker">Method 2 · by email</p>
+      <h2><span>2</span> Send a deletion request</h2>
+      <div class="card">
+        <p class="card__mail"><a href="mailto:contact@studioashbell.com">contact@studioashbell.com</a><button class="copy" type="button" data-copy="contact@studioashbell.com">Copy address</button></p>
+      </div>
+      <p>Copy the form below into your message. We reply with the result within 10 days of receiving it.</p>
+      <pre id="form-en">Subject: [Ashbell] Account and data deletion request
+Sign-in: one of Apple / Google / Google Play Games / Guest
+Email used to sign in (for Apple or Google):
+Device: e.g. Galaxy S24, iPhone 15
+Request: delete my account and data</pre>
+      <div class="form-row"><button class="copy" type="button" data-copy-target="form-en">Copy form</button></div>
+    </div>
+
+    <h2><span>3</span> What is deleted</h2>
+    <ul>
+      <li>sign-in account information (account identifier, name, email address)</li>
+      <li>game progress (highest floor, the climb in progress, gear and relics)</li>
+      <li>unlock records, codex, records room, achievements</li>
+      <li>settings (sound, vibration and so on)</li>
+      <li>the save stored on our server (Cloud Firestore)</li>
+      <li>the sign-in account (account ID and email in Firebase Authentication)</li>
+      <li>support email you sent us (immediately, on request)</li>
+    </ul>
+
+    <h2><span>4</span> What Studio Ashbell cannot delete</h2>
+    <ul>
+      <li>Purchase records: kept by Google Play and the App Store as the law requires (up to 5 years under Korea’s Act on Consumer Protection in Electronic Commerce). Heroes you bought can be restored afterwards with Restore purchases in Settings.</li>
+      <li>Advertising data: processed by Google AdMob. On Android you can delete the advertising ID in Settings → Privacy → Ads.</li>
+      <li>Device backup: if Android backup is on, a copy may sit in your Google account backup. It can be removed in your Google account’s backup settings.</li>
+      <li>Apple / Google account link: you can disconnect Ashbell under “Sign in with Apple” or “Apps connected to your Google Account” in your account settings.</li>
+      <li>Google Play Games data: Play Games app → Profile → Settings lets you delete Ashbell game data and its link.</li>
+    </ul>
+
+    <div class="note">
+      <p>Deleted progress cannot be brought back. The save on your device and on our server (Cloud Firestore), and the sign-in account, are removed together.</p>
+    </div>
+
+    <nav class="pager">
+      <a href="../privacy/">Privacy policy</a>
+      <a href="../support/">Support</a>
+      <a href="../">Ashbell: The Endless Roll</a>
+    </nav>
+  </div>
+</main>
+
+<footer>
+  <p class="ko">개발자 스튜디오 애쉬벨 · 앱 이름 애쉬벨: The Endless Roll · <a href="mailto:contact@studioashbell.com">contact@studioashbell.com</a></p>
+  <p class="en">Studio Ashbell · Ashbell: The Endless Roll · <a href="mailto:contact@studioashbell.com">contact@studioashbell.com</a></p>
+</footer>
+
+<script>
+(function(){
+  var m = location.search.match(/[?&]lang=(ko|en)/);
+  var l = m ? m[1] : ((navigator.language||'').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en');
+  document.documentElement.setAttribute('data-lang', l);
+  document.querySelectorAll('.top__lang a').forEach(function(a){
+    if (a.dataset.l === l) a.setAttribute('aria-current','true');
+  });
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click', function(){
+      var text = b.dataset.copy;
+      if (b.dataset.copyTarget) {
+        var el = document.getElementById(b.dataset.copyTarget);
+        if (el) text = el.textContent;
+      }
+      var done = function(){
+        var was = b.textContent;
+        b.dataset.done = '1';
+        b.textContent = (document.documentElement.getAttribute('data-lang') === 'en') ? 'Copied' : '복사됨';
+        setTimeout(function(){ b.textContent = was; delete b.dataset.done; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function(){});
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
