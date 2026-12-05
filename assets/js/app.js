@@ -27,7 +27,7 @@
   };
 
   var DESCS = {
-    en: '애쉬벨(Ashbell: The Endless Roll)은 스튜디오 애쉬벨의 다크 판타지 주사위 로그라이크 게임. 5층까지 무료 웹 데모를 브라우저에서, iPhone은 TestFlight 베타. 30층·14보스·9영웅·61유물.',
+    en: 'Ashbell: The Endless Roll is a dark-fantasy dice roguelike from Studio Ashbell. Play the first five floors free in your browser; iPhone players can join the TestFlight beta. Six zones, 30 floors, 14 bosses, 9 heroes, 61 relics.',
     ko: '스튜디오 애쉬벨의 다크 판타지 주사위 로그라이크 게임 《애쉬벨: The Endless Roll》. 브라우저에서 5층까지 무료 웹 데모, iPhone은 TestFlight 베타. 여섯 구역 30층, 보스 14종, 영웅 9명, 유물 61종.'
   };
 
