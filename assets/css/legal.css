@@ -1,0 +1,68 @@
+/* Shared look for the legal and help pages: /ashbell/privacy/, /ashbell/support/,
+   /ashbell/delete-account/. Kept apart from style.css so those pages stay light. */
+:root{
+  --bg:#07060a; --bg-2:#0b0910; --ink:#f4eee5; --ink-2:#bdb1b8; --ink-3:#7e727e;
+  --gold:#c9a86a; --line:rgba(201,168,106,.18); --hair:rgba(255,255,255,.07);
+  --sans:"Space Grotesk","Pretendard Variable",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+  font-size:16px; line-height:1.75; font-weight:300; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--gold); text-decoration:none; border-bottom:1px solid rgba(201,168,106,.35)}
+a:hover{color:#eedcb8}
+.top{
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  max-width:860px; margin:0 auto; padding:22px 24px; border-bottom:1px solid var(--hair);
+}
+.top__home{font-size:13px; letter-spacing:.14em; text-transform:uppercase; border:0; color:var(--ink-2)}
+.top__home:hover{color:var(--ink)}
+.top__lang{font-size:12px; letter-spacing:.08em; color:var(--ink-3); border:0}
+.top__lang a{border:0; color:var(--ink-3)}
+.top__lang a[aria-current]{color:var(--gold)}
+main{max-width:860px; margin:0 auto; padding:48px 24px 72px}
+h1{font-size:clamp(26px,4.6vw,38px); font-weight:400; letter-spacing:-.01em; margin:0 0 8px}
+.sub{color:var(--ink-2); font-size:14px; margin:0 0 6px}
+.meta{color:var(--ink-3); font-size:13px; margin:0 0 36px}
+h2{font-size:17px; font-weight:500; letter-spacing:.01em; margin:38px 0 10px; color:var(--ink)}
+h2 span{color:var(--gold); font-weight:400; margin-right:8px}
+h3{font-size:15px; font-weight:500; margin:26px 0 4px; color:var(--ink); letter-spacing:.01em}
+h3 .q{color:var(--gold); font-weight:400; margin-right:8px}
+p{margin:0 0 12px; color:var(--ink-2)}
+ul,ol{margin:0 0 14px; padding-left:18px; color:var(--ink-2)}
+li{margin:0 0 6px}
+strong{color:var(--ink); font-weight:500}
+.card{border:1px solid var(--line); padding:16px 18px; margin:16px 0 20px; background:var(--bg-2)}
+.card p:last-child{margin-bottom:0}
+.card__mail{display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px}
+.card__mail a{font-size:18px; border-bottom:0}
+.copy{
+  font:inherit; font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); background:none; border:1px solid var(--hair); border-radius:2px;
+  padding:5px 10px; cursor:pointer;
+}
+.copy:hover{color:var(--gold); border-color:rgba(201,168,106,.35)}
+.copy[data-done="1"]{color:var(--gold); border-color:rgba(201,168,106,.45)}
+pre{
+  margin:0 0 8px; padding:16px 18px; overflow-x:auto; background:var(--bg-2);
+  border:1px solid var(--line); color:var(--ink-2); font-size:13.5px; line-height:1.7;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+.form-row{display:flex; justify-content:flex-end; margin:0 0 20px}
+table{width:100%; border-collapse:collapse; margin:6px 0 18px; font-size:14px}
+th,td{text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid var(--hair); color:var(--ink-2)}
+th{color:var(--ink); font-weight:500; font-size:13px; letter-spacing:.04em; text-transform:uppercase}
+.step{border-left:1px solid var(--line); padding-left:16px; margin:0 0 18px}
+.step .kicker{font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin:0 0 4px}
+.note{border:1px solid var(--hair); background:rgba(255,255,255,.015); padding:14px 18px; margin:0 0 20px; font-size:14px}
+.note p:last-child{margin-bottom:0}
+.pager{display:flex; flex-wrap:wrap; gap:8px 22px; margin:44px 0 0; padding-top:20px; border-top:1px solid var(--hair); font-size:13px}
+.en{display:none}
+html[data-lang="en"] .en{display:block}
+html[data-lang="en"] .ko{display:none}
+footer{max-width:860px; margin:0 auto; padding:24px; border-top:1px solid var(--hair); color:var(--ink-3); font-size:12px}
+footer p{margin:0; color:var(--ink-3)}
+footer .links{display:flex; flex-wrap:wrap; gap:6px 16px; margin:0 0 8px}
+@media (max-width:560px){ th,td{padding:8px 8px} table{font-size:13px} }
