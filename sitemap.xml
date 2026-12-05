@@ -3,29 +3,57 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://studioashbell.com/ashbell/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://studioashbell.com/ashbell/?lang=en"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://studioashbell.com/ashbell/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://studioashbell.com/ashbell/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://studioashbell.com/ashbell/?lang=zh"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://studioashbell.com/ashbell/"/>
   </url>
   <url>
     <loc>https://studioashbell.com/ashbell/?lang=ko</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://studioashbell.com/ashbell/?lang=en"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://studioashbell.com/ashbell/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://studioashbell.com/ashbell/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://studioashbell.com/ashbell/?lang=zh"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://studioashbell.com/ashbell/"/>
   </url>
   <url>
     <loc>https://studioashbell.com/ashbell/?lang=en</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://studioashbell.com/ashbell/?lang=en"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://studioashbell.com/ashbell/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://studioashbell.com/ashbell/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://studioashbell.com/ashbell/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studioashbell.com/ashbell/"/>
+  </url>
+  <url>
+    <loc>https://studioashbell.com/ashbell/?lang=ja</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studioashbell.com/ashbell/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://studioashbell.com/ashbell/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://studioashbell.com/ashbell/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://studioashbell.com/ashbell/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studioashbell.com/ashbell/"/>
+  </url>
+  <url>
+    <loc>https://studioashbell.com/ashbell/?lang=zh</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studioashbell.com/ashbell/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://studioashbell.com/ashbell/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://studioashbell.com/ashbell/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://studioashbell.com/ashbell/?lang=zh"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://studioashbell.com/ashbell/"/>
   </url>
 </urlset>
