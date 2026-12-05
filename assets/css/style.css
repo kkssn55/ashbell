@@ -276,12 +276,15 @@ html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .tab { letter-spacing: .06em; font
 .topbar__side { display: flex; align-items: center; gap: 20px; flex: 0 0 auto; margin-left: auto; }
 .tabs + .topbar__side { margin-left: 0; }
 
-.lang { display: inline-flex; align-items: center; gap: 6px; }
+.lang { display: inline-flex; align-items: center; gap: 5px; }
+/* each button is named in its own language: English / 한국어 / 日本語 / 中文,
+   so no letter-spacing track (it gaps CJK glyphs apart) and no wrap */
 .lang__btn {
-  font-size: 9.5px;
-  letter-spacing: .16em;
+  font-size: 10px;
+  letter-spacing: .02em;
+  white-space: nowrap;
   color: rgba(244, 238, 229, .58);
-  padding: 4px 2px;
+  padding: 4px 3px;
   transition: color .3s;
 }
 .lang__btn.is-on { color: var(--gold-2); }
@@ -1364,8 +1367,8 @@ html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .zones__name { font-size: 11px; le
   .topbar__side,
   .tabs + .topbar__side { margin-left: auto; gap: 10px; }
   .topbar__cta { display: none; }
-  .lang { gap: 1px; }
-  .lang__btn { padding: 9px 5px; font-size: 9.5px; letter-spacing: .1em; }
+  .lang { gap: 0; }
+  .lang__btn { padding: 9px 4px; font-size: 9.5px; letter-spacing: 0; }
   .lang__sep { display: none; }
 
   /* five tabs sit in the flow directly under the header */
@@ -1622,7 +1625,7 @@ html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .zones__name { font-size: 11px; le
 }
 
 @media (max-width: 480px) {
-  .lang__btn { padding: 9px 4px; font-size: 9px; letter-spacing: .08em; }
+  .lang__btn { padding: 9px 3px; font-size: 9px; letter-spacing: 0; }
   .ov__name { font-size: clamp(48px, 17.4vw, 76px); }
   .cta-row .btn { font-size: 9.5px; padding: 12px 8px; }
   .facts { justify-content: space-between; gap: 4px; }
