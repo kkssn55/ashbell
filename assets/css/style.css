@@ -1655,3 +1655,29 @@ html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .zones__name { font-size: 11px; le
 
 /* the play view's legal line lines up with its narrower grid */
 .view--play .vfoot { max-width: 1040px; }
+
+/* ---------------------------------------------------------------- JA / ZH display title
+   The Korean title is three syllables; アッシュベル is six characters and 艾什贝尔 four,
+   so at the Korean size it wrapped. Each gets its own scale and never breaks. */
+html[lang="ja"] .ov__name,
+html[lang^="zh"] .ov__name { white-space: nowrap; }
+html[lang="ja"] .ov__name { font-size: clamp(40px, min(6.6vw, 9.6vh), 88px); }
+html[lang^="zh"] .ov__name { font-size: clamp(44px, min(8.6vw, 12.5vh), 118px); }
+
+@media (max-width: 900px) {
+  html[lang="ja"] .ov__name { font-size: clamp(38px, 12.4vw, 76px); }
+  html[lang^="zh"] .ov__name { font-size: clamp(42px, 15.2vw, 92px); }
+}
+@media (max-width: 480px) {
+  html[lang="ja"] .ov__name { font-size: clamp(30px, 14vw, 56px); }
+  html[lang^="zh"] .ov__name { font-size: clamp(30px, 15.6vw, 64px); }
+}
+
+/* name lists and the language line hold their words together: with CJK word
+   breaking on, a boss name would be cut in half at the line end */
+html[lang="ja"] .bossindex__roll,
+html[lang^="zh"] .bossindex__roll,
+html[lang="ja"] .bossindex__note,
+html[lang^="zh"] .bossindex__note,
+html[lang="ja"] .ov__fine,
+html[lang^="zh"] .ov__fine { word-break: keep-all; }
