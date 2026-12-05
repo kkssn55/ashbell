@@ -57,7 +57,8 @@ dice modelling anywhere on the page.
 
 ## Language
 
-Four languages: **EN / KO / JA / ZH**, switched at the top of the page and addressable as
+Four languages, each button named in its own language: **ENG / 한국어 / 日本語 / 中文**,
+switched at the top of the page and addressable as
 `?lang=en`, `?lang=ko`, `?lang=ja`, `?lang=zh`. Every translatable node carries `data-ko`,
 `data-ja` and `data-zh`; the English text is the markup itself and is stashed in `data-en`
 on first switch. The page opens in the language the reader's browser asks for: `?lang=`
