@@ -56,4 +56,13 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://studioashbell.com/ashbell/?lang=zh"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://studioashbell.com/ashbell/"/>
   </url>
+  <url>
+    <loc>https://studioashbell.com/ashbell/privacy/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://studioashbell.com/ashbell/privacy/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studioashbell.com/ashbell/privacy/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studioashbell.com/ashbell/privacy/"/>
+  </url>
 </urlset>
