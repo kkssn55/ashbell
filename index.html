@@ -164,6 +164,12 @@
   if (!m) return;
   var lang = m[1].toLowerCase();
   var LOCALES = { en: 'en_US', ko: 'ko_KR', ja: 'ja_JP', zh: 'zh_CN' };
+  /* the runtime titles live in app.js; these two are only so a shared
+     ?lang=ja / ?lang=zh link opens with a card in its own language */
+  var CARDS = {
+    ja: ['アッシュベル: The Endless Roll — ダークファンタジー・ダイスローグライク（無料ウェブ体験版 & iOSベータ）', '神が残したサイコロで、時が止まった三十層の塔を登る。六つの区域、ボス14体、英雄9人。ブラウザで5階まで無料、iPhoneはTestFlightベータ。'],
+    zh: ['艾什贝尔: The Endless Roll — 暗黑幻想骰子 Roguelike（免费网页试玩 & iOS 测试版）', '以神明留下的骰子，登上时间静止的三十层高塔。六个区域、14 位首领、9 位英雄。浏览器中可免费试玩前五层，iPhone 可通过 TestFlight 测试版。']
+  };
   var htmlLang = lang === 'zh' ? 'zh-Hans' : lang;
   var url = 'https://studioashbell.com/ashbell/?lang=' + lang;
   document.documentElement.lang = htmlLang;
@@ -177,6 +183,16 @@
   var others = ['en', 'ko', 'ja', 'zh'].filter(function (v) { return v !== lang; });
   for (var i = 0; i < alts.length; i++) {
     if (i < others.length) alts[i].setAttribute('content', LOCALES[others[i]]);
+  }
+  var card = CARDS[lang];
+  if (card) {
+    document.title = card[0];
+    [['meta[property="og:title"]', card[0]], ['meta[name="twitter:title"]', card[0]],
+     ['meta[property="og:description"]', card[1]], ['meta[name="twitter:description"]', card[1]]
+    ].forEach(function (p) {
+      var el = document.querySelector(p[0]);
+      if (el) el.setAttribute('content', p[1]);
+    });
   }
 })();
 </script>
@@ -313,7 +329,7 @@
         <span class="qcard__thumb"><img src="assets/img/heroes/camilla-360.webp" width="360" height="640" alt=""></span>
         <span class="qcard__text">
           <span class="qcard__num">04</span>
-          <span class="qcard__label" data-ko="플레이 · 소식" data-ja="プレイ · お知らせ" data-zh="游玩 · 消息">Play &amp; press</span>
+          <span class="qcard__label" data-ko="플레이 · 소식" data-ja="プレイ · 情報" data-zh="游玩 · 消息">Play &amp; press</span>
           <span class="qcard__sub" data-ko="데모, 베타, 트레일러" data-ja="デモ、ベータ、トレーラー" data-zh="试玩、测试版、预告片">Demo, beta, trailer</span>
         </span>
         <span class="qcard__arrow" aria-hidden="true">&rarr;</span>
@@ -516,7 +532,7 @@
 
   <div class="bossindex">
     <div class="bossindex__head">
-      <p class="eyebrow" data-ko="탑의 보스" data-ja="塔のボス" data-zh="塔中首领">The tower's bosses</p>
+      <p class="eyebrow" data-ko="탑의 보스" data-ja="塔のボス" data-zh="塔的首领">The tower's bosses</p>
       <span class="bossindex__note" data-ko="구역 보스 여섯 · 시련 보스 일곱 · 그리고 하나" data-ja="区域ボス6体 · 試練ボス7体 · そしてもう1体" data-zh="六位区域首领 · 七位试炼首领 · 还有一位">Six zone bosses &middot; seven trial bosses &middot; and one more</span>
     </div>
     <div class="bossindex__cols">
@@ -541,7 +557,7 @@
 
   <div class="bestiary">
     <div class="bestiary__head">
-      <p class="eyebrow" data-ko="탑의 나머지" data-ja="塔の残り" data-zh="塔中的其余">The rest of the tower</p>
+      <p class="eyebrow" data-ko="탑의 나머지" data-ja="塔のその他" data-zh="塔中的其他">The rest of the tower</p>
       <span class="bestiary__note" data-ko="인게임 스프라이트 · 5프레임" data-ja="ゲーム内スプライト · 5フレーム" data-zh="游戏内精灵图 · 5 帧">In-game sprites &middot; five frames each</span>
     </div>
     <ul class="bestiary__grid">
