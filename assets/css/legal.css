@@ -51,9 +51,11 @@ pre{
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 .form-row{display:flex; justify-content:flex-end; margin:0 0 20px}
-table{width:100%; border-collapse:collapse; margin:6px 0 18px; font-size:14px}
+table{width:100%; border-collapse:collapse; margin:6px 0 18px; font-size:14px; word-break:keep-all; overflow-wrap:anywhere}
 th,td{text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid var(--hair); color:var(--ink-2)}
 th{color:var(--ink); font-weight:500; font-size:13px; letter-spacing:.04em; text-transform:uppercase}
+/* the information table only needs its category column to stay readable */
+.info th:first-child,.info td:first-child{width:112px}
 /* the transfer table has five columns: keep the country column from breaking a word in two */
 .transfer th:nth-child(2),.transfer td:nth-child(2){white-space:nowrap; width:1%}
 .step{border-left:1px solid var(--line); padding-left:16px; margin:28px 0 24px}
