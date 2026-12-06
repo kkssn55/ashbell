@@ -169,6 +169,8 @@ Request: delete my account and data</pre>
   var m = location.search.match(/[?&]lang=(ko|en)/);
   var l = m ? m[1] : ((navigator.language||'').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en');
   document.documentElement.setAttribute('data-lang', l);
+  document.documentElement.setAttribute('lang', l);
+  document.title = (l === 'en') ? 'Account and data deletion — Ashbell: The Endless Roll' : '계정 및 데이터 삭제 — 애쉬벨: The Endless Roll';
   document.querySelectorAll('.top__lang a').forEach(function(a){
     if (a.dataset.l === l) a.setAttribute('aria-current','true');
   });
