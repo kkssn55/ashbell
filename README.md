@@ -35,7 +35,7 @@ between them by URL hash, so back/forward and shared links work.
 | `#heroes` | nine hero portraits with the official class and one-line role (the ninth shown as ???) |
 | `#enemies` | eight bosses (key art + in-game battle sprite), the fourteen-boss roster, and the bestiary strip |
 | `#world` | the three rules of the roll, four floor illustrations, four combat VFX sprites, and the six zones |
-| `#play` | the trailer, the free demo and TestFlight CTAs, store links, press and studio details |
+| `#play` | the trailer, the free demo and App Store CTAs, store links, press and studio details |
 
 Hero names, classes, the nine one-line roles, the boss names, the zone names and the
 world copy are the official KO/EN text. The site makes no claim that the art is
