@@ -1146,8 +1146,8 @@ html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .vfx__title { font-family: var(--k
   margin: 0 0 12px;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 7px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
 }
 .vfx__card {
   display: flex;
@@ -1462,7 +1462,7 @@ html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .zones__name { font-size: 11px; le
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  width: 100%;
+  width: min(100%, 620px);
   max-height: 100%;
 }
 .lb__title {
@@ -1516,6 +1516,7 @@ html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .lb__title { letter-spacing: .06em
   background: #0a0810;
 }
 .lb__bar { display: flex; align-items: center; gap: 16px; }
+.lb__bar[hidden] { display: none; }
 .lb__nav {
   display: grid;
   place-items: center;
@@ -1538,6 +1539,7 @@ body.lb-open { overflow: hidden; }
   .tabs { gap: 12px; }
   .tab { letter-spacing: .16em; font-size: 9px; }
   .enemies { grid-template-columns: minmax(0, 218px) minmax(0, 1fr) minmax(0, 250px); }
+  .vfx__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 1024px) {

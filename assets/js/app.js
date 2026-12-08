@@ -495,6 +495,17 @@
   var inlineScreen = trailer ? trailer.querySelector('.trailer__screen') : null;
   var inlineScreenHTML = inlineScreen ? inlineScreen.innerHTML : '';
 
+  /* the restored markup carries its English labels, so run the same swap over
+     the subtree that setLang runs over the page */
+  function localize(root) {
+    Array.prototype.forEach.call(root.querySelectorAll('[data-ko]'), function (el) {
+      if (!el.hasAttribute('data-en')) el.setAttribute('data-en', el.innerHTML);
+      var v = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-' + lang);
+      if (v === null) v = el.getAttribute('data-en');
+      if (v !== null && el.innerHTML !== v) el.innerHTML = v;
+    });
+  }
+
   function bindInlinePlay() {
     if (!inlineScreen) return;
     var btn = inlineScreen.querySelector('.trailer__play');
@@ -521,10 +532,11 @@
       inlineScreen.classList.remove('is-playing');
       inlineScreen.innerHTML = inlineScreenHTML;
       bindInlinePlay();
+      localize(inlineScreen);
     }
     Array.prototype.forEach.call(document.querySelectorAll('[data-trailer-poster]'), function (img) {
       img.src = posterFor();
-      img.alt = TRAILER_TITLE[lang];
+      if (img.hasAttribute('data-alt-title')) img.alt = TRAILER_TITLE[lang];
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-trailer-dur]'), function (el) {
       el.textContent = t.dur;
