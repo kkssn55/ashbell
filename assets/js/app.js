@@ -116,12 +116,13 @@
     shot: { en: 'In-game screenshot ', ko: '인게임 화면 ', ja: 'ゲーム内画面 ', zh: '游戏内画面 ' }
   };
 
-  /* the launch trailer each language gets, with its running time */
+  /* the launch trailer each language gets, with the running time the player
+     itself shows (YouTube rounds a 45.6s cut down to 0:45) */
   var TRAILERS = {
-    en: { id: 'F3OeuwKuyJU', dur: '0:33' },
-    ko: { id: 'msRau-tAbpg', dur: '0:46' },
+    en: { id: 'F3OeuwKuyJU', dur: '0:34' },
+    ko: { id: 'msRau-tAbpg', dur: '0:45' },
     ja: { id: 'TW7lZmHyfsU', dur: '0:46' },
-    zh: { id: 'i1ISdiUOrtA', dur: '0:46' }
+    zh: { id: 'i1ISdiUOrtA', dur: '0:45' }
   };
 
   /* the six store screenshots, same order in every language */
