@@ -198,6 +198,32 @@ html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .btn { letter-spacing: .06em; font
 .btn--ghost:hover { border-color: rgba(201, 168, 106, .55); color: var(--gold-2); }
 .btn--sm { padding: 10px 16px; font-size: 9.5px; }
 .btn--block { width: 100%; }
+/* a store button for a platform that is not open yet: the same plate as the
+   others, but dimmed to show it is unavailable and carried by a status tag
+   instead of a link — so there is nothing to hover or tap */
+.btn--soon {
+  border-color: rgba(255, 255, 255, .1);
+  background: rgba(255, 255, 255, .015);
+  color: var(--ink-3);
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.btn--soon .btn__soon-name { color: var(--ink-2); }
+.btn--soon .btn__soon-tag {
+  padding: 2px 8px 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--gold);
+  font-size: 8.5px;
+  letter-spacing: .13em;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .btn--soon .btn__soon-tag {
+  font-size: 10px;
+  letter-spacing: .03em;
+}
 .btn__arrow { transition: transform .4s var(--ease); }
 .btn:hover .btn__arrow { transform: translateX(3px); }
 
@@ -1279,15 +1305,7 @@ html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .trailer__cap { letter-spacing: .0
   font-size: 12.5px;
 }
 html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .play__cta .btn--sentence { font-size: 13px; letter-spacing: .01em; }
-.play__soon {
-  margin: 2px 0 0;
-  text-align: center;
-  font-size: 9.5px;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-html:is([lang="ko"],[lang="ja"],[lang^="zh"]) .play__soon { letter-spacing: .03em; font-size: 10.5px; }
+.play__cta .btn--soon { padding: 15px 22px; }
 
 .platforms {
   list-style: none;
@@ -1690,6 +1708,7 @@ body.lb-open { overflow: hidden; }
   .lede { font-size: 13.5px; line-height: 1.66; margin-bottom: 16px; }
   .cta-row { gap: 8px; }
   .cta-row .btn { flex: 1 1 46%; padding: 12px 10px; font-size: 10px; }
+  .cta-row .btn--soon { flex: 1 1 100%; padding: 10px 10px; gap: 8px; }
   .facts {
     margin: 14px 0 10px;
     padding: 0 10px;
