@@ -31,16 +31,22 @@ between them by URL hash, so back/forward and shared links work.
 
 | hash | view |
 | --- | --- |
-| `#overview` | key art, title, CTAs, and four cards into the other views |
+| `#overview` | key art, title, CTAs (free demo, App Store, Google Play coming soon), and four cards into the other views |
 | `#heroes` | nine hero portraits with the official class and one-line role (the ninth shown as ???) |
 | `#enemies` | eight bosses (key art + in-game battle sprite), the fourteen-boss roster, and the bestiary strip |
 | `#world` | the three rules of the roll, four floor illustrations, four combat VFX sprites, and the six zones |
-| `#play` | the trailer, the free demo and App Store CTAs, store links, press and studio details |
+| `#play` | the trailer, the free demo, App Store and Google Play CTAs, store links, press and studio details |
 
 Hero names, classes, the nine one-line roles, the boss names, the zone names and the
 world copy are the official KO/EN text. The site makes no claim that the art is
 hand-made; the copy says only what is true — six zones, thirty floors, and an effect
 of its own for every skill.
+
+The store row carries the App Store link and, until the Play production release is
+public, a `.btn--soon` plate for Google Play: the same shape as a button, dimmed and
+not a link, with a status tag (출시 예정 / Coming Soon / 近日公開 / 即将上线). When the
+Play page goes live, make that plate an `<a href="https://play.google.com/store/apps/details?id=com.studioashbell.endlessroll">`
+and drop the tag.
 
 `assets/js/app.js` reads the hash, shows that section, marks the matching tab, sets
 `document.title` per view and language, and moves focus to the view.
