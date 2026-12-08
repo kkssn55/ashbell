@@ -60,7 +60,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=66">
+<link rel="stylesheet" href="assets/css/style.css?v=67">
 <script>document.documentElement.classList.add('js');</script>
 
 <script type="application/ld+json">
@@ -96,11 +96,11 @@
   },
   "trailer": {
     "@type": "VideoObject",
-    "name": "Ashbell: The Endless Roll — Official Gameplay Trailer",
-    "description": "Official gameplay trailer for Ashbell: The Endless Roll.",
+    "name": "Ashbell: The Endless Roll — Official Launch Trailer",
+    "description": "Official launch trailer for Ashbell: The Endless Roll.",
     "thumbnailUrl": "https://i.ytimg.com/vi/F3OeuwKuyJU/maxresdefault.jpg",
     "uploadDate": "2026-12-03T00:00:00+09:00",
-    "duration": "PT1M4S",
+    "duration": "PT33S",
     "embedUrl": "https://www.youtube.com/embed/F3OeuwKuyJU",
     "contentUrl": "https://www.youtube.com/watch?v=F3OeuwKuyJU"
   },
@@ -299,6 +299,16 @@
       </p>
     </div>
 
+    <div class="ov__side">
+    <button class="ovtrailer" type="button" data-trailer-open>
+      <span class="ovtrailer__poster"><img src="assets/img/trailer/en.webp" width="540" height="960" alt="" loading="lazy" decoding="async" data-trailer-poster></span>
+      <span class="ovtrailer__text">
+        <span class="ovtrailer__label" data-ko="공식 트레일러" data-ja="公式トレーラー" data-zh="官方预告片">Official trailer</span>
+        <span class="ovtrailer__dur"><span data-trailer-dur>0:33</span><span data-ko=" · 재생" data-ja=" · 再生" data-zh=" · 播放"> · Play</span></span>
+      </span>
+      <span class="ovtrailer__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></span>
+    </button>
+
     <nav class="qcards" aria-label="Sections" data-alabel="Sections">
       <a class="qcard" href="#heroes">
         <span class="qcard__thumb"><img src="assets/img/heroes/isel-360.webp" width="360" height="640" alt=""></span>
@@ -337,7 +347,23 @@
         <span class="qcard__arrow" aria-hidden="true">&rarr;</span>
       </a>
     </nav>
+    </div>
   </div>
+
+  <section class="ovshots" aria-label="In-game screenshots" data-alabel="In-game screenshots">
+    <div class="ovshots__head">
+      <p class="eyebrow eyebrow--rule" data-ko="인게임 화면" data-ja="ゲーム内画面" data-zh="游戏内画面">In-game screens</p>
+      <span class="ovshots__note" data-ko="눌러서 크게 · 6장" data-ja="タップで拡大 · 6枚" data-zh="点击放大 · 6 张">Tap to enlarge &middot; six</span>
+    </div>
+    <ul class="ovshots__rail">
+      <li><button class="shot" type="button" data-shot="1"><img src="assets/img/screens/en-01_dice.webp" width="720" height="1564" alt="" loading="lazy" decoding="async"></button></li>
+      <li><button class="shot" type="button" data-shot="2"><img src="assets/img/screens/en-02_boss.webp" width="720" height="1564" alt="" loading="lazy" decoding="async"></button></li>
+      <li><button class="shot" type="button" data-shot="3"><img src="assets/img/screens/en-03_heroes.webp" width="720" height="1564" alt="" loading="lazy" decoding="async"></button></li>
+      <li><button class="shot" type="button" data-shot="4"><img src="assets/img/screens/en-04_ult.webp" width="720" height="1564" alt="" loading="lazy" decoding="async"></button></li>
+      <li><button class="shot" type="button" data-shot="5"><img src="assets/img/screens/en-05_boon.webp" width="720" height="1564" alt="" loading="lazy" decoding="async"></button></li>
+      <li><button class="shot" type="button" data-shot="6"><img src="assets/img/screens/en-06_story.webp" width="720" height="1564" alt="" loading="lazy" decoding="async"></button></li>
+    </ul>
+  </section>
 </section>
 
 <!-- ================================================================ HEROES -->
@@ -654,24 +680,64 @@
       </div>
       <ul class="vfx__grid">
         <li class="vfx__card">
-          <span class="vfx__spr" style="background-image:url('assets/img/vfx/clash-crit.webp');--ratio:224/196"></span>
+          <span class="vfx__spr" style="background-image:url('assets/img/vfx/clash-crit.webp');--frames:6;--dur:.64s"></span>
           <span class="vfx__label" data-ko="치명타" data-ja="クリティカル" data-zh="暴击">Critical</span>
           <span class="vfx__sub" data-ko="근접 · 격돌" data-ja="近接 · 激突" data-zh="近战 · 交锋">Melee &middot; clash</span>
         </li>
         <li class="vfx__card">
-          <span class="vfx__spr" style="background-image:url('assets/img/vfx/execu-execute.webp');--ratio:226/212"></span>
+          <span class="vfx__spr" style="background-image:url('assets/img/vfx/sword-fate.webp');--frames:6;--dur:.94s"></span>
+          <span class="vfx__label" data-ko="운명 베기" data-ja="運命斬り" data-zh="命运斩">Fate Slash</span>
+          <span class="vfx__sub" data-ko="세린의 기술" data-ja="セリンの技" data-zh="赛琳的技能">Serin's art</span>
+        </li>
+        <li class="vfx__card">
+          <span class="vfx__spr" style="background-image:url('assets/img/vfx/execu-execute.webp');--frames:6;--dur:.94s"></span>
           <span class="vfx__label" data-ko="처형" data-ja="処刑" data-zh="处决">Execution</span>
           <span class="vfx__sub" data-ko="처형인의 기술" data-ja="処刑人の技" data-zh="处刑人的技能">The executioner's art</span>
         </li>
         <li class="vfx__card">
-          <span class="vfx__spr" style="background-image:url('assets/img/vfx/gatekeeper-lantern.webp');--ratio:211/225"></span>
+          <span class="vfx__spr" style="background-image:url('assets/img/vfx/gatekeeper-lantern.webp');--frames:6;--dur:.94s"></span>
           <span class="vfx__label" data-ko="등불" data-ja="灯火" data-zh="提灯">Lantern</span>
           <span class="vfx__sub" data-ko="문지기의 기술" data-ja="門番の技" data-zh="守门人的技能">The gatekeeper's art</span>
         </li>
         <li class="vfx__card">
-          <span class="vfx__spr" style="background-image:url('assets/img/vfx/bsaint-prayer.webp');--ratio:228/195"></span>
+          <span class="vfx__spr" style="background-image:url('assets/img/vfx/hex-drain.webp');--frames:6;--dur:.77s"></span>
+          <span class="vfx__label" data-ko="생명 착취" data-ja="生命搾取" data-zh="生命汲取">Life Drain</span>
+          <span class="vfx__sub" data-ko="노엘의 기술" data-ja="ノエルの技" data-zh="诺埃尔的技能">Noel's art</span>
+        </li>
+        <li class="vfx__card">
+          <span class="vfx__spr" style="background-image:url('assets/img/vfx/saint-angel.webp');--frames:6;--dur:.94s"></span>
+          <span class="vfx__label" data-ko="응답 · 천사" data-ja="応答 · 天使" data-zh="回应 · 天使">Answer &middot; Angel</span>
+          <span class="vfx__sub" data-ko="루시아의 기술" data-ja="ルシアの技" data-zh="露西娅的技能">Lucia's art</span>
+        </li>
+        <li class="vfx__card">
+          <span class="vfx__spr" style="background-image:url('assets/img/vfx/bsaint-prayer.webp');--frames:6;--dur:.94s"></span>
           <span class="vfx__label" data-ko="기도" data-ja="祈り" data-zh="祈祷">Prayer</span>
           <span class="vfx__sub" data-ko="살육의 성녀의 기술" data-ja="殺戮の聖女の技" data-zh="杀戮圣女的技能">The saint of slaughter's art</span>
+        </li>
+        <li class="vfx__card">
+          <span class="vfx__spr" style="background-image:url('assets/img/vfx/maw-swallow.webp');--frames:6;--dur:.94s"></span>
+          <span class="vfx__label" data-ko="삼키기" data-ja="呑み込み" data-zh="吞噬">Swallow</span>
+          <span class="vfx__sub" data-ko="만개한 아가리의 기술" data-ja="満開の顎の技" data-zh="盛放之口的技能">The blooming maw's art</span>
+        </li>
+        <li class="vfx__card">
+          <span class="vfx__spr" style="background-image:url('assets/img/vfx/eyeless-eclipse.webp');--frames:6;--dur:.94s"></span>
+          <span class="vfx__label" data-ko="일식" data-ja="日食" data-zh="日食">Eclipse</span>
+          <span class="vfx__sub" data-ko="거짓 태양의 기술" data-ja="偽りの太陽の技" data-zh="虚假太阳的技能">The false sun's art</span>
+        </li>
+        <li class="vfx__card">
+          <span class="vfx__spr" style="background-image:url('assets/img/vfx/lich-hundred.webp');--frames:6;--dur:.94s"></span>
+          <span class="vfx__label" data-ko="백 번째 죽음" data-ja="百度目の死" data-zh="第一百次死亡">The Hundredth Death</span>
+          <span class="vfx__sub" data-ko="불멸왕의 기술" data-ja="不滅王の技" data-zh="不灭王的技能">The immortal king's art</span>
+        </li>
+        <li class="vfx__card">
+          <span class="vfx__spr" style="background-image:url('assets/img/vfx/clockkeeper-rewind.webp');--frames:6;--dur:.6s"></span>
+          <span class="vfx__label" data-ko="되감기" data-ja="巻き戻し" data-zh="倒带">Rewind</span>
+          <span class="vfx__sub" data-ko="시계지기의 기술" data-ja="時計守の技" data-zh="守钟人的技能">The clockkeeper's art</span>
+        </li>
+        <li class="vfx__card">
+          <span class="vfx__spr" style="background-image:url('assets/img/vfx/chronos-stop.webp');--frames:6;--dur:.94s"></span>
+          <span class="vfx__label" data-ko="시간 정지" data-ja="時間停止" data-zh="时间停止">Time Stop</span>
+          <span class="vfx__sub" data-ko="시간을 먹는 자의 기술" data-ja="時を喰らう者の技" data-zh="噬时者的技能">The time-eater's art</span>
         </li>
       </ul>
       <p class="fine" data-ko="위 효과는 모두 게임 안에서 실시간으로 재생되는 스프라이트입니다." data-ja="上のエフェクトはすべて、ゲーム内でリアルタイムに再生されるスプライトです。" data-zh="以上特效全部是游戏内实时播放的精灵图。">
@@ -687,15 +753,15 @@
   <header class="vhead">
     <p class="eyebrow eyebrow--rule" data-ko="04 — 플레이와 소식" data-ja="04 — プレイとお知らせ" data-zh="04 — 游玩与消息">04 &mdash; Play &amp; press</p>
     <h2 class="h2" data-ko="탑은 열려 있다." data-ja="塔は開いている。" data-zh="塔已开启。">The tower is open.</h2>
-    <p class="sub" data-ko="브라우저에서 바로, 5층까지 무료. iPhone은 App Store에서. 트레일러는 1분 남짓." data-ja="ブラウザですぐ、5階まで無料。iPhoneはApp Storeで配信中。トレーラーは一分少々。" data-zh="直接在浏览器中游玩，前五层免费。iPhone 已在 App Store 上架。预告片一分多钟。">
-      In your browser right now, free to floor five. On iPhone, it is on the App Store. The trailer runs a little over a minute.
+    <p class="sub" data-ko="브라우저에서 바로, 5층까지 무료. iPhone은 App Store에서." data-ja="ブラウザですぐ、5階まで無料。iPhoneはApp Storeで配信中。" data-zh="直接在浏览器中游玩，前五层免费。iPhone 已在 App Store 上架。">
+      In your browser right now, free to floor five. On iPhone, it is on the App Store.
     </p>
   </header>
 
   <div class="play">
-    <figure class="trailer" id="trailerPhone" data-yt="F3OeuwKuyJU">
+    <figure class="trailer" id="trailerPhone" data-trailer>
       <div class="trailer__screen">
-        <img class="trailer__poster" src="https://i.ytimg.com/vi/F3OeuwKuyJU/maxresdefault.jpg" width="1080" height="1920" alt="Ashbell: The Endless Roll — official gameplay trailer" loading="lazy">
+        <img class="trailer__poster" src="assets/img/trailer/en.webp" width="540" height="960" alt="Ashbell: The Endless Roll — official launch trailer" loading="lazy" data-trailer-poster>
         <button class="trailer__play" type="button">
           <span class="trailer__play-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
@@ -703,7 +769,7 @@
           <span data-ko="트레일러 보기" data-ja="トレーラーを見る" data-zh="观看预告片">Watch the trailer</span>
         </button>
       </div>
-      <figcaption class="trailer__cap"><span data-ko="공식 플레이 트레일러" data-ja="公式プレイトレーラー" data-zh="官方游玩预告片">Official gameplay trailer</span><span aria-hidden="true">&middot;</span><span>1:04</span></figcaption>
+      <figcaption class="trailer__cap"><span data-ko="공식 런치 트레일러" data-ja="公式ローンチトレーラー" data-zh="官方上线预告片">Official launch trailer</span><span aria-hidden="true">&middot;</span><span data-trailer-dur>0:33</span></figcaption>
     </figure>
 
     <div class="play__side">
@@ -753,6 +819,26 @@
 
 </main>
 
-<script src="assets/js/app.js?v=13" defer></script>
+<script src="assets/js/app.js?v=14" defer></script>
+
+<div class="lb" id="lightbox" hidden>
+  <div class="lb__shade" data-lb-close></div>
+  <div class="lb__dialog" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <h2 class="lb__title" id="lbTitle"></h2>
+    <button class="lb__close" type="button" data-lb-close aria-label="Close">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <div class="lb__stage" id="lbStage"></div>
+    <div class="lb__bar" id="lbBar" hidden>
+      <button class="lb__nav lb__nav--prev" type="button" data-lb-step="-1" aria-label="Previous">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="lb__count" id="lbCount"></span>
+      <button class="lb__nav lb__nav--next" type="button" data-lb-step="1" aria-label="Next">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
 </body>
 </html>

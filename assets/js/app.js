@@ -62,7 +62,8 @@
       'Play and press': 'Play and press',
       'Nine heroes': 'Nine heroes',
       'Bosses': 'Bosses',
-      'Floors': 'Floors'
+      'Floors': 'Floors',
+      'In-game screenshots': 'In-game screenshots'
     },
     ko: {
       'Ashbell — overview': '애쉬벨 — 개요',
@@ -75,7 +76,8 @@
       'Play and press': '플레이와 소식',
       'Nine heroes': '영웅 아홉',
       'Bosses': '보스',
-      'Floors': '층'
+      'Floors': '층',
+      'In-game screenshots': '인게임 화면'
     },
     ja: {
       'Ashbell — overview': 'アッシュベル — 概要',
@@ -88,7 +90,8 @@
       'Play and press': 'プレイとお知らせ',
       'Nine heroes': '九人の英雄',
       'Bosses': 'ボス',
-      'Floors': '階'
+      'Floors': '階',
+      'In-game screenshots': 'ゲーム内画面'
     },
     zh: {
       'Ashbell — overview': '艾什贝尔 — 概览',
@@ -101,21 +104,41 @@
       'Play and press': '游玩与消息',
       'Nine heroes': '九位英雄',
       'Bosses': '首领',
-      'Floors': '层'
+      'Floors': '层',
+      'In-game screenshots': '游戏内画面'
     }
   };
 
   var ALT = {
     hero: { en: ' — Ashbell hero art', ko: ' — 애쉬벨 영웅 원화', ja: ' — アッシュベル 英雄イラスト', zh: ' — 艾什贝尔 英雄原画' },
     boss: { en: ' — Ashbell boss art', ko: ' — 애쉬벨 보스 원화', ja: ' — アッシュベル ボスイラスト', zh: ' — 艾什贝尔 首领原画' },
-    floor: { en: 'Ashbell floor art — ', ko: '애쉬벨 층 원화 — ', ja: 'アッシュベル 階イラスト — ', zh: '艾什贝尔 层原画 — ' }
+    floor: { en: 'Ashbell floor art — ', ko: '애쉬벨 층 원화 — ', ja: 'アッシュベル 階イラスト — ', zh: '艾什贝尔 层原画 — ' },
+    shot: { en: 'In-game screenshot ', ko: '인게임 화면 ', ja: 'ゲーム内画面 ', zh: '游戏内画面 ' }
+  };
+
+  /* the launch trailer each language gets, with its running time */
+  var TRAILERS = {
+    en: { id: 'F3OeuwKuyJU', dur: '0:33' },
+    ko: { id: 'msRau-tAbpg', dur: '0:46' },
+    ja: { id: 'TW7lZmHyfsU', dur: '0:46' },
+    zh: { id: 'i1ISdiUOrtA', dur: '0:46' }
+  };
+
+  /* the six store screenshots, same order in every language */
+  var SHOTS = ['01_dice', '02_boss', '03_heroes', '04_ult', '05_boon', '06_story'];
+
+  var SHOT_TITLE = {
+    en: 'In-game screens',
+    ko: '인게임 화면',
+    ja: 'ゲーム内画面',
+    zh: '游戏内画面'
   };
 
   var TRAILER_TITLE = {
-    en: 'Ashbell: The Endless Roll — Official Gameplay Trailer',
-    ko: '애쉬벨: The Endless Roll — 공식 게임플레이 트레일러',
-    ja: 'アッシュベル: The Endless Roll — 公式ゲームプレイトレーラー',
-    zh: '艾什贝尔: The Endless Roll — 官方玩法预告片'
+    en: 'Ashbell: The Endless Roll — Official launch trailer',
+    ko: '애쉬벨: The Endless Roll — 공식 런치 트레일러',
+    ja: 'アッシュベル: The Endless Roll — 公式ローンチトレーラー',
+    zh: '艾什贝尔: The Endless Roll — 官方上线预告片'
   };
 
   /* ------------------------------------------------------------ language */
@@ -200,6 +223,8 @@
     if (descTag) descTag.setAttribute('content', DESCS[lang]);
     document.title = TITLES[lang][viewFromHash()];
     applyLabels();
+    applyTrailer();
+    applyShots();
 
     if (persist) {
       try { localStorage.setItem(KEY, lang); } catch (e) {}
@@ -455,25 +480,198 @@
     tab.addEventListener('click', function () { selectFloor(tab); });
   });
 
-  /* ------------------------------------------------------------ trailer */
+  /* ------------------------------------------------------------ trailer
+     Each language plays its own launch trailer: Korean, Japanese and Chinese
+     have a 46-second vertical cut, English a 33-second one. */
+  function trailerFor() {
+    return TRAILERS[lang] || TRAILERS.en;
+  }
+
+  function posterFor() {
+    return 'assets/img/trailer/' + (TRAILERS[lang] ? lang : 'en') + '.webp';
+  }
+
   var trailer = document.getElementById('trailerPhone');
-  if (trailer) {
-    var playBtn = trailer.querySelector('.trailer__play');
-    if (playBtn) {
-      playBtn.addEventListener('click', function () {
-        var id = trailer.getAttribute('data-yt');
-        var screen = trailer.querySelector('.trailer__screen');
-        var frame = document.createElement('iframe');
-        frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
-        frame.title = TRAILER_TITLE[lang];
-        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-        frame.referrerPolicy = 'strict-origin-when-cross-origin';
-        frame.allowFullscreen = true;
-        screen.innerHTML = '';
-        screen.appendChild(frame);
-      });
+  var inlineScreen = trailer ? trailer.querySelector('.trailer__screen') : null;
+  var inlineScreenHTML = inlineScreen ? inlineScreen.innerHTML : '';
+
+  function bindInlinePlay() {
+    if (!inlineScreen) return;
+    var btn = inlineScreen.querySelector('.trailer__play');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var t = trailerFor();
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + t.id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+      frame.title = TRAILER_TITLE[lang];
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.allowFullscreen = true;
+      inlineScreen.classList.add('is-playing');
+      inlineScreen.innerHTML = '';
+      inlineScreen.appendChild(frame);
+    });
+  }
+
+  function applyTrailer() {
+    var t = trailerFor();
+    /* a trailer already playing is put back to its poster so the language
+       switch does not leave the wrong cut sitting in the frame */
+    if (inlineScreen && inlineScreen.classList.contains('is-playing')) {
+      inlineScreen.classList.remove('is-playing');
+      inlineScreen.innerHTML = inlineScreenHTML;
+      bindInlinePlay();
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-trailer-poster]'), function (img) {
+      img.src = posterFor();
+      img.alt = TRAILER_TITLE[lang];
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-trailer-dur]'), function (el) {
+      el.textContent = t.dur;
+    });
+    if (lbMode === 'video') lbTitle.textContent = TRAILER_TITLE[lang];
+  }
+
+  /* ------------------------------------------------------------ screenshots */
+  function shotSrc(n) {
+    return 'assets/img/screens/' + (TRAILERS[lang] ? lang : 'en') + '-' + SHOTS[n - 1] + '.webp';
+  }
+
+  var shotButtons = Array.prototype.slice.call(document.querySelectorAll('[data-shot]'));
+
+  function applyShots() {
+    shotButtons.forEach(function (btn) {
+      var n = parseInt(btn.getAttribute('data-shot'), 10);
+      var img = btn.querySelector('img');
+      var label = ALT.shot[lang] + n;
+      if (img) {
+        img.src = shotSrc(n);
+        img.alt = label;
+      }
+      btn.setAttribute('aria-label', label);
+    });
+    if (lbMode === 'shot') {
+      lbTitle.textContent = SHOT_TITLE[lang];
+      renderShot();
     }
   }
+
+  /* ------------------------------------------------------------ lightbox */
+  var lb = document.getElementById('lightbox');
+  var lbStage = document.getElementById('lbStage');
+  var lbTitle = document.getElementById('lbTitle');
+  var lbBar = document.getElementById('lbBar');
+  var lbCount = document.getElementById('lbCount');
+  var lbClose = lb ? lb.querySelector('.lb__close') : null;
+  var lbMode = null;
+  var shotIndex = 1;
+  var lastFocus = null;
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  }
+
+  function openLb() {
+    if (!lb) return;
+    lb.hidden = false;
+    document.body.classList.add('lb-open');
+    if (lbClose) lbClose.focus();
+  }
+
+  function closeLb() {
+    if (!lb || lb.hidden) return;
+    lbStage.innerHTML = '';
+    lb.hidden = true;
+    lbMode = null;
+    document.body.classList.remove('lb-open');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  function openTrailerModal(trigger) {
+    if (!lb) return;
+    var t = trailerFor();
+    lastFocus = trigger || document.activeElement;
+    lbMode = 'video';
+    lb.classList.add('is-video');
+    lbBar.hidden = true;
+    lbTitle.textContent = TRAILER_TITLE[lang];
+    lbStage.innerHTML =
+      '<div class="lb__video"><iframe src="https://www.youtube-nocookie.com/embed/' + t.id +
+      '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="' + esc(TRAILER_TITLE[lang]) +
+      '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"' +
+      ' referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>';
+    openLb();
+  }
+
+  function renderShot() {
+    lbStage.innerHTML = '<img class="lb__img" src="' + shotSrc(shotIndex) + '" width="720" height="1564" alt="' +
+      esc(ALT.shot[lang] + shotIndex) + '">';
+    lbCount.textContent = ('0' + shotIndex) + ' / 0' + SHOTS.length;
+    [shotIndex + 1, shotIndex - 1].forEach(function (n) {
+      var j = ((n - 1 + SHOTS.length) % SHOTS.length) + 1;
+      var i = new Image();
+      i.src = shotSrc(j);
+    });
+  }
+
+  function openShot(n, trigger) {
+    if (!lb) return;
+    lastFocus = trigger || document.activeElement;
+    lbMode = 'shot';
+    lb.classList.remove('is-video');
+    lbBar.hidden = false;
+    lbTitle.textContent = SHOT_TITLE[lang];
+    shotIndex = Math.min(Math.max(n, 1), SHOTS.length);
+    renderShot();
+    openLb();
+  }
+
+  function stepShot(d) {
+    shotIndex = ((shotIndex - 1 + d + SHOTS.length) % SHOTS.length) + 1;
+    renderShot();
+  }
+
+  if (lb) {
+    Array.prototype.forEach.call(lb.querySelectorAll('[data-lb-close]'), function (el) {
+      el.addEventListener('click', closeLb);
+    });
+    Array.prototype.forEach.call(lb.querySelectorAll('[data-lb-step]'), function (btn) {
+      btn.addEventListener('click', function () {
+        if (lbMode === 'shot') stepShot(parseInt(btn.getAttribute('data-lb-step'), 10));
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeLb(); }
+      else if (lbMode === 'shot' && e.key === 'ArrowLeft') { e.preventDefault(); stepShot(-1); }
+      else if (lbMode === 'shot' && e.key === 'ArrowRight') { e.preventDefault(); stepShot(1); }
+    });
+    /* swipe between screenshots on a phone */
+    var swX = null, swY = null;
+    lbStage.addEventListener('touchstart', function (e) {
+      if (lbMode !== 'shot' || !e.touches.length) return;
+      swX = e.touches[0].clientX; swY = e.touches[0].clientY;
+    }, { passive: true });
+    lbStage.addEventListener('touchend', function (e) {
+      if (lbMode !== 'shot' || swX === null || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - swX;
+      var dy = e.changedTouches[0].clientY - swY;
+      swX = null; swY = null;
+      if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy)) stepShot(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
+
+  shotButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      openShot(parseInt(btn.getAttribute('data-shot'), 10), btn);
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-trailer-open]'), function (btn) {
+    btn.addEventListener('click', function () { openTrailerModal(btn); });
+  });
+
+  bindInlinePlay();
 
   /* ------------------------------------------------------------ warm the pickers
      Images inside hidden views start loading only when the view opens, so the
