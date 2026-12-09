@@ -34,8 +34,7 @@ var LANG = q.get('lang') || 'en';
 var VIEW = q.get('view') || '';
 var CB = String(Date.now());
 document.querySelectorAll('iframe').forEach(function (f) {
-  var src = f.getAttribute('src').replace(/&cb=[^&]*/, '');
-  f.setAttribute('src', src.replace(/lang=[^&#]*/, 'lang=' + LANG) + (VIEW ? '#' + VIEW : '') + '&cb=' + CB);
+  f.setAttribute('src', '../index.html?lang=' + LANG + '&cb=' + CB + (VIEW ? '#' + VIEW : ''));
 });
 var frames = { 390: document.getElementById('f390'), 360: document.getElementById('f360') };
 
