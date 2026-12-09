@@ -54,13 +54,14 @@
 <link rel="icon" href="assets/img/favicon.svg?v=3" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-64.png?v=3" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=3" sizes="180x180">
-<link rel="preload" as="image" href="assets/img/key/hero-9x16.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/key/hero-16x9.webp" media="(min-width: 769px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/key/hero-9x16.webp" media="(max-width: 768px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=73">
+<link rel="stylesheet" href="assets/css/style.css?v=74">
 <script>document.documentElement.classList.add('js');</script>
 
 <script type="application/ld+json">
@@ -263,55 +264,63 @@
 <section class="view view--overview is-on" id="overview" data-title="Ashbell: The Endless Roll — free web demo &amp; iOS on the App Store" tabindex="-1" aria-label="Overview" data-alabel="Overview">
 
   <div class="hero">
-    <figure class="hero__art">
-      <img src="assets/img/key/hero-9x16.webp" width="1080" height="1920" alt="" fetchpriority="high" decoding="async">
-      <figcaption class="hero__plate" data-ko="키 비주얼 · 애쉬벨 탑" data-ja="キービジュアル · アッシュベルの塔" data-zh="主视觉 · 艾什贝尔之塔">Key visual &middot; the tower</figcaption>
+    <div class="hero__frame">
+      <div class="hero__head">
+        <div class="hero__copy">
+          <p class="hero__eyebrow"><span class="rule" aria-hidden="true"></span><span data-ko="다크 판타지 주사위 로그라이크" data-ja="ダークファンタジー・ダイスローグライク" data-zh="暗黑幻想骰子 Roguelike">A dark-fantasy dice roguelike</span></p>
 
-      <button class="ovtrailer" type="button" data-trailer-open>
-        <span class="ovtrailer__poster"><img src="assets/img/trailer/en.webp" width="540" height="960" alt="" loading="lazy" decoding="async" data-trailer-poster></span>
-        <span class="ovtrailer__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></span>
-        <span class="ovtrailer__text">
-          <span class="ovtrailer__label" data-ko="공식 트레일러" data-ja="公式トレーラー" data-zh="官方预告片">Official trailer</span>
-          <span class="ovtrailer__dur"><span data-trailer-dur>0:34</span><span data-ko=" · 재생" data-ja=" · 再生" data-zh=" · 播放"> · Play</span></span>
-        </span>
-      </button>
-    </figure>
+          <h1 class="hero__title">
+            <span class="hero__name" data-ko="애쉬벨" data-ja="アッシュベル" data-zh="艾什贝尔">Ashbell</span>
+            <span class="hero__sub">The Endless Roll</span>
+          </h1>
 
-    <div class="hero__copy">
-      <p class="hero__eyebrow"><span class="rule" aria-hidden="true"></span><span data-ko="다크 판타지 주사위 로그라이크" data-ja="ダークファンタジー・ダイスローグライク" data-zh="暗黑幻想骰子 Roguelike">A dark-fantasy dice roguelike</span></p>
+          <p class="hero__tag" data-ko="주사위 두 개로, 운명을 굴린다" data-ja="二つの賽で、運命を転がす" data-zh="两枚骰子，掷出命运">Two dice. Roll your fate.</p>
+        </div>
 
-      <h1 class="hero__title">
-        <span class="hero__name" data-ko="애쉬벨" data-ja="アッシュベル" data-zh="艾什贝尔">Ashbell</span>
-        <span class="hero__sub">The Endless Roll</span>
-      </h1>
+        <div class="hero__aside">
+          <p class="hero__lede" data-ko="신이 남기고 간 주사위. 시간이 멈춘 서른 층의 탑을 넷의 영웅과 12면체 주사위 두 개로 오른다. 대가는 나중에 치른다." data-ja="神が残していったサイコロ。時が止まった三十層の塔を、四人の英雄と十二面体のサイコロ二つで登る。代償はあとで払う。" data-zh="神明留下的骰子。以四位英雄和两枚十二面骰，登上时间静止的三十层高塔。代价，稍后偿还。">
+            A god left its dice behind. Climb a thirty-floor tower where time has stopped, with four heroes, two twelve-sided dice, and a bargain that comes due later.
+          </p>
 
-      <p class="hero__tag" data-ko="주사위 두 개로, 운명을 굴린다" data-ja="二つの賽で、運命を転がす" data-zh="两枚骰子，掷出命运">Two dice. Roll your fate.</p>
+          <div class="cta-row">
+            <a class="btn btn--primary" href="https://ashbellglobaldemo.vercel.app" target="_blank" rel="noopener" data-demo>
+              <span data-ko="무료 체험판" data-ja="無料体験版" data-zh="免费试玩版">Play free demo</span>
+              <svg class="btn__arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="https://apps.apple.com/app/id6833347650" target="_blank" rel="noopener" data-ko="iOS &middot; App Store" data-ja="iOS · App Store" data-zh="iOS · App Store">App Store &middot; iOS</a>
+            <span class="btn btn--soon"><span class="btn__soon-name">Google Play</span><span class="btn__soon-tag" data-ko="출시 예정" data-ja="近日公開" data-zh="即将上线">Coming Soon</span></span>
+          </div>
 
-      <p class="hero__lede" data-ko="신이 남기고 간 주사위. 시간이 멈춘 서른 층의 탑을 넷의 영웅과 12면체 주사위 두 개로 오른다. 대가는 나중에 치른다." data-ja="神が残していったサイコロ。時が止まった三十層の塔を、四人の英雄と十二面体のサイコロ二つで登る。代償はあとで払う。" data-zh="神明留下的骰子。以四位英雄和两枚十二面骰，登上时间静止的三十层高塔。代价，稍后偿还。">
-        A god left its dice behind. Climb a thirty-floor tower where time has stopped, with four heroes, two twelve-sided dice, and a bargain that comes due later.
-      </p>
-
-      <div class="cta-row">
-        <a class="btn btn--primary" href="https://ashbellglobaldemo.vercel.app" target="_blank" rel="noopener" data-demo>
-          <span data-ko="무료 체험판" data-ja="無料体験版" data-zh="免费试玩版">Play free demo</span>
-          <svg class="btn__arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a class="btn btn--ghost" href="https://apps.apple.com/app/id6833347650" target="_blank" rel="noopener" data-ko="iOS &middot; App Store" data-ja="iOS · App Store" data-zh="iOS · App Store">App Store &middot; iOS</a>
-        <span class="btn btn--soon"><span class="btn__soon-name">Google Play</span><span class="btn__soon-tag" data-ko="출시 예정" data-ja="近日公開" data-zh="即将上线">Coming Soon</span></span>
+          <p class="fine hero__fine" data-ko="설치도, 계정도 필요 없어요. 한국어 · English · 日本語 · 中文" data-ja="インストールもアカウントも不要。日本語 · English · 한국어 · 中文" data-zh="无须安装，也无须账号。中文 · English · 日本語 · 한국어">
+            No download, no account. English &middot; 한국어 &middot; 日本語 &middot; 中文
+          </p>
+        </div>
       </div>
 
-      <p class="fine hero__fine" data-ko="설치도, 계정도 필요 없어요. 한국어 · English · 日本語 · 中文" data-ja="インストールもアカウントも不要。日本語 · English · 한국어 · 中文" data-zh="无须安装，也无须账号。中文 · English · 日本語 · 한국어">
-        No download, no account. English &middot; 한국어 &middot; 日本語 &middot; 中文
-      </p>
+      <figure class="hero__art">
+        <picture>
+          <source media="(min-width: 769px)" srcset="assets/img/key/hero-16x9.webp" width="1600" height="900">
+          <img src="assets/img/key/hero-9x16.webp" width="1080" height="1920" alt="" fetchpriority="high" decoding="async">
+        </picture>
+        <figcaption class="hero__plate" data-ko="키 비주얼 · 애쉬벨 탑" data-ja="キービジュアル · アッシュベルの塔" data-zh="主视觉 · 艾什贝尔之塔">Key visual &middot; the tower</figcaption>
+
+        <button class="ovtrailer" type="button" data-trailer-open>
+          <span class="ovtrailer__poster"><img src="assets/img/trailer/en.webp" width="540" height="960" alt="" loading="lazy" decoding="async" data-trailer-poster></span>
+          <span class="ovtrailer__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></span>
+          <span class="ovtrailer__text">
+            <span class="ovtrailer__label" data-ko="공식 트레일러" data-ja="公式トレーラー" data-zh="官方预告片">Official trailer</span>
+            <span class="ovtrailer__dur"><span data-trailer-dur>0:34</span><span data-ko=" · 재생" data-ja=" · 再生" data-zh=" · 播放"> · Play</span></span>
+          </span>
+        </button>
+      </figure>
+
+      <ul class="facts">
+        <li><strong>30</strong><span data-ko="층" data-ja="階" data-zh="层">floors</span></li>
+        <li><strong>14</strong><span data-ko="보스" data-ja="体" data-zh="位首领">bosses</span></li>
+        <li><strong>9</strong><span data-ko="영웅" data-ja="人" data-zh="位英雄">heroes</span></li>
+        <li><strong>61</strong><span data-ko="유물" data-ja="個" data-zh="件遗物">relics</span></li>
+      </ul>
     </div>
-
-
-    <ul class="facts">
-      <li><strong>30</strong><span data-ko="층" data-ja="階" data-zh="层">floors</span></li>
-      <li><strong>14</strong><span data-ko="보스" data-ja="体" data-zh="位首领">bosses</span></li>
-      <li><strong>9</strong><span data-ko="영웅" data-ja="人" data-zh="位英雄">heroes</span></li>
-      <li><strong>61</strong><span data-ko="유물" data-ja="個" data-zh="件遗物">relics</span></li>
-    </ul>
   </div>
 
   <nav class="gate" aria-label="Sections" data-alabel="Sections">
@@ -770,7 +779,7 @@
 <!-- ================================================================ PLAY -->
 <section class="view view--play" id="play" data-title="Play &amp; press — Ashbell: The Endless Roll" tabindex="-1" aria-label="Play and press" data-alabel="Play and press" hidden>
   <div class="playhero">
-    <img class="playhero__img" src="assets/img/key/hero-16x9.webp" width="1600" height="900" alt="" loading="lazy" decoding="async">
+    <img class="playhero__img" src="assets/img/key/tower-gate.webp" width="1820" height="1000" alt="" loading="lazy" decoding="async">
     <header class="vhead vhead--onArt">
       <p class="eyebrow eyebrow--rule" data-ko="04 — 플레이와 소식" data-ja="04 — プレイとお知らせ" data-zh="04 — 游玩与消息">04 &mdash; Play &amp; press</p>
       <h2 class="h2" data-ko="탑은 열려 있다." data-ja="塔は開いている。" data-zh="塔已开启。">The tower is open.</h2>
@@ -841,7 +850,7 @@
 
 </main>
 
-<script src="assets/js/app.js?v=18" defer></script>
+<script src="assets/js/app.js?v=19" defer></script>
 
 <div class="lb" id="lightbox" hidden>
   <div class="lb__shade" data-lb-close></div>

@@ -414,17 +414,20 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .tab { letter-spacing: .04em; fo
 }
 
 /* ---------------------------------------------------------------- 6 overview */
+/* ---------------------------------------------------------------- 6 overview */
+/* One framed column: the copy band, the wide 16:9 stage and the facts row all
+   share a width, so the stage reads as a single cinematic plate on a desktop
+   screen and the copy never crowds the art. */
 .hero {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
-  overflow-x: clip;
-  align-items: center;
-  gap: clamp(24px, 4vw, 64px);
+  justify-items: center;
+  align-content: center;
   min-height: calc(100svh - var(--nav-h));
-  padding: clamp(24px, 5vh, 60px) var(--pad) clamp(18px, 3vh, 34px);
+  padding: clamp(18px, 3.2vh, 42px) var(--pad) clamp(16px, 2.4vh, 30px);
   max-width: calc(var(--max) + 2 * var(--pad));
   margin: 0 auto;
+  overflow-x: clip;
 }
 /* the glow is painted on the hero itself and fades out well before its edge,
    so no panel seam shows and nothing reaches past the page gutter */
@@ -435,13 +438,28 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .tab { letter-spacing: .04em; fo
   background-repeat: no-repeat;
 }
 
-.hero__copy {
+.hero__frame {
+  width: min(100%, max(720px, calc((100svh - var(--nav-h) - 348px) * 16 / 9)));
+  display: grid;
+}
+
+.hero__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+  align-items: end;
+  gap: clamp(22px, 3.6vw, 54px);
+  padding-bottom: clamp(14px, 2.1vh, 24px);
+}
+.hero__copy,
+.hero__aside {
   position: relative;
   z-index: 2;
   display: grid;
-  gap: clamp(14px, 1.9vh, 22px);
+  gap: clamp(9px, 1.4vh, 16px);
   min-width: 0;
 }
+.hero__aside { align-content: end; justify-items: start; }
+
 .hero__eyebrow {
   display: flex;
   align-items: center;
@@ -462,7 +480,7 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .hero__eyebrow { letter-spacing:
 }
 .hero__name {
   font-family: var(--serif);
-  font-size: clamp(52px, 7.4vw, 118px);
+  font-size: clamp(50px, 6.6vw, 108px);
   line-height: .96;
   font-weight: 500;
   letter-spacing: -.01em;
@@ -472,9 +490,9 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .hero__eyebrow { letter-spacing:
   color: transparent;
   filter: drop-shadow(0 12px 40px rgba(216, 182, 120, .16));
 }
-html[lang="ko"] .hero__name { font-weight: 700; letter-spacing: -.03em; font-size: clamp(54px, 7.8vw, 124px); }
-html[lang="ja"] .hero__name { font-family: var(--display); font-weight: 600; font-size: clamp(44px, 6.2vw, 96px); white-space: nowrap; }
-html[lang^="zh"] .hero__name { font-family: var(--display); font-weight: 600; font-size: clamp(48px, 6.8vw, 104px); white-space: nowrap; }
+html[lang="ko"] .hero__name { font-weight: 700; letter-spacing: -.03em; font-size: clamp(52px, 7vw, 112px); }
+html[lang="ja"] .hero__name { font-family: var(--display); font-weight: 600; font-size: clamp(42px, 5.4vw, 88px); white-space: nowrap; }
+html[lang^="zh"] .hero__name { font-family: var(--display); font-weight: 600; font-size: clamp(46px, 6vw, 96px); white-space: nowrap; }
 
 .hero__sub {
   font-family: var(--serif);
@@ -509,25 +527,24 @@ html[lang="ko"] .hero__lede { word-break: keep-all; }
 .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: clamp(2px, 1vh, 10px); }
 .hero__fine { max-width: 44ch; word-break: keep-all; overflow-wrap: normal; }
 
+/* the wide stage — the 16:9 key visual, framed like a printed plate */
 .hero__art {
   position: relative;
   z-index: 1;
   margin: 0;
-  justify-self: end;
-  height: clamp(380px, calc(100svh - var(--nav-h) - 210px), 760px);
-  width: auto;
-  aspect-ratio: 9 / 16;
-  max-width: 100%;
+  width: 100%;
+  aspect-ratio: 16 / 9;
   border: 1px solid var(--line-2);
   background: #04060a;
   overflow: hidden;
   box-shadow: 0 40px 90px -50px rgba(0, 0, 0, .95), inset 0 0 0 1px rgba(255, 255, 255, .03);
 }
+.hero__art picture { display: block; width: 100%; height: 100%; }
 .hero__art img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 42%;
+  object-position: 50% 46%;
   display: block;
 }
 .hero__art::after {
@@ -535,9 +552,8 @@ html[lang="ko"] .hero__lede { word-break: keep-all; }
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(4, 6, 10, .34), transparent 28%, transparent 74%, rgba(4, 6, 10, .5));
+  background: linear-gradient(180deg, rgba(4, 6, 10, .3), transparent 22%, transparent 78%, rgba(4, 6, 10, .46));
 }
-.hero__art::before { content: none; }
 .hero__plate {
   position: absolute;
   left: 0;
@@ -601,11 +617,10 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .ovtrailer__label { letter-spaci
 .facts {
   position: relative;
   z-index: 2;
-  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0;
-  margin: clamp(10px, 2.4vh, 26px) 0 0;
+  margin: clamp(12px, 2.2vh, 24px) 0 0;
   padding: 0;
   list-style: none;
   border-top: 1px solid var(--hair);
@@ -1303,7 +1318,7 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .vfx__title { letter-spacing: .0
 .view--play { padding-top: 0; }
 .playhero {
   position: relative;
-  min-height: clamp(320px, 46vh, 460px);
+  min-height: clamp(300px, 36vh, 400px);
   display: flex;
   align-items: flex-end;
   overflow: hidden;
@@ -1315,7 +1330,7 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .vfx__title { letter-spacing: .0
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 42%;
+  object-position: 50% 55%;
   filter: saturate(.92) brightness(.78);
 }
 .playhero::after {
@@ -1567,50 +1582,6 @@ body.lb-open { overflow: hidden; }
   body { padding-bottom: var(--tabbar-h); }
   .view { min-height: calc(100svh - var(--tabbar-h)); }
 
-  /* the hero becomes one full-bleed plate */
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    min-height: calc(100svh - var(--nav-h) - var(--tabbar-h));
-    padding: 0 0 calc(var(--tabbar-h) + 8px);
-    align-items: end;
-    position: relative;
-    isolation: isolate;
-  }
-  .hero__art {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    width: 100%;
-    height: auto;
-    max-height: none;
-    aspect-ratio: auto;
-    border: 0;
-    box-shadow: none;
-  }
-  .hero__art img { object-position: 50% 30%; height: 100%; }
-  .hero__art::after {
-    background:
-      linear-gradient(180deg, rgba(6, 8, 11, .82) 0%, rgba(6, 8, 11, .34) 26%, rgba(6, 8, 11, .72) 62%, rgba(6, 8, 11, .97) 92%),
-      radial-gradient(70% 40% at 50% 100%, rgba(6, 8, 11, .9), transparent 70%);
-  }
-  .hero__plate { display: none; }
-  .hero__copy {
-    position: relative;
-    z-index: 2;
-    padding: clamp(20px, 4vw, 34px) var(--pad) 0;
-    gap: 12px;
-  }
-  .hero__name { font-size: clamp(46px, 13vw, 84px); }
-  .hero__sub { letter-spacing: .34em; font-size: 10px; color: #cfc6bc; text-shadow: 0 2px 16px rgba(0, 0, 0, .9); }
-  .hero__eyebrow,
-  .hero__tag { text-shadow: 0 2px 18px rgba(0, 0, 0, .85); }
-  .hero__lede { max-width: none; font-size: 13px; }
-  .ovtrailer { display: none; }
-  .facts { grid-column: auto; margin-top: 14px; padding-left: var(--pad); padding-right: var(--pad); }
-  .facts strong { font-size: 20px; }
-  .facts span { font-size: 9.5px; letter-spacing: .12em; }
-  .facts li { padding: 12px 0 0 10px; gap: 6px; }
-
   .gate { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .qcard { padding: 16px 14px 18px; }
   .qcard__thumb { aspect-ratio: 4 / 5; }
@@ -1625,7 +1596,6 @@ body.lb-open { overflow: hidden; }
   }
   .shots__rail > li { flex: 0 0 58%; min-width: 0; }
   .shot { scroll-snap-align: start; }
-  .hero__fine { color: var(--ink-2); }
 
   .vhead--split { grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
   .vhead { padding-top: clamp(24px, 5vh, 40px); }
@@ -1702,8 +1672,8 @@ body.lb-open { overflow: hidden; }
 
   .play { grid-template-columns: minmax(0, 1fr); }
   .trailer { max-width: 320px; }
-  .playhero { min-height: 340px; }
-  .playhero__img { object-position: 50% 26%; }
+  .playhero { min-height: 320px; }
+  .playhero__img { object-position: 50% 50%; }
   .playhero::after {
     background:
       linear-gradient(180deg, rgba(6, 8, 11, .86) 0%, rgba(6, 8, 11, .42) 26%, rgba(6, 8, 11, .9) 56%, rgba(6, 8, 11, .99) 100%);
@@ -1712,6 +1682,74 @@ body.lb-open { overflow: hidden; }
   .vhead--onArt .h2,
   .vhead--onArt .sub,
   .vhead--onArt .eyebrow { text-shadow: 0 2px 18px rgba(0, 0, 0, .85); }
+}
+
+/* ---------------------------------------------------------------- 13b hero, portrait */
+/* Below 769px the hero goes back to one full-bleed 9:16 plate: the copy sits on
+   the art's lower half, the facts row closes it, and no plate or trailer chip
+   competes for the corner. */
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: stretch;
+    align-content: normal;
+    align-items: end;
+    min-height: calc(100svh - var(--nav-h) - var(--tabbar-h));
+    padding: 0 0 calc(var(--tabbar-h) + 8px);
+    position: relative;
+    isolation: isolate;
+  }
+  .hero__frame { display: block; width: 100%; }
+  .hero__head {
+    position: relative;
+    z-index: 2;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: clamp(20px, 4vw, 34px) var(--pad) 0;
+  }
+  .hero__copy,
+  .hero__aside { display: contents; }
+  .hero__art {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    border: 0;
+    box-shadow: none;
+  }
+  .hero__art picture { height: 100%; }
+  .hero__art img { object-position: 50% 30%; height: 100%; }
+  .hero__art::after {
+    background:
+      linear-gradient(180deg, rgba(6, 8, 11, .82) 0%, rgba(6, 8, 11, .34) 26%, rgba(6, 8, 11, .72) 62%, rgba(6, 8, 11, .97) 92%),
+      radial-gradient(70% 40% at 50% 100%, rgba(6, 8, 11, .9), transparent 70%);
+  }
+  .hero__plate { display: none; }
+  .ovtrailer { display: none; }
+  .hero__name { font-size: clamp(46px, 13vw, 84px); }
+  html[lang="ko"] .hero__name { font-size: clamp(46px, 13vw, 84px); }
+  html[lang="ja"] .hero__name { font-size: clamp(40px, 11vw, 74px); }
+  html[lang^="zh"] .hero__name { font-size: clamp(42px, 12vw, 78px); }
+  .hero__sub { letter-spacing: .34em; font-size: 10px; color: #cfc6bc; text-shadow: 0 2px 16px rgba(0, 0, 0, .9); }
+  .hero__eyebrow,
+  .hero__tag { text-shadow: 0 2px 18px rgba(0, 0, 0, .85); }
+  .hero__lede { max-width: none; font-size: 13px; }
+  .facts { margin-top: 14px; padding-left: var(--pad); padding-right: var(--pad); }
+  .facts strong { font-size: 20px; }
+  .facts span { font-size: 9.5px; letter-spacing: .12em; }
+  .facts li { padding: 12px 0 0 10px; gap: 6px; }
+  .hero__fine { color: var(--ink-2); }
+}
+
+/* the wide hero keeps working between the site's 900px tab-bar layout and a
+   full desktop: one column of copy above the stage, and room for the tab bar */
+@media (min-width: 769px) and (max-width: 1080px) {
+  .hero__head { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+@media (min-width: 769px) and (max-width: 900px) {
+  .hero { min-height: calc(100svh - var(--nav-h) - var(--tabbar-h)); padding-bottom: calc(var(--tabbar-h) + 16px); }
 }
 
 @media (max-width: 560px) {
