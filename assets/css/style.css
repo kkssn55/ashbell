@@ -1330,7 +1330,7 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .vfx__title { letter-spacing: .0
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 72%;
+  object-position: 50% 55%;
   filter: saturate(.92) brightness(.78);
 }
 .playhero::after {
@@ -1673,7 +1673,7 @@ body.lb-open { overflow: hidden; }
   .play { grid-template-columns: minmax(0, 1fr); }
   .trailer { max-width: 320px; }
   .playhero { min-height: 320px; }
-  .playhero__img { object-position: 50% 62%; }
+  .playhero__img { object-position: 50% 52%; }
   .playhero::after {
     background:
       linear-gradient(180deg, rgba(6, 8, 11, .86) 0%, rgba(6, 8, 11, .42) 26%, rgba(6, 8, 11, .9) 56%, rgba(6, 8, 11, .99) 100%);
