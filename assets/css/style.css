@@ -731,11 +731,12 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .shots__note { text-transform: n
 
 /* ---------------------------------------------------------------- 7 heroes */
 .party {
+  --plate: clamp(360px, calc(100svh - var(--nav-h) - 320px), 660px);
   display: grid;
   grid-template-columns: auto auto;
   justify-content: space-between;
   gap: clamp(24px, 4vw, 60px);
-  align-items: stretch;
+  align-items: start;
   max-width: calc(1060px + 2 * var(--pad));
   padding-bottom: clamp(20px, 4vh, 40px);
 }
@@ -751,7 +752,7 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .shots__note { text-transform: n
 }
 .stage__art {
   position: relative;
-  height: clamp(360px, calc(100svh - var(--nav-h) - 320px), 660px);
+  height: var(--plate);
   width: auto;
   aspect-ratio: 9 / 16;
   max-width: 100%;
@@ -837,7 +838,7 @@ html[lang="ko"] .hero-bio__name { font-weight: 700; }
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-auto-rows: 1fr;
-  height: 100%;
+  height: var(--plate);
   width: 100%;
   max-width: 470px;
   gap: 1px;
