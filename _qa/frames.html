@@ -35,7 +35,7 @@ var widths = [1280, 900, 390];
 var frames = { 1280: document.getElementById('f1280'), 900: document.getElementById('f900'), 390: document.getElementById('f390') };
 widths.forEach(function (w) {
   var f = frames[w];
-  f.setAttribute('src', '../index.html?lang=' + LANG + (VIEW ? '#' + VIEW : '') + '&cb=' + CB);
+  f.setAttribute('src', '../index.html?lang=' + LANG + '&cb=' + CB + (VIEW ? '#' + VIEW : ''));
 });
 
 function out(msg) { document.getElementById('out').innerHTML += '\n' + msg; }
