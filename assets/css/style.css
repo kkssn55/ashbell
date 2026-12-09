@@ -417,19 +417,13 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .tab { letter-spacing: .04em; fo
   max-width: calc(var(--max) + 2 * var(--pad));
   margin: 0 auto;
 }
-.hero::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 100vw;
-  transform: translateX(-50%);
-  z-index: 0;
-  pointer-events: none;
+/* the glow is painted on the hero itself and fades out well before its edge,
+   so no panel seam shows and nothing reaches past the page gutter */
+.hero {
   background:
-    radial-gradient(46% 58% at 74% 44%, rgba(216, 182, 120, .09), transparent 72%),
-    radial-gradient(52% 62% at 16% 88%, rgba(32, 56, 70, .22), transparent 74%);
+    radial-gradient(58% 64% at 72% 44%, rgba(216, 182, 120, .08), transparent 76%),
+    radial-gradient(64% 66% at 14% 86%, rgba(32, 56, 70, .2), transparent 78%);
+  background-repeat: no-repeat;
 }
 
 .hero__copy {
