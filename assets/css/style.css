@@ -37,10 +37,11 @@
   --line: rgba(216, 182, 120, .17);
   --line-2: rgba(216, 182, 120, .32);
   --hair: rgba(255, 255, 255, .065);
-  --serif: "Cinzel", "Times New Roman", Georgia, serif;
+  --serif: "Cinzel", "Noto Serif KR", "Times New Roman", Georgia, serif;
   --sans: "Space Grotesk", "Pretendard Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ko: "Pretendard Variable", "Space Grotesk", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --display: "Cinzel", "Noto Serif KR", "Times New Roman", Georgia, serif;
+  /* display lines take a serif with a lowercase; the wordmark takes Cinzel */
+  --display: "Noto Serif KR", "Times New Roman", Georgia, serif;
   --max: 1280px;
   --pad: clamp(20px, 4.4vw, 60px);
   --ease: cubic-bezier(.22, .68, .24, 1);
@@ -446,7 +447,7 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .hero__eyebrow { letter-spacing:
   gap: clamp(4px, .8vh, 12px);
 }
 .hero__name {
-  font-family: var(--display);
+  font-family: var(--serif);
   font-size: clamp(52px, 7.4vw, 118px);
   line-height: .96;
   font-weight: 500;
@@ -458,8 +459,8 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .hero__eyebrow { letter-spacing:
   filter: drop-shadow(0 12px 40px rgba(216, 182, 120, .16));
 }
 html[lang="ko"] .hero__name { font-weight: 700; letter-spacing: -.03em; font-size: clamp(54px, 7.8vw, 124px); }
-html[lang="ja"] .hero__name { font-weight: 600; font-size: clamp(44px, 6.2vw, 96px); white-space: nowrap; }
-html[lang^="zh"] .hero__name { font-weight: 600; font-size: clamp(48px, 6.8vw, 104px); white-space: nowrap; }
+html[lang="ja"] .hero__name { font-family: var(--display); font-weight: 600; font-size: clamp(44px, 6.2vw, 96px); white-space: nowrap; }
+html[lang^="zh"] .hero__name { font-family: var(--display); font-weight: 600; font-size: clamp(48px, 6.8vw, 104px); white-space: nowrap; }
 
 .hero__sub {
   font-family: var(--serif);
@@ -473,7 +474,8 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .hero__sub { letter-spacing: .38
 
 .hero__tag {
   margin: 0;
-  font-family: var(--display);
+  font-family: var(--sans);
+  font-weight: 300;
   font-size: clamp(15px, 1.55vw, 21px);
   line-height: 1.5;
   color: var(--gold-2);
@@ -491,7 +493,7 @@ html[lang="ko"] .hero__tag { font-weight: 700; letter-spacing: .01em; }
 html[lang="ko"] .hero__lede { word-break: keep-all; }
 
 .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: clamp(2px, 1vh, 10px); }
-.hero__fine { max-width: 42ch; }
+.hero__fine { max-width: 44ch; word-break: keep-all; overflow-wrap: normal; }
 
 .hero__art {
   position: relative;
@@ -520,9 +522,7 @@ html[lang="ko"] .hero__lede { word-break: keep-all; }
   pointer-events: none;
   background: linear-gradient(180deg, rgba(4, 6, 10, .34), transparent 28%, transparent 74%, rgba(4, 6, 10, .5));
 }
-/* corner ticks, as on a printed plate */
-.hero__art::before,
-.hero__art > i { display: none; }
+.hero__art::before { content: none; }
 .hero__plate {
   position: absolute;
   left: 0;
@@ -1559,16 +1559,7 @@ body.lb-open { overflow: hidden; }
   .hero__name { font-size: clamp(46px, 13vw, 84px); }
   .hero__sub { letter-spacing: .34em; font-size: 10px; }
   .hero__lede { max-width: none; font-size: 13px; }
-  .ovtrailer {
-    position: absolute;
-    top: calc(var(--nav-h) + 10px);
-    right: 14px;
-    bottom: auto;
-    z-index: 3;
-    padding: 7px 11px 7px 7px;
-  }
-  .ovtrailer__poster { width: 30px; height: 46px; }
-  .ovtrailer__play { left: 11px; bottom: 9px; width: 20px; height: 20px; }
+  .ovtrailer { display: none; }
   .facts { grid-column: auto; margin-top: 14px; }
   .facts strong { font-size: 20px; }
   .facts span { font-size: 9.5px; letter-spacing: .12em; }
