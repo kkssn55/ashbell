@@ -1592,7 +1592,7 @@ body.lb-open { overflow: hidden; }
   .hero__sub { letter-spacing: .34em; font-size: 10px; }
   .hero__lede { max-width: none; font-size: 13px; }
   .ovtrailer { display: none; }
-  .facts { grid-column: auto; margin-top: 14px; }
+  .facts { grid-column: auto; margin-top: 14px; padding-left: var(--pad); padding-right: var(--pad); }
   .facts strong { font-size: 20px; }
   .facts span { font-size: 9.5px; letter-spacing: .12em; }
   .facts li { padding: 12px 0 0 10px; gap: 6px; }
