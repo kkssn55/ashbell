@@ -378,7 +378,8 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .tab { letter-spacing: .04em; fo
 /* the party view is set on a narrower measure so the plate and the roster
    meet each other instead of drifting to the edges of a 1280 canvas */
 .view--heroes .vhead,
-.view--heroes .vfoot { max-width: calc(1060px + 2 * var(--pad)); }
+.view--heroes .vfoot,
+.view--heroes .party { max-width: calc(960px + 2 * var(--pad)); }
 .view--heroes .h2 { font-size: clamp(27px, 3vw, 44px); }
 
 .vhead {
@@ -734,10 +735,10 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .shots__note { text-transform: n
   --plate: clamp(360px, calc(100svh - var(--nav-h) - 320px), 660px);
   display: grid;
   grid-template-columns: auto auto;
-  justify-content: space-between;
-  gap: clamp(24px, 4vw, 60px);
+  justify-content: center;
+  gap: clamp(24px, 4vw, 76px);
   align-items: start;
-  max-width: calc(1060px + 2 * var(--pad));
+  max-width: calc(960px + 2 * var(--pad));
   padding-bottom: clamp(20px, 4vh, 40px);
 }
 
@@ -922,6 +923,7 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .roster__role { text-transform: 
 .foes {
   display: grid;
   grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  justify-content: space-between;
   gap: clamp(18px, 3vw, 40px);
   align-items: start;
   padding-bottom: clamp(20px, 4vh, 40px);
