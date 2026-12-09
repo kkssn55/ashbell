@@ -592,6 +592,8 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .hero__plate { letter-spacing: .
 html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .ovtrailer__label { letter-spacing: .04em; font-size: 11px; }
 
 .facts {
+  position: relative;
+  z-index: 2;
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
