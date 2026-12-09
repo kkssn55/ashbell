@@ -172,6 +172,9 @@ html[lang^="zh"] .h2 { font-weight: 600; line-height: 1.26; letter-spacing: 0; }
   font-weight: 300;
 }
 
+/* Korean breaks at spaces, never inside a word — the default syllable breaking
+   cuts names like 천 개의 목소리를 가진 마녀 in half */
+html[lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
 html[lang="ko"] .sub,
 html[lang="ja"] .sub,
 html[lang^="zh"] .sub { word-break: keep-all; }
