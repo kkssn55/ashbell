@@ -499,7 +499,7 @@ html[lang="ko"] .hero__lede { word-break: keep-all; }
   position: relative;
   z-index: 1;
   margin: 0;
-  justify-self: center;
+  justify-self: end;
   height: clamp(380px, calc(100svh - var(--nav-h) - 210px), 760px);
   width: auto;
   aspect-ratio: 9 / 16;
