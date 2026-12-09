@@ -726,7 +726,8 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .shots__note { text-transform: n
 /* ---------------------------------------------------------------- 7 heroes */
 .party {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+  grid-template-columns: auto auto;
+  justify-content: space-between;
   gap: clamp(24px, 4vw, 60px);
   align-items: start;
   padding-bottom: clamp(20px, 4vh, 40px);
@@ -743,7 +744,7 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .shots__note { text-transform: n
 }
 .stage__art {
   position: relative;
-  height: clamp(400px, 58svh, 640px);
+  height: clamp(360px, calc(100svh - var(--nav-h) - 330px), 620px);
   width: auto;
   aspect-ratio: 9 / 16;
   max-width: 100%;
@@ -1587,7 +1588,7 @@ body.lb-open { overflow: hidden; }
   .vhead--split { grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
   .vhead { padding-top: clamp(24px, 5vh, 40px); }
 
-  .party { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .party { grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: 20px; }
   .stage__art { height: auto; width: min(100%, 370px); aspect-ratio: 9 / 16; }
   .roster { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .roster__id { padding: 0 7px 8px; }
