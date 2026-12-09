@@ -1003,6 +1003,9 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .bosslist__zone { letter-spacing
   overflow-wrap: anywhere;
 }
 .bosslist__item.is-on .bosslist__name { color: var(--ink); }
+/* thirteen bosses over two columns leave one cell empty; the thirteenth takes
+   the whole last row instead of leaving a hole */
+.bosslist__item:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 .bossart {
   position: relative;
