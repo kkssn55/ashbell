@@ -110,6 +110,8 @@ all take their `href` from `setLang()`, so the link follows the language toggle.
 
 The title and description are Korean-led with the English name kept in front, so the page
 answers both `애쉬벨` / `애쉬벨 게임` and `Ashbell: The Endless Roll` / `Ashbell dice roguelike`.
+Every language names both markets — `iOS·Android` in the title, App Store and Google Play
+in the description — so a snippet or a link card never reads as an iPhone-only game.
 `ja` and `zh-Hans` titles and descriptions are set by `app.js` for those versions.
 `?lang=ko`, `?lang=en`, `?lang=ja` and `?lang=zh` are declared as hreflang alternates with
 `x-default` on the bare URL; a small inline script in the head makes each `?lang=` address
