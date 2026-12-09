@@ -1052,7 +1052,7 @@ html[lang="ko"] .bossart__name { font-weight: 700; }
   background: radial-gradient(70% 60% at 50% 80%, rgba(216, 182, 120, .07), transparent 70%), #04060a;
   min-height: 96px;
 }
-.spritecard__stage .mob { max-height: 120px; width: auto; }
+.spritecard__stage .mob { height: 92px; width: auto; max-width: 100%; }
 .spritecard__label { font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
 html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .spritecard__label { letter-spacing: .02em; font-size: 10.5px; }
 .bossmeta.is-nospr .spritecard { display: none; }
