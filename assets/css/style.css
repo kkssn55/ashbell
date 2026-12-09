@@ -1312,7 +1312,9 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .vfx__title { letter-spacing: .0
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(6, 8, 11, .82) 0%, rgba(6, 8, 11, .2) 34%, rgba(6, 8, 11, .92) 88%);
+  background:
+    linear-gradient(180deg, rgba(6, 8, 11, .78) 0%, rgba(6, 8, 11, .18) 30%, rgba(6, 8, 11, .86) 74%, rgba(6, 8, 11, .97) 100%),
+    linear-gradient(90deg, rgba(6, 8, 11, .62), transparent 58%);
 }
 .vhead--onArt {
   position: relative;
@@ -1618,6 +1620,15 @@ body.lb-open { overflow: hidden; }
 
   .party { grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: 20px; max-width: none; }
   .roster { max-width: none; }
+  .stage { display: flex; flex-direction: column; }
+  .stage__cap {
+    order: -1;
+    position: static;
+    padding: 0 0 14px;
+    background: none;
+    border-top: 0;
+  }
+  .stage__art { order: 0; }
   .stage__art { height: auto; width: min(100%, 370px); aspect-ratio: 9 / 16; }
   .roster { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .roster__id { padding: 0 7px 8px; }
@@ -1625,10 +1636,47 @@ body.lb-open { overflow: hidden; }
   .roster__role { display: none; }
 
   .foes { grid-template-columns: minmax(0, 1fr); }
-  .bosslist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .bossart { height: auto; width: 100%; max-width: 460px; aspect-ratio: 4 / 5; }
+  .bossart {
+    order: 1;
+    justify-self: center;
+    height: auto;
+    width: min(100%, 430px);
+    aspect-ratio: 4 / 5;
+  }
   .bossart img { object-fit: cover; object-position: 50% 22%; }
-  .bossmeta { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .bosslist {
+    order: 2;
+    display: flex;
+    grid-template-columns: none;
+    grid-auto-flow: row;
+    gap: 1px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+  .bosslist__item {
+    flex: 0 0 96px;
+    display: grid;
+    grid-template-columns: none;
+    grid-template-rows: auto auto;
+    gap: 0;
+    padding: 0 0 6px;
+    min-height: 0;
+    scroll-snap-align: start;
+  }
+  .bosslist__thumb { width: 100%; aspect-ratio: 4 / 5; border: 0; border-bottom: 1px solid var(--hair); }
+  .bosslist__id { padding: 6px 6px 0; }
+  .bosslist__name {
+    font-size: 9.5px;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .bosslist__zone { font-size: 8px; }
+  .bossmeta { order: 3; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .bossindex__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .bestiary__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
@@ -1660,8 +1708,19 @@ body.lb-open { overflow: hidden; }
   .bosslist { grid-template-columns: minmax(0, 1fr); }
   .bestiary__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .vfx__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .zones__list { grid-template-columns: minmax(0, 1fr); }
-  .zones__list li { border-left: 0; padding-left: 0; }
+  .zones__list { grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--hair); }
+  .zones__list li {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    border-left: 0;
+    padding: 11px 0;
+    text-align: right;
+  }
+  .zones__list li:last-child { border-bottom: 0; }
+  .zones__name { text-align: left; }
   .bossindex__list li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .bossindex__hint { text-align: left; }
   .facts strong { font-size: 18px; }
