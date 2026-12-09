@@ -213,18 +213,16 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .fine { letter-spacing: .005em; 
 }
 html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .btn { letter-spacing: .02em; text-transform: none; font-size: 13.5px; font-weight: 500; }
 
-.btn--primary {
-  border-color: transparent;
-  background: linear-gradient(180deg, #efd9ae, #d3ac6a 62%, #b98f4d);
-  color: #16110a;
-  box-shadow: 0 10px 30px -14px rgba(216, 182, 120, .6), inset 0 1px 0 rgba(255, 255, 255, .45);
-}
-.btn--primary:hover { transform: translateY(-1px); box-shadow: 0 16px 40px -14px rgba(216, 182, 120, .75), inset 0 1px 0 rgba(255, 255, 255, .55); }
-.btn--primary .btn__arrow { transition: transform .35s var(--ease); }
-.btn--primary:hover .btn__arrow { transform: translateX(3px); }
-
+/* the three play actions share one dark plate — a hairline, the light ink, and
+   a gold wash on hover. None of them is a gold fill any more: the store marks
+   and the icon order tell them apart, so the hero reads as one quiet row. */
 .btn--ghost { border-color: rgba(255, 255, 255, .16); color: var(--ink); background: rgba(255, 255, 255, .02); }
 .btn--ghost:hover { border-color: var(--line-2); background: rgba(216, 182, 120, .06); }
+
+/* the top-bar action keeps a thread of gold — a hairline and a wash on the
+   dark fill, never the bright plate — so it sits inside the header's rules */
+.btn--gold-line { border-color: rgba(216, 182, 120, .34); color: var(--gold-2); background: rgba(216, 182, 120, .05); }
+.btn--gold-line:hover { border-color: rgba(216, 182, 120, .6); color: #fff6e6; background: rgba(216, 182, 120, .1); }
 
 .btn--sm { padding: 10px 18px; font-size: 11.5px; }
 
@@ -234,6 +232,8 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .btn { letter-spacing: .02em; te
 /* store marks inside the play buttons: Apple, Google Play, and the Myzak mark
    that only the Korean button carries (the other three languages stay a demo
    link with just its arrow) */
+.btn__arrow { transition: transform .35s var(--ease); }
+.btn:hover .btn__arrow { transform: translateX(3px); }
 .btn__ico { display: block; width: 15px; height: 15px; flex: 0 0 auto; }
 .btn--sentence .btn__ico { width: 16px; height: 16px; }
 .btn__ico--myzak { display: none; }
