@@ -375,6 +375,11 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .tab { letter-spacing: .04em; fo
   padding-right: var(--pad);
 }
 
+/* the party view is set on a narrower measure so the plate and the roster
+   meet each other instead of drifting to the edges of a 1280 canvas */
+.view--heroes .vhead,
+.view--heroes .vfoot { max-width: calc(1060px + 2 * var(--pad)); }
+
 .vhead {
   padding-top: clamp(28px, 5vh, 56px);
   padding-bottom: clamp(18px, 3.4vh, 34px);
@@ -730,6 +735,7 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .shots__note { text-transform: n
   justify-content: space-between;
   gap: clamp(24px, 4vw, 60px);
   align-items: start;
+  max-width: calc(1060px + 2 * var(--pad));
   padding-bottom: clamp(20px, 4vh, 40px);
 }
 
@@ -744,7 +750,7 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .shots__note { text-transform: n
 }
 .stage__art {
   position: relative;
-  height: clamp(360px, calc(100svh - var(--nav-h) - 330px), 620px);
+  height: clamp(380px, calc(100svh - var(--nav-h) - 150px), 720px);
   width: auto;
   aspect-ratio: 9 / 16;
   max-width: 100%;
@@ -829,6 +835,8 @@ html[lang="ko"] .hero-bio__name { font-weight: 700; }
 .roster {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  max-width: 470px;
   gap: 1px;
   background: var(--hair);
   border: 1px solid var(--hair);
@@ -1588,7 +1596,8 @@ body.lb-open { overflow: hidden; }
   .vhead--split { grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
   .vhead { padding-top: clamp(24px, 5vh, 40px); }
 
-  .party { grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: 20px; }
+  .party { grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: 20px; max-width: none; }
+  .roster { max-width: none; }
   .stage__art { height: auto; width: min(100%, 370px); aspect-ratio: 9 / 16; }
   .roster { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .roster__id { padding: 0 7px 8px; }
