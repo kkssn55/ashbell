@@ -439,7 +439,7 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .tab { letter-spacing: .04em; fo
 }
 
 .hero__frame {
-  width: min(100%, max(720px, calc((100svh - var(--nav-h) - 348px) * 16 / 9)));
+  width: min(100%, max(720px, calc((100svh - var(--nav-h) - 384px) * 16 / 9)));
   display: grid;
 }
 
@@ -1330,7 +1330,7 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .vfx__title { letter-spacing: .0
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 55%;
+  object-position: 50% 72%;
   filter: saturate(.92) brightness(.78);
 }
 .playhero::after {
@@ -1673,7 +1673,7 @@ body.lb-open { overflow: hidden; }
   .play { grid-template-columns: minmax(0, 1fr); }
   .trailer { max-width: 320px; }
   .playhero { min-height: 320px; }
-  .playhero__img { object-position: 50% 50%; }
+  .playhero__img { object-position: 50% 62%; }
   .playhero::after {
     background:
       linear-gradient(180deg, rgba(6, 8, 11, .86) 0%, rgba(6, 8, 11, .42) 26%, rgba(6, 8, 11, .9) 56%, rgba(6, 8, 11, .99) 100%);
@@ -1745,10 +1745,8 @@ body.lb-open { overflow: hidden; }
 
 /* the wide hero keeps working between the site's 900px tab-bar layout and a
    full desktop: one column of copy above the stage, and room for the tab bar */
-@media (min-width: 769px) and (max-width: 1080px) {
-  .hero__head { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-}
 @media (min-width: 769px) and (max-width: 900px) {
+  .hero__head { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .hero { min-height: calc(100svh - var(--nav-h) - var(--tabbar-h)); padding-bottom: calc(var(--tabbar-h) + 16px); }
 }
 
