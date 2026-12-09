@@ -1690,8 +1690,16 @@ body.lb-open { overflow: hidden; }
 
   .play { grid-template-columns: minmax(0, 1fr); }
   .trailer { max-width: 320px; }
-  .playhero { min-height: 300px; }
-  .vhead--onArt { padding-top: calc(var(--nav-h) + 40px); }
+  .playhero { min-height: 340px; }
+  .playhero__img { object-position: 50% 26%; }
+  .playhero::after {
+    background:
+      linear-gradient(180deg, rgba(6, 8, 11, .86) 0%, rgba(6, 8, 11, .42) 26%, rgba(6, 8, 11, .9) 56%, rgba(6, 8, 11, .99) 100%);
+  }
+  .vhead--onArt { padding-top: calc(var(--nav-h) + 26px); }
+  .vhead--onArt .h2,
+  .vhead--onArt .sub,
+  .vhead--onArt .eyebrow { text-shadow: 0 2px 18px rgba(0, 0, 0, .85); }
 }
 
 @media (max-width: 560px) {
