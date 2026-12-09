@@ -44,6 +44,20 @@
 <script>
 var frames = { 390: document.getElementById('f390'), 360: document.getElementById('f360') };
 
+/* ?only=390 puts one frame at the top-left of the page with nothing else, so a
+   full-viewport screenshot is exactly the phone screen */
+var only = (new URLSearchParams(location.search)).get('only');
+if (only) {
+  document.querySelector('h1').style.display = 'none';
+  document.getElementById('bar').style.display = 'none';
+  document.getElementById('out').style.display = 'none';
+  Object.keys(frames).forEach(function (k) {
+    var wrap = frames[k].closest('.frameWrap');
+    if (String(k) !== only) { wrap.style.display = 'none'; }
+    else { wrap.style.padding = '0'; document.body.style.margin = '0'; }
+  });
+}
+
 function out(msg) { document.getElementById('out').innerHTML += '\n' + msg; }
 
 function measure(width) {
