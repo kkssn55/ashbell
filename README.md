@@ -11,29 +11,34 @@ Live: https://studioashbell.com/ashbell/
     assets/css/style.css  layout and theme
     assets/js/app.js      hash routing, language toggle, hero / boss / floor pickers, trailer
     assets/img/           web-sized art (sources live in work/ashbell, not here)
+    assets/img/key/       the 2027 key visual: hero-16x9.webp (1600w) and hero-9x16.webp (1080w)
     assets/img/ashbell-header.svg, favicon.svg, favicon-64.png, apple-touch-icon.png
                           the official web logo kit: the header lockup and the icons
     assets/img/ashbell-title.svg
                           the title lockup from the same kit, kept for social and press use
-    assets/img/heroes/    the nine hero portraits: <name>.webp (878w) and -360.webp thumbnails
-                          (the ninth is hidden.webp — the real art darkened and blurred past recognition)
-    assets/img/boss/      boss key art in 4:5 plus a 260px thumbnail each
+    assets/img/heroes/    the nine dot-art portraits: <name>.webp (720x1280, the 320p art at 4x
+                          nearest) and -180.webp thumbnails (the source pixels, 180x320).
+                          The ninth is hidden.webp — the real art blurred and darkened past recognition.
+    assets/img/boss/      the thirteen drawn bosses, same shape: <name>.webp (720x1280) and -180.webp
     assets/img/floor/     the floor illustrations
     assets/img/mob/       in-game enemy sprites: one five-frame sheet each
     assets/img/vfx/       in-game combat VFX sprite strips (six frames each)
     robots.txt, sitemap.xml
-    tools/build_art.py    regenerates assets/img/{boss,floor,mob,vfx} from the build art
+    tools/build_web_assets.py
+                          rebuilds key/, heroes/ and boss/ from the studio art in work/ashbell
+                          (the key visuals, the 320p dot art, the masked ninth hero)
 
 ## Views
 
-One screen per view on a desktop; the top navigation and the phone tab bar switch
-between them by URL hash, so back/forward and shared links work.
+The top navigation and the phone tab bar switch between them by URL hash, so
+back/forward and shared links work. The overview opens on a full-height key visual;
+the other views are set as an editorial page and scroll.
 
 | hash | view |
 | --- | --- |
-| `#overview` | key art, title, CTAs (free demo, App Store, Google Play coming soon), and four cards into the other views |
+| `#overview` | the key visual, title, tagline, facts, CTAs (free demo, App Store, Google Play coming soon), four cards into the other views, and the in-game screens |
 | `#heroes` | nine hero portraits with the official class and one-line role (the ninth shown as ???) |
-| `#enemies` | eight bosses (key art + in-game battle sprite), the fourteen-boss roster, and the bestiary strip |
+| `#enemies` | thirteen drawn bosses (dot-art key art + the in-game battle sprite where one is on file), the fourteen-boss roster, and the bestiary strip |
 | `#world` | the three rules of the roll, four floor illustrations, four combat VFX sprites, and the six zones |
 | `#play` | the trailer, the free demo, App Store and Google Play CTAs, store links, press and studio details |
 
@@ -49,14 +54,20 @@ Play page goes live, make that plate an `<a href="https://play.google.com/store/
 and drop the tag.
 
 `assets/js/app.js` reads the hash, shows that section, marks the matching tab, sets
-`document.title` per view and language, and moves focus to the view.
+`document.title` per view and language, moves focus to the view, and reveals each
+block once as it scrolls up the page (`prefers-reduced-motion` turns that off).
 
 ## Art
 
-All art is the studio's own, taken from the current build and resized for the web:
-the towerdoor key art and hero portraits as in-game portrait art, boss intro key art,
-the floor illustrations, the enemy sprite frames (laid side by side into sheets and
-stepped with CSS `background-position`), and the combat VFX strips.
+All art is the studio's own. The hero and boss plates are the 2026-12 dot-art pass:
+180x320 images, upscaled 4x with nearest-neighbour and painted with
+`image-rendering: pixelated`, so a browser scaling them further never blurs or smears
+the pixels. The key visual is the 2027 outdoor-ad artwork (16:9 and 9:16 cuts). The
+floor illustrations, the enemy sprite sheets (stepped with CSS `background-position`)
+and the combat VFX strips are the original game art.
+
+The ninth hero's plate is the real art, blurred and darkened in the build, so the
+roster can show a `???` without spoiling who waits in the tower.
 
 The old canvas dodecahedron renderer (`assets/js/dice.js`) is gone: there is no 3D
 dice modelling anywhere on the page.
