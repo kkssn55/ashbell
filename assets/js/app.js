@@ -150,6 +150,15 @@
   var MYZAK_URL = 'https://myzak.ai/p/cmxfejjai0001l908xxth73d5';
   var DEMO_URL = 'https://ashbellglobaldemo.vercel.app';
 
+  /* the GameMeca article exists in four language editions; the press card
+     opens the one in the reader's language */
+  var PRESS_URL = {
+    en: 'https://www.gamemeca.com/en/view.php?gid=1785218',
+    ko: 'https://www.gamemeca.com/view.php?gid=1785218',
+    ja: 'https://www.gamemeca.com/ja/view.php?gid=1785218',
+    zh: 'https://www.gamemeca.com/zh/view.php?gid=1785218'
+  };
+
   /* Which language the page opens in: an explicit ?lang= first, then the
      reader's own toggle from an earlier visit, then the system language —
      a Korean, Japanese or Chinese browser lands on that language, every
@@ -197,6 +206,7 @@
   var langButtons = Array.prototype.slice.call(document.querySelectorAll('[data-lang]'));
   var alabelNodes = Array.prototype.slice.call(document.querySelectorAll('[data-alabel]'));
   var demoLinks = Array.prototype.slice.call(document.querySelectorAll('[data-demo]'));
+  var pressLinks = Array.prototype.slice.call(document.querySelectorAll('[data-press]'));
   var descTag = document.querySelector('meta[name="description"]');
 
   function setLang(next, persist) {
@@ -225,6 +235,11 @@
        web demo, which speaks the same four languages: pass the reader's along */
     demoLinks.forEach(function (a) {
       a.href = lang === 'ko' ? MYZAK_URL : DEMO_URL + (lang === 'en' ? '' : '/?lang=' + lang);
+    });
+
+    /* the press card follows the language as well */
+    pressLinks.forEach(function (a) {
+      a.href = PRESS_URL[lang] || PRESS_URL.en;
     });
 
     if (descTag) descTag.setAttribute('content', DESCS[lang]);
