@@ -696,7 +696,6 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .facts span { text-transform: no
   object-fit: cover;
   object-position: 50% 22%;
   display: block;
-  image-rendering: pixelated;
   filter: saturate(.92) brightness(.9);
   transform: scale(1.02);
   transition: transform .8s var(--ease), filter .6s;
@@ -792,7 +791,8 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .shots__note { text-transform: n
   height: 100%;
   object-fit: cover;
   object-position: 50% 50%;
-  image-rendering: pixelated;
+  /* the plates are full-resolution art now, not a 320p dot sheet stretched
+     4x, so the browser resamples them smoothly instead of hardening pixels */
   transition: opacity .35s;
 }
 .stage__art::after {
@@ -925,7 +925,6 @@ html[lang="ko"] .hero-bio__name { font-weight: 700; }
   object-fit: cover;
   object-position: 50% 16%;
   display: block;
-  image-rendering: pixelated;
   filter: brightness(.78) saturate(.9);
   transition: filter .45s, transform .8s var(--ease);
 }
@@ -1003,7 +1002,6 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .roster__role { text-transform: 
   object-fit: cover;
   object-position: 50% 14%;
   display: block;
-  image-rendering: pixelated;
   filter: brightness(.72) saturate(.86);
   transition: filter .4s, transform .7s var(--ease);
 }
@@ -1043,7 +1041,6 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .bosslist__zone { letter-spacing
   height: 100%;
   object-fit: cover;
   object-position: 50% 20%;
-  image-rendering: pixelated;
 }
 .bossart::after {
   content: "";

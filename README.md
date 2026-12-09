@@ -16,17 +16,17 @@ Live: https://studioashbell.com/ashbell/
                           the official web logo kit: the header lockup and the icons
     assets/img/ashbell-title.svg
                           the title lockup from the same kit, kept for social and press use
-    assets/img/heroes/    the nine dot-art portraits: <name>.webp (720x1280, the 320p art at 4x
-                          nearest) and -180.webp thumbnails (the source pixels, 180x320).
+    assets/img/heroes/    the nine portraits: <name>.webp (1080x1920, resampled from the
+                          1530x2720 plate) and -360.webp thumbnails (360x640) for the roster.
                           The ninth is hidden.webp — the real art blurred and darkened past recognition.
-    assets/img/boss/      the thirteen drawn bosses, same shape: <name>.webp (720x1280) and -180.webp
+    assets/img/boss/      the thirteen drawn bosses, same shape: <name>.webp (1080x1920) and -360.webp
     assets/img/floor/     the floor illustrations
     assets/img/mob/       in-game enemy sprites: one five-frame sheet each
     assets/img/vfx/       in-game combat VFX sprite strips (six frames each)
     robots.txt, sitemap.xml
     tools/build_web_assets.py
                           rebuilds key/, heroes/ and boss/ from the studio art in work/ashbell
-                          (the key visuals, the 320p dot art, the masked ninth hero)
+                          (the key visuals, the 1530x2720 plates, the masked ninth hero)
 
 ## Views
 
@@ -59,12 +59,13 @@ block once as it scrolls up the page (`prefers-reduced-motion` turns that off).
 
 ## Art
 
-All art is the studio's own. The hero and boss plates are the 2026-12 dot-art pass:
-180x320 images, upscaled 4x with nearest-neighbour and painted with
-`image-rendering: pixelated`, so a browser scaling them further never blurs or smears
-the pixels. The key visual is the 2027 outdoor-ad artwork (16:9 and 9:16 cuts). The
-floor illustrations, the enemy sprite sheets (stepped with CSS `background-position`)
-and the combat VFX strips are the original game art.
+All art is the studio's own. The hero and boss plates are the 2026-12 pixel-art pass:
+the 1530x2720 Gemini plates resampled with Lanczos to 1080x1920 (and 360x640 for the
+roster thumbnails), so they stay sharp on a Retina screen instead of a 320p sheet
+stretched 4x. Only the in-game sprite sheets and VFX strips keep
+`image-rendering: pixelated`. The key visual is the 2027 outdoor-ad artwork (16:9 and
+9:16 cuts). The floor illustrations, the enemy sprite sheets (stepped with CSS
+`background-position`) and the combat VFX strips are the original game art.
 
 The ninth hero's plate is the real art, blurred and darkened in the build, so the
 roster can show a `???` without spoiling who waits in the tower.
