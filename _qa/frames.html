@@ -37,6 +37,8 @@
   <button data-view="enemies">#enemies</button>
   <button data-view="world">#world</button>
   <button data-view="play">#play</button>
+  <span style="width:14px"></span>
+  <button id="matrix">full matrix · 4 langs × 5 views</button>
 </div>
 <div id="out">ready</div>
 <div class="frameWrap"><h2 id="cap390">390 × 844</h2><iframe id="f390" src="../index.html?lang=en&cb=1" width="390" height="844"></iframe></div>
@@ -114,6 +116,46 @@ document.getElementById('bar').addEventListener('click', function (e) {
     Object.keys(frames).forEach(function (k) { frames[k].contentWindow.location.hash = b.dataset.view; });
     setTimeout(function () { measure(390); measure(360); }, 700);
   }
+});
+
+document.getElementById('matrix').addEventListener('click', function () {
+  var langs = ['en','ko','ja','zh'], views = ['overview','heroes','enemies','world','play'];
+  var rows = [], i = 0;
+  function step() {
+    if (i >= langs.length) {
+      var de390 = frames[390].contentDocument.documentElement;
+      var de360 = frames[360].contentDocument.documentElement;
+      var bad = [];
+      [frames[390], frames[360]].forEach(function (f, k) {
+        var d = f.contentDocument, de = d.documentElement;
+        if (de.scrollWidth !== de.clientWidth) bad.push((k ? 360 : 390) + 'px over ' + (de.scrollWidth - de.clientWidth));
+        var broken = [].filter.call(d.querySelectorAll('img'), function (im) { return im.complete && im.naturalWidth === 0; });
+        if (broken.length) bad.push((k ? 360 : 390) + ' broken ' + broken.map(function (im) { return im.getAttribute('src'); }).join(','));
+        if ((d.body.innerText || '').indexOf('김범준') > -1) bad.push((k ? 360 : 390) + ' has the real name');
+      });
+      out('MATRIX  ' + rows.join('  ') + (bad.length ? '  FAIL: ' + bad.join(' | ') : '  ALL ZERO · no broken art · no name'));
+      return;
+    }
+    var lang = langs[i++], v = 0;
+    [frames[390], frames[360]].forEach(function (f) {
+      var b = f.contentDocument.querySelector('[data-lang="' + lang + '"]');
+      if (b) b.click();
+    });
+    (function next() {
+      if (v >= views.length) { step(); return; }
+      var view = views[v++];
+      [frames[390], frames[360]].forEach(function (f) { f.contentWindow.location.hash = view; });
+      setTimeout(function () {
+        var o = [frames[390], frames[360]].map(function (f) {
+          var de = f.contentDocument.documentElement;
+          return de.scrollWidth - de.clientWidth;
+        });
+        rows.push(lang + '/' + view + ':' + o.join(','));
+        next();
+      }, 260);
+    })();
+  }
+  rows.length = 0; i = 0; step();
 });
 
 [390, 360].forEach(function (w) {
