@@ -242,27 +242,8 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .btn { letter-spacing: .02em; te
 html[lang="ko"] .btn__ico--myzak { display: block; width: 20px; height: 15px; }
 html[lang="ko"] .btn--sentence .btn__ico--myzak { width: 21px; height: 16px; }
 
-/* Google Play: the same plate as a button until the store page is public */
-.btn--soon {
-  border-color: rgba(255, 255, 255, .1);
-  color: var(--ink-3);
-  background: rgba(7, 10, 14, .72);
-  cursor: default;
-  gap: 12px;
-}
-.btn--soon:hover { transform: none; border-color: rgba(255, 255, 255, .1); background: rgba(7, 10, 14, .72); }
-.btn__soon-name { color: var(--ink-2); }
-.btn__soon-tag {
-  font-size: 9.5px;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  padding: 3px 8px;
-  border: 1px solid rgba(216, 182, 120, .3);
-  border-radius: 2px;
-  color: var(--gold);
-  white-space: nowrap;
-}
-html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .btn__soon-tag { letter-spacing: .04em; }
+/* Google Play sits in the same plate as the App Store mark now that the store
+   page is public — no dimmed state and no status tag are left on the page */
 
 /* ---------------------------------------------------------------- 4 top bar */
 .topbar {

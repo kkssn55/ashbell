@@ -36,7 +36,7 @@ the other views are set as an editorial page and scroll.
 
 | hash | view |
 | --- | --- |
-| `#overview` | the key visual, title, tagline, facts, CTAs (free demo, App Store, Google Play coming soon), four cards into the other views, and the in-game screens |
+| `#overview` | the key visual, title, tagline, facts, CTAs (free demo, App Store, Google Play), four cards into the other views, and the in-game screens |
 | `#heroes` | nine hero portraits with the official class and one-line role (the ninth shown as ???) |
 | `#enemies` | thirteen drawn bosses (dot-art key art + the in-game battle sprite where one is on file), the fourteen-boss roster, and the bestiary strip |
 | `#world` | the three rules of the roll, four floor illustrations, four combat VFX sprites, and the six zones |
@@ -47,11 +47,11 @@ world copy are the official KO/EN text. The site makes no claim that the art is
 hand-made; the copy says only what is true — six zones, thirty floors, and an effect
 of its own for every skill.
 
-The store row carries the App Store link and, until the Play production release is
-public, a `.btn--soon` plate for Google Play: the same shape as a button, dimmed and
-not a link, with a status tag (출시 예정 / Coming Soon / 近日公開 / 即将上线). When the
-Play page goes live, make that plate an `<a href="https://play.google.com/store/apps/details?id=com.studioashbell.endlessroll">`
-and drop the tag.
+The store row carries both store links as ordinary buttons: the App Store page and
+the Google Play page (`https://play.google.com/store/apps/details?id=com.studioashbell.endlessroll`),
+each an `<a target="_blank" rel="noopener">` on the `.btn--ghost` plate. The Play
+label reads Android · Google Play in the hero and “Android — get it on Google Play”
+in `#play`, localized into all four languages. There is no coming-soon plate left.
 
 `assets/js/app.js` reads the hash, shows that section, marks the matching tab, sets
 `document.title` per view and language, moves focus to the view, and reveals each
