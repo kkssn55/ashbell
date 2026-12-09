@@ -231,6 +231,15 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .btn { letter-spacing: .02em; te
 .btn--block { display: flex; width: 100%; }
 .btn--sentence { text-transform: none; letter-spacing: .01em; font-size: 13px; padding: 15px 20px; }
 
+/* store marks inside the play buttons: Apple, Google Play, and the Myzak mark
+   that only the Korean button carries (the other three languages stay a demo
+   link with just its arrow) */
+.btn__ico { display: block; width: 15px; height: 15px; flex: 0 0 auto; }
+.btn--sentence .btn__ico { width: 16px; height: 16px; }
+.btn__ico--myzak { display: none; }
+html[lang="ko"] .btn__ico--myzak { display: block; width: 20px; height: 15px; }
+html[lang="ko"] .btn--sentence .btn__ico--myzak { width: 21px; height: 16px; }
+
 /* Google Play: the same plate as a button until the store page is public */
 .btn--soon {
   border-color: rgba(255, 255, 255, .1);
