@@ -411,6 +411,7 @@
   var bossNo = document.getElementById('bossNo');
   var bossSprite = document.getElementById('bossSprite');
   var bossSpriteMobile = document.getElementById('bossSpriteMobile');
+  var bossMeta = document.querySelector('.bossmeta');
 
   function setSprite(el, src, ratio) {
     if (!el || !src) return;
@@ -430,9 +431,12 @@
       bossArt.alt = bossAlt(tab);
     }
     if (bossName) bossName.textContent = pickName(tab);
-    if (bossNo) bossNo.textContent = ('0' + (bossTabs.indexOf(tab) + 1)).slice(-2) + ' / 08';
+    if (bossNo) bossNo.textContent = ('0' + (bossTabs.indexOf(tab) + 1)).slice(-2) + ' / ' + ('0' + bossTabs.length).slice(-2);
     setSprite(bossSprite, tab.getAttribute('data-spr'), tab.getAttribute('data-ratio'));
     setSprite(bossSpriteMobile, tab.getAttribute('data-spr'), tab.getAttribute('data-ratio'));
+    /* the zone bosses drawn for this page have no battle sprite in assets/img/mob;
+       the plate is left out rather than showing an empty frame */
+    if (bossMeta) bossMeta.classList.toggle('is-nospr', !tab.getAttribute('data-spr'));
 
     var art = tab.getAttribute('data-art');
     if (art) { var img = new Image(); img.src = art; }
@@ -708,6 +712,44 @@
   } else {
     window.addEventListener('load', function () { setTimeout(warmCache, 800); });
   }
+
+  /* ------------------------------------------------------------ reveal
+     Sections rise into place once, as they come up the screen. Only the
+     blocks the CSS marks as pre-hidden are touched, and the whole thing is
+     skipped where the reader asked for less motion. */
+  function reveal() {
+    var targets = Array.prototype.slice.call(document.querySelectorAll(
+      '.vhead, .gate, .shots, .party, .foes, .bossindex, .bestiary, .zones, .creed, .world, .play'
+    ));
+    if (!('IntersectionObserver' in window) ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      targets.forEach(function (el) { el.classList.add('is-in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.04 });
+    targets.forEach(function (el) { io.observe(el); });
+    /* if the observer never fires for some reason, nothing is left invisible */
+    setTimeout(function () {
+      targets.forEach(function (el) { el.classList.add('is-in'); });
+    }, 4000);
+  }
+  reveal();
+  window.addEventListener('hashchange', function () {
+    /* a view that opens below the fold still has to show its first block */
+    setTimeout(function () {
+      var v = document.getElementById(viewFromHash());
+      if (!v) return;
+      Array.prototype.forEach.call(v.querySelectorAll('.vhead, .party, .foes, .play'), function (el) {
+        el.classList.add('is-in');
+      });
+    }, 40);
+  });
 
   /* ------------------------------------------------------------ boot */
   showView();
