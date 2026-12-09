@@ -213,11 +213,13 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .fine { letter-spacing: .005em; 
 }
 html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .btn { letter-spacing: .02em; text-transform: none; font-size: 13.5px; font-weight: 500; }
 
-/* the three play actions share one dark plate — a hairline, the light ink, and
-   a gold wash on hover. None of them is a gold fill any more: the store marks
-   and the icon order tell them apart, so the hero reads as one quiet row. */
-.btn--ghost { border-color: rgba(255, 255, 255, .16); color: var(--ink); background: rgba(255, 255, 255, .02); }
-.btn--ghost:hover { border-color: var(--line-2); background: rgba(216, 182, 120, .06); }
+/* the three play actions share one dark plate — an ink fill, a hairline, and
+   the light ink on top. None of them is a gold fill any more: the store marks
+   and the icon order tell them apart, so the hero reads as one quiet row. The
+   fill is a dark plate rather than a see-through wash, so the label stays crisp
+   where the buttons sit over the key art on a phone. */
+.btn--ghost { border-color: rgba(255, 255, 255, .16); color: var(--ink); background: rgba(7, 10, 14, .72); }
+.btn--ghost:hover { border-color: var(--line-2); background: rgba(20, 17, 13, .88); }
 
 /* the top-bar action keeps a thread of gold — a hairline and a wash on the
    dark fill, never the bright plate — so it sits inside the header's rules */
@@ -244,11 +246,11 @@ html[lang="ko"] .btn--sentence .btn__ico--myzak { width: 21px; height: 16px; }
 .btn--soon {
   border-color: rgba(255, 255, 255, .1);
   color: var(--ink-3);
-  background: rgba(255, 255, 255, .015);
+  background: rgba(7, 10, 14, .72);
   cursor: default;
   gap: 12px;
 }
-.btn--soon:hover { transform: none; border-color: rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .015); }
+.btn--soon:hover { transform: none; border-color: rgba(255, 255, 255, .1); background: rgba(7, 10, 14, .72); }
 .btn__soon-name { color: var(--ink-2); }
 .btn__soon-tag {
   font-size: 9.5px;
