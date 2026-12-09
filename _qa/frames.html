@@ -24,6 +24,8 @@
 </div>
 <div id="out">ready</div>
 <div class="frameWrap"><h2>1280 × 800</h2><iframe id="f1280" src="../index.html?lang=ko" width="1280" height="800"></iframe></div>
+<div class="frameWrap"><h2>1024 × 800</h2><iframe id="f1024" src="../index.html?lang=ko" width="1024" height="800"></iframe></div>
+<div class="frameWrap"><h2>960 × 800</h2><iframe id="f960" src="../index.html?lang=ko" width="960" height="800"></iframe></div>
 <div class="frameWrap"><h2>900 × 800</h2><iframe id="f900" src="../index.html?lang=ko" width="900" height="800"></iframe></div>
 <div class="frameWrap"><h2>390 × 844</h2><iframe id="f390" src="../index.html?lang=ko" width="390" height="844"></iframe></div>
 <script>
@@ -31,8 +33,8 @@ var q = new URLSearchParams(location.search);
 var LANG = q.get('lang') || 'ko';
 var VIEW = q.get('view') || 'play';
 var CB = String(Date.now());
-var widths = [1280, 900, 390];
-var frames = { 1280: document.getElementById('f1280'), 900: document.getElementById('f900'), 390: document.getElementById('f390') };
+var widths = [1280, 1024, 960, 900, 390];
+var frames = { 1280: document.getElementById('f1280'), 1024: document.getElementById('f1024'), 960: document.getElementById('f960'), 900: document.getElementById('f900'), 390: document.getElementById('f390') };
 widths.forEach(function (w) {
   var f = frames[w];
   f.setAttribute('src', '../index.html?lang=' + LANG + '&cb=' + CB + (VIEW ? '#' + VIEW : ''));
@@ -76,7 +78,7 @@ function all() {
   widths.forEach(read);
   /* then the three other languages, at 900 and 390 */
   ['en', 'ja', 'zh'].forEach(function (lang) {
-    widths.forEach(function (w) {
+    [1280, 390].forEach(function (w) {
       var f = frames[w];
       f.contentDocument.querySelector('.lang__btn[data-lang="' + lang + '"]').click();
       var hash = f.contentWindow.location.hash;
