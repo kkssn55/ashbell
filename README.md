@@ -99,7 +99,9 @@ Gothic / Noto Sans JP; PingFang / Songti / Noto Sans SC) and `word-break: normal
 the Korean `keep-all` leaves Japanese and Chinese only punctuation as a break point. The
 play-free buttons pass the reader's language on to the web demo
 (`https://ashbellglobaldemo.vercel.app/?lang=ja` and `?lang=zh`), which reads the same
-`?lang=` parameter.
+`?lang=` parameter. The Korean page sends the reader to the game's Myzak page instead
+(`https://myzak.ai/p/cmxfejjai0001l908xxth73d5`): the top bar, hero and `#play` buttons
+all take their `href` from `setLang()`, so the link follows the language toggle.
 
 ## Search
 

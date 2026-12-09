@@ -145,6 +145,11 @@
   /* ------------------------------------------------------------ language */
   var KEY = 'ashbell-lang';
 
+  /* where the play buttons send the reader: the Korean page on Myzak (where
+     the build was registered), the web demo for English, Japanese and Chinese */
+  var MYZAK_URL = 'https://myzak.ai/p/cmxfejjai0001l908xxth73d5';
+  var DEMO_URL = 'https://ashbellglobaldemo.vercel.app';
+
   /* Which language the page opens in: an explicit ?lang= first, then the
      reader's own toggle from an earlier visit, then the system language —
      a Korean, Japanese or Chinese browser lands on that language, every
@@ -216,9 +221,10 @@
       if (v) el.setAttribute('aria-label', v);
     });
 
-    /* the web demo speaks the same four languages: pass the reader's along */
+    /* Korean readers get the Myzak page; the other three languages go to the
+       web demo, which speaks the same four languages: pass the reader's along */
     demoLinks.forEach(function (a) {
-      a.href = 'https://ashbellglobaldemo.vercel.app' + (lang === 'en' ? '' : '/?lang=' + lang);
+      a.href = lang === 'ko' ? MYZAK_URL : DEMO_URL + (lang === 'en' ? '' : '/?lang=' + lang);
     });
 
     if (descTag) descTag.setAttribute('content', DESCS[lang]);
