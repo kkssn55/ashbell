@@ -1591,7 +1591,9 @@ body.lb-open { overflow: hidden; }
     gap: 12px;
   }
   .hero__name { font-size: clamp(46px, 13vw, 84px); }
-  .hero__sub { letter-spacing: .34em; font-size: 10px; }
+  .hero__sub { letter-spacing: .34em; font-size: 10px; color: #cfc6bc; text-shadow: 0 2px 16px rgba(0, 0, 0, .9); }
+  .hero__eyebrow,
+  .hero__tag { text-shadow: 0 2px 18px rgba(0, 0, 0, .85); }
   .hero__lede { max-width: none; font-size: 13px; }
   .ovtrailer { display: none; }
   .facts { grid-column: auto; margin-top: 14px; padding-left: var(--pad); padding-right: var(--pad); }
