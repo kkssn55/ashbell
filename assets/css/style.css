@@ -1599,8 +1599,17 @@ body.lb-open { overflow: hidden; }
   .qcard { padding: 16px 14px 18px; }
   .qcard__thumb { aspect-ratio: 4 / 5; }
 
-  .shots__rail { grid-auto-columns: minmax(0, 62%); overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; }
+  .shots__rail {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .shots__rail > li { flex: 0 0 58%; min-width: 0; }
   .shot { scroll-snap-align: start; }
+  .hero__fine { color: var(--ink-2); }
 
   .vhead--split { grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
   .vhead { padding-top: clamp(24px, 5vh, 40px); }
