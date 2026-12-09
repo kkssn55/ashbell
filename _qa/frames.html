@@ -43,6 +43,7 @@ var frames = { 390: document.getElementById('f390'), 360: document.getElementByI
 var only = q.get('only');
 if (only) {
   document.querySelector('h1').style.display = 'none';
+  [].forEach.call(document.querySelectorAll('.frameWrap h2'), function (h) { h.style.display = 'none'; });
   document.getElementById('bar').style.display = 'none';
   document.getElementById('out').style.display = 'none';
   Object.keys(frames).forEach(function (k) {
