@@ -735,7 +735,7 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .shots__note { text-transform: n
   --plate: clamp(360px, calc(100svh - var(--nav-h) - 320px), 660px);
   display: grid;
   grid-template-columns: auto auto;
-  justify-content: center;
+  justify-content: start;
   gap: clamp(24px, 4vw, 76px);
   align-items: start;
   max-width: calc(960px + 2 * var(--pad));
