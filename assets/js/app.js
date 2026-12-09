@@ -44,7 +44,7 @@
 
   var DESCS = {
     en: 'Ashbell, a dark-fantasy dice roguelike. Roll two d12, climb 30 floors, face 14 bosses. Five floors free in your browser, or the App Store and Google Play.',
-    ko: '스튜디오 애쉬벨의 다크 판타지 주사위 로그라이크. 마이작에서 5층까지 무료로, iPhone은 App Store, Android는 Google Play에서. 30층·14보스·9영웅·61유물.',
+    ko: '스튜디오 애쉬벨의 다크 판타지 주사위 로그라이크. 마이작에서 무료로, iPhone은 App Store, Android는 Google Play에서. 30층·14보스·9영웅·61유물.',
     ja: 'Studio Ashbell のダークファンタジー・ダイスローグライク。ブラウザで5階まで無料、iOS は App Store、Android は Google Play で配信中。六つの区域、30階、ボス14体、英雄9人、遺物61。',
     zh: 'Studio Ashbell 出品的暗黑幻想骰子 Roguelike。浏览器中可免费试玩前五层，iOS 在 App Store、Android 在 Google Play 上架。六个区域、30 层、14 位首领、9 位英雄、61 件遗物。'
   };
