@@ -39,9 +39,15 @@
   <button data-view="play">#play</button>
 </div>
 <div id="out">ready</div>
-<div class="frameWrap"><h2 id="cap390">390 × 844</h2><iframe id="f390" src="../index.html?lang=en" width="390" height="844"></iframe></div>
-<div class="frameWrap"><h2>360 × 780</h2><iframe id="f360" src="../index.html?lang=en" width="360" height="780"></iframe></div>
+<div class="frameWrap"><h2 id="cap390">390 × 844</h2><iframe id="f390" src="../index.html?lang=en&cb=1" width="390" height="844"></iframe></div>
+<div class="frameWrap"><h2>360 × 780</h2><iframe id="f360" src="../index.html?lang=en&cb=1" width="360" height="780"></iframe></div>
 <script>
+/* every load asks for a fresh copy of the page under test */
+var CB = String(Date.now());
+document.querySelectorAll('iframe').forEach(function (f) {
+  var src = f.getAttribute('src').replace(/&cb=[^&]*/, '');
+  f.setAttribute('src', src + '&cb=' + CB);
+});
 var frames = { 390: document.getElementById('f390'), 360: document.getElementById('f360') };
 
 /* ?only=390 puts one frame at the top-left of the page with nothing else, so a
