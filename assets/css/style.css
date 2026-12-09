@@ -410,6 +410,7 @@ html:is([lang="ko"], [lang="ja"], [lang^="zh"]) .tab { letter-spacing: .04em; fo
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  overflow-x: clip;
   align-items: center;
   gap: clamp(24px, 4vw, 64px);
   min-height: calc(100svh - var(--nav-h));
