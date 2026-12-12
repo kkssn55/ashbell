@@ -159,6 +159,12 @@
     zh: 'https://www.gamemeca.com/zh/view.php?gid=1785218'
   };
 
+  /* Mad Fox Games ran its mobile strategy round-up in English and Russian
+     only, so that card keeps one address whatever the page language */
+  var PRESS_FIXED = {
+    madfox: 'https://madfox.dev/indie_en/indie-strategy-games-mobile-crownfall'
+  };
+
   /* Which language the page opens in: an explicit ?lang= first, then the
      reader's own toggle from an earlier visit, then the system language —
      a Korean, Japanese or Chinese browser lands on that language, every
@@ -237,8 +243,11 @@
       a.href = lang === 'ko' ? MYZAK_URL : DEMO_URL + (lang === 'en' ? '' : '/?lang=' + lang);
     });
 
-    /* the press card follows the language as well */
+    /* the press cards follow the language as well, unless the outlet
+       published the story in a single edition */
     pressLinks.forEach(function (a) {
+      var fixed = PRESS_FIXED[a.getAttribute('data-press')];
+      if (fixed) { a.href = fixed; return; }
       a.href = PRESS_URL[lang] || PRESS_URL.en;
     });
 
