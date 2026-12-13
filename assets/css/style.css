@@ -1783,3 +1783,26 @@ body.lb-open { overflow: hidden; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px 0; }
   .facts li:nth-child(3) { border-left: 0; padding-left: 0; }
 }
+/* #play guide sections: start here, update, first run, FAQ */
+.pguide { margin-top: clamp(56px, 8vw, 88px); }
+.pguide__title { font-family: var(--display); font-size: clamp(26px, 4vw, 38px); line-height: 1.15; margin: 8px 0 12px; color: var(--text); }
+.pguide__lead { max-width: 68ch; color: var(--muted); line-height: 1.7; margin: 0 0 24px; }
+.pguide__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.pguide__card { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 22px; box-shadow: var(--shadow-sm); }
+.pguide__card h4 { font-family: var(--display); font-size: 19px; margin: 0 0 10px; color: var(--text); }
+.pguide__card p { color: var(--muted); line-height: 1.7; margin: 0; }
+.pguide__num { display: inline-block; font-family: var(--mono); font-size: 12px; letter-spacing: .18em; color: var(--gold); border: 1px solid var(--line-2); border-radius: 999px; padding: 3px 10px; margin-bottom: 14px; }
+.pguide__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; list-style: none; padding: 0; margin: 0 0 16px; }
+.pguide__facts li { border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+.pguide__facts strong { font-family: var(--display); font-size: 22px; color: var(--gold-2); }
+.pguide__facts span { color: var(--muted); font-size: 13px; letter-spacing: .04em; }
+.pguide__more { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 18px; }
+.pguide__card .pguide__more { margin-top: 14px; }
+.pguide__more a { color: var(--gold-2); text-decoration: none; font-weight: 600; }
+.pguide__more a:hover, .pguide__more a:focus-visible { color: var(--gold); text-decoration: underline; }
+@media (max-width: 640px) {
+  .pguide__grid { grid-template-columns: 1fr; }
+  .pguide__facts { grid-template-columns: repeat(2, 1fr); }
+  .pguide__card { padding: 18px; }
+}
+
